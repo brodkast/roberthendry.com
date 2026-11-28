@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Robert Hendry · Résumé</title>
+<meta name="description" content="Résumé of Robert (Oscar) Hendry, Head of UX Architecture and Design Systems.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Caveat:wght@700&family=Permanent+Marker&display=swap">
+<style>
+/* Layout: one whiteboard. Marker lane titles down a single column, experience
+   hung off a wobbled ink rule, quiet reference blocks in a right rail. */
+:root{
+  --ink:#2b2e33; --paper:#fbfbfb; --white:#ffffff;
+  --blue:#33619b; --mag:#b53f8e; --green:#7fb069;
+  --pink:#f6e3ee; --sky-100:#e6ecf4; --sky-200:#cfdaea; --sky-300:#a9bdd9;
+  --mute:#6b6f76;
+  --font-marker:"Permanent Marker",system-ui,sans-serif;
+  --font-hand:"Caveat","Bradley Hand",cursive;
+  --font-util:"Atkinson Hyperlegible","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--font-util); font-size:15px; line-height:1.6;
+  margin:0;
+}
+.sheet{
+  max-width:1120px; margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:2.5rem 4rem;
+}
+svg.rule{display:block;width:100%;height:10px;overflow:visible}
+svg.rule path{fill:none;stroke-linecap:round;filter:url(#wob)}
+
+/* ---- header ---- */
+.board{
+  border:2.5px dashed var(--blue); border-radius:10px;
+  background:var(--white); padding:1.6rem 1.5rem 1.4rem;
+  display:flex; flex-wrap:wrap; gap:1.25rem 2rem; align-items:flex-end;
+}
+.ident{min-width:0;flex:1 1 320px}
+h1{
+  font-family:var(--font-marker); font-weight:400;
+  font-size:clamp(2.1rem,6vw,3.1rem); line-height:1.05; margin:0 0 .5rem;
+  text-wrap:balance; letter-spacing:.01em;
+}
+.role{
+  font-weight:700; text-transform:uppercase; letter-spacing:.12em;
+  font-size:.78rem; color:var(--mute); margin:0;
+}
+.contact{
+  list-style:none; margin:0; padding:0; min-width:0;
+  display:flex; flex-direction:column; gap:.3rem;
+  font-size:.86rem;
+}
+.contact a{color:var(--blue);text-decoration:none;border-bottom:1px solid var(--sky-300)}
+.contact a:hover,.contact a:focus-visible{border-bottom-color:var(--blue)}
+.contact span{color:var(--mute)}
+
+/* ---- sections ---- */
+section{margin-top:2.6rem}
+.lane{display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap}
+h2{
+  font-family:var(--font-marker); font-weight:400; font-size:1.15rem;
+  letter-spacing:.03em; margin:0; text-transform:uppercase;
+}
+.lane .count{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.underline{margin:.15rem 0 1.4rem}
+
+/* ---- summary ---- */
+.summary{font-size:1.02rem;max-width:68ch;margin:0}
+.summary strong{font-weight:700}
+.pillars{
+  list-style:none;margin:1.25rem 0 0;padding:0;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;
+}
+.pillars li{
+  background:var(--white);border:2px solid var(--ink);border-radius:9px;
+  padding:.9rem 1rem;min-width:0;
+}
+.pillars h3{
+  margin:0 0 .35rem;font-size:.72rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.12em;color:var(--mag);
+}
+.pillars p{margin:0;font-size:.88rem;line-height:1.5}
+
+/* ---- two-column body ---- */
+.body{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:2.5rem;align-items:start}
+@media (max-width:780px){.body{grid-template-columns:minmax(0,1fr);gap:0}}
+
+/* ---- experience ---- */
+.job{position:relative;padding-left:1.75rem;padding-bottom:1.9rem;min-width:0}
+.job::before{
+  content:"";position:absolute;left:5px;top:.55rem;width:11px;height:11px;
+  border-radius:50%;background:var(--white);border:2.5px solid var(--ink);
+}
+.job::after{
+  content:"";position:absolute;left:10px;top:1.5rem;bottom:0;width:2px;
+  background:var(--sky-200);
+}
+.job:last-child::after{display:none}
+.job.now::before{background:var(--mag);border-color:var(--mag)}
+.job h3{margin:0;font-size:1.05rem;font-weight:700;line-height:1.3}
+.job .org{
+  display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.12em;color:var(--blue);margin-bottom:.2rem;
+}
+.job .when{font-size:.78rem;color:var(--mute);margin:.15rem 0 .6rem}
+.job p.lede{margin:0 0 .6rem;font-size:.92rem}
+.job ul{margin:0;padding-left:1.1rem;font-size:.9rem;line-height:1.55}
+.job li{margin-bottom:.3rem}
+.job li::marker{color:var(--sky-300)}
+.sub{margin-top:1.1rem;padding-left:0}
+.sub h4{margin:0;font-size:.92rem;font-weight:700}
+.sub .when{margin:.1rem 0 .4rem}
+
+/* ---- right rail ---- */
+.rail{display:flex;flex-direction:column;gap:1.6rem;min-width:0}
+@media (max-width:780px){.rail{margin-top:2rem}}
+.block h3{
+  font-family:var(--font-marker);font-weight:400;font-size:.95rem;
+  text-transform:uppercase;letter-spacing:.03em;margin:0 0 .1rem;
+}
+.block .items{margin:.8rem 0 0;padding:0;list-style:none;font-size:.86rem;line-height:1.5}
+.block .items li{margin-bottom:.45rem}
+.block .items .meta{display:block;color:var(--mute);font-size:.76rem}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;margin:.8rem 0 0;padding:0;list-style:none}
+.tags li{
+  font-size:.72rem;font-weight:700;letter-spacing:.04em;
+  border:2px solid var(--ink);border-radius:999px;padding:.2rem .6rem;background:var(--white);
+}
+.tags li.key{border-color:var(--mag);color:var(--mag)}
+
+/* ---- hand annotations ---- */
+.note{
+  font-family:var(--font-hand);color:var(--mag);
+  font-size:1.18rem;line-height:1.25;margin:.55rem 0 0;
+  display:flex;gap:.4rem;align-items:flex-start;
+}
+.note svg{flex:0 0 auto;margin-top:.35rem}
+footer{margin-top:3rem;font-size:.76rem;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+
+@media print{body{background:#fff}.sheet{padding-block:0}.board{border-style:solid}section{break-inside:auto}.job{break-inside:avoid}}
+</style></head><body>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <filter id="wob"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+</svg>
+
+<div class="sheet">
+
+  <header class="board">
+    <div class="ident">
+      <h1>Robert Hendry</h1>
+      <p class="role">Head of UX Architecture &amp; Design Systems · AI in Experience Design</p>
+    </div>
+    <ul class="contact">
+      <li><a href="https://www.roberthendry.com">roberthendry.com</a></li>
+      <li><a href="https://www.linkedin.com/in/robert-oscarhendry">linkedin.com/in/robert-oscarhendry</a></li>
+      <li>roberthendry@gmail.com</li>
+      <li><span>San Francisco Bay Area</span></li>
+    </ul>
+  </header>
+
+  <section>
+    <div class="lane"><h2>Profile</h2></div>
+    <svg class="rule" viewBox="0 0 600 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 150 2, 300 9, 598 4" stroke="#b53f8e" stroke-width="4"/></svg>
+    <p class="summary">Twenty years in product design and UX. I lead AI in experience design — the roadmaps for AI tooling, AI-enabled design process, and AI upskilling that move a design organization from scattered experimentation into a working operating model. I lead a team of 12 designers as a player-coach across strategy and hands-on execution.</p>
+    <ul class="pillars">
+      <li>
+        <h3>Agentic UX</h3>
+        <p>Products where AI agents act on a person's behalf — and the trust signals, autonomy boundaries and recovery paths that make delegation safe.</p>
+      </li>
+      <li>
+        <h3>AI process &amp; tooling</h3>
+        <p>AI-driven design workflows scaled across a highly matrixed enterprise, with the business case to fund them.</p>
+      </li>
+      <li>
+        <h3>Design systems as infrastructure</h3>
+        <p>Figma to design system to code, with tokens and components structured so designers and models can both consume them.</p>
+      </li>
+    </ul>
+  </section>
+
+  <div class="body">
+    <main>
+      <section style="margin-top:2.6rem">
+        <div class="lane"><h2>Experience</h2><span class="count">2003 — present</span></div>
+        <svg class="rule" viewBox="0 0 600 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C 180 9, 340 2, 598 6" stroke="#b53f8e" stroke-width="4"/></svg>
+
+        <article class="job now">
+          <span class="org">CDK Global</span>
+          <h3>Head of UX Architecture, Shared Design Systems</h3>
+          <p class="when">April 2021 — Present · San Jose, CA</p>
+          <p class="lede">Lead a team of 12 designers and own AI in experience design across the organization: tooling strategy, design process evolution and team upskilling, alongside architecture of the shared design system.</p>
+          <ul>
+            <li>Built and run the AI enablement program for the design practice: recurring office hours, an internal prompting playbook, and structured onboarding onto Figma MCP and AI-assisted workflows.</li>
+            <li>Built out and scaled a context engineering practice — reusable markdown context files encoding personas, jobs-to-be-done, pain points and research findings, so AI-assisted output is grounded in real user evidence rather than generic model output.</li>
+            <li>Built the organizational business case for enterprise AI licensing, modeling usage patterns, adoption curve and model-specific burn rates for executive stakeholders.</li>
+            <li>Design agentic UX and conversational interfaces across the CRM portfolio — smart scanning, passive listening, automated record-building, multi-agent coordination — with explicit human-in-the-loop recovery patterns.</li>
+            <li>Authored and presented an executive vision for AI-assisted mobile CRM, pairing the product concept with a compliance risk matrix balancing innovation speed against regulatory exposure.</li>
+            <li>Architect the experience layer across DMS, ERP, CRM, CMS and customer data platforms; direct service design and platform strategy across the full customer journey.</li>
+            <li>Partner with product management, engineering and analytics leaders to shape roadmaps, OKRs and operating models across multiple product lines.</li>
+          </ul>
+          <p class="note"><svg width="22" height="14" aria-hidden="true"><path d="M1 12 C 8 11, 14 7, 20 2" stroke="#b53f8e" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M20 2 L 14 3 M20 2 L 19 8" stroke="#b53f8e" stroke-width="2" fill="none" stroke-linecap="round"/></svg>four programmes, one method — three designers now run it</p>
+        </article>
+
+        <article class="job">
+          <span class="org">Wells Fargo</span>
+          <h3>Product Design Consultant</h3>
+          <p class="when">September 2020 — April 2021 · San Francisco Bay Area</p>
+          <p class="lede">UX lead across features within the authenticated user journey and account experience, leading a cross-functional group on a project basis.</p>
+          <ul>
+            <li>Helped define the product designer role, responsibilities and ways of working as the bank transformed its UX practice inside a large, highly matrixed corporate ecosystem.</li>
+            <li>Produced high-fidelity prototypes, wireframes and implementation specifications for onshore and offshore delivery teams.</li>
+            <li>Defined and ran usability research; contributed components and patterns to the enterprise design system; mentored junior product designers.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <span class="org">BitGo, Inc.</span>
+          <h3>Head of Design</h3>
+          <p class="when">October 2018 — April 2020 · Palo Alto, CA</p>
+          <p class="lede">Led design, research, brand and content strategy for a digital asset custody and wallet platform in a rapidly evolving emerging market.</p>
+          <ul>
+            <li>Built and managed a distributed department of up to ten-plus people across multiple time zones; managed a $1M budget.</li>
+            <li>Created a scalable design system rolled out company-wide across product, marketing and sales collateral.</li>
+            <li>Partnered directly with the CEO on positioning and company paradigms for investor materials; drove a 15% increase in website leads.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <span class="org">Salesforce</span>
+          <h3>Senior Group Manager, UX Research &amp; Strategy</h3>
+          <p class="when">March 2016 — October 2018 · San Francisco, CA</p>
+          <p class="lede">Defined UX vision and strategy for a highly matrixed global organization. Managed department operations, budgeting and a team of four across EMEA, AMER and APAC.</p>
+          <ul>
+            <li>Owned information architecture, accessibility, research, personalization and localization across three regions.</li>
+            <li>Created the UX framework and content ecosystem contributing to the Salesforce design system.</li>
+            <li>Standardized international event site creation supporting 350K+ registrations plus store and checkout; managed $1M–$2M budgets.</li>
+          </ul>
+
+          <div class="sub">
+            <h4>User Experience Manager / UX Architect</h4>
+            <p class="when">February 2015 — March 2016</p>
+            <ul>
+              <li>Established the department's design systems, libraries, processes and prototyping standards during a full re-platform of all Salesforce properties outside of product.</li>
+              <li>Design system work increased efficiency 50%, materially reducing redesign cycle time. Managed four direct reports.</li>
+            </ul>
+          </div>
+
+          <div class="sub">
+            <h4>Information Architect</h4>
+            <p class="when">July 2014 — February 2015</p>
+            <ul>
+              <li>Defined the information architecture for Salesforce.com and the new sign-in and sign-up flow for Salesforce products.</li>
+              <li>Created V1 of the department design system and pattern library.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job">
+          <span class="org">Various Companies</span>
+          <h3>UX Architect / Creative Technologist / Consultant</h3>
+          <p class="when">January 2003 — September 2017 · San Francisco Bay Area</p>
+          <p class="lede">UX architecture, web development and full-stack marketing implementation. Clients ranged from small businesses and startups — including early crypto and NFT ventures — to large enterprises.</p>
+          <ul>
+            <li>Clients included Peet's Coffee, Rambus, UGG, Teva, Simple, Lane Bryant, CBS and Rockford Fosgate.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <span class="org">Apollo Education Group</span>
+          <h3>Product Manager</h3>
+          <p class="when">January 2012 — August 2013</p>
+          <ul>
+            <li>Defined requirements for student information systems within a learning platform delivered as a white-label SaaS solution.</li>
+            <li>Market-validated product concepts, managed the roadmap and built business cases grounding product decisions in business value.</li>
+            <li>Led onshore and offshore technical teams; delivered a unified multi-role user profile used across all platforms.</li>
+          </ul>
+
+          <div class="sub">
+            <h4>Senior UX Designer / Creative Technologist</h4>
+            <p class="when">September 2007 — January 2012</p>
+            <ul>
+              <li>Instituted the UI design library and kit for designers and developers.</li>
+              <li>Established accessibility standards and stood up accessibility as an internal discipline across products and content.</li>
+              <li>Produced production front-end code (HTML, CSS, JS) for classroom and social network product areas.</li>
+            </ul>
+            <p class="note"><svg width="22" height="14" aria-hidden="true"><path d="M1 12 C 8 11, 14 7, 20 2" stroke="#b53f8e" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M20 2 L 14 3 M20 2 L 19 8" stroke="#b53f8e" stroke-width="2" fill="none" stroke-linecap="round"/></svg>the accessibility work became the patent</p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <aside class="rail">
+      <div class="block">
+        <h3>Capabilities</h3>
+        <svg class="rule" viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C 90 8, 190 2, 298 6" stroke="#b53f8e" stroke-width="3.5"/></svg>
+        <ul class="tags">
+          <li class="key">Agentic UX</li>
+          <li class="key">Context engineering</li>
+          <li class="key">AI tooling strategy</li>
+          <li>Design systems</li>
+          <li>Service design</li>
+          <li>Content design</li>
+          <li>Information architecture</li>
+          <li>Design ops</li>
+          <li>Figma</li>
+          <li>Design tokens</li>
+          <li>Accessibility</li>
+          <li>Journey mapping</li>
+          <li>Rapid prototyping</li>
+          <li>HTML / CSS / JS</li>
+          <li>Business case development</li>
+          <li>People management</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h3>Education</h3>
+        <svg class="rule" viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 100 2, 200 9, 298 4" stroke="#b53f8e" stroke-width="3.5"/></svg>
+        <ul class="items">
+          <li>Executive Certificate, Product Management<span class="meta">UC Berkeley, Haas School of Business</span></li>
+          <li>MS, Information Systems<span class="meta">University of Phoenix</span></li>
+          <li>BFA, Graphic Design<span class="meta">Northern Arizona University</span></li>
+          <li>BFA, Computer Imaging<span class="meta">Northern Arizona University</span></li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h3>Patent</h3>
+        <svg class="rule" viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 4 C 110 9, 200 2, 298 6" stroke="#b53f8e" stroke-width="3.5"/></svg>
+        <ul class="items">
+          <li>Automated Addition of Accessibility Features to Documents</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h3>Honors</h3>
+        <svg class="rule" viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 95 3, 205 8, 298 4" stroke="#b53f8e" stroke-width="3.5"/></svg>
+        <ul class="items">
+          <li>Ad Age Marketer A-List</li>
+          <li>PMC Level I &amp; II<span class="meta">Product management certification</span></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <footer>Robert Hendry · roberthendry.com</footer>
+</div>
+
+</body></html>

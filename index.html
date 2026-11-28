@@ -748,10 +748,44 @@ html.pg-loading,html.pg-loading body{overflow:hidden}
 <aside class="direct rv d1" aria-label="Other ways to reach me">
 <a class="dlink" href="https://www.linkedin.com/in/robert-oscar-hendry" target="_blank" rel="noopener"><span class="dk">LinkedIn</span><span class="dv">robert-oscar-hendry</span><span class="arr">↗</span></a>
 <a class="dlink" href="https://github.com/roberthendry" target="_blank" rel="noopener"><span class="dk">GitHub</span><span class="dv">roberthendry</span><span class="arr">↗</span></a>
-<div class="dlink mail"><span class="dk">Email</span><span class="dv" id="cfAddr">roberthendry@gmail.com</span><button type="button" class="copybtn" data-copy="roberthendry@gmail.com">Copy email</button></div>
+<a class="dlink rs-open" href="resume.html" data-resume aria-haspopup="dialog"><span class="dk">Résumé</span><span class="dv">View résumé</span><span class="arr">↗</span></a><div class="dlink mail"><span class="dk">Email</span><span class="dv" id="cfAddr">roberthendry@gmail.com</span><button type="button" class="copybtn" data-copy="roberthendry@gmail.com">Copy email</button></div>
 </aside>
 </div></section>
-</main><footer><span>© 2026 Oscar Hendry</span><span>UX Architecture · San Francisco Bay Area</span></footer><script>
+</main><footer><span>© 2026 Oscar Hendry</span><span>UX Architecture · San Francisco Bay Area</span></footer><dialog id="resumeDlg" class="rs-dlg" aria-labelledby="rsTitle"><div class="rs-bar"><h2 id="rsTitle">Résumé</h2><a class="rs-btn" href="resume.html" target="_blank" rel="noopener">Open in new tab<span aria-hidden="true"> ↗</span></a><button type="button" class="rs-btn" id="rsPrint">Print / save PDF</button><button type="button" class="rs-x" id="rsClose" aria-label="Close résumé">×</button></div><iframe id="rsFrame" title="Robert Hendry résumé" loading="lazy"></iframe></dialog>
+<style id="resume-css">
+.rs-dlg{width:min(1180px,100vw - 32px);height:min(92vh,100dvh - 32px);max-width:none;max-height:none;padding:0;border:2px solid var(--ink);border-radius:14px;background:#fbfbfb;color:var(--ink);box-shadow:0 30px 80px -24px rgba(43,46,51,.6);overflow:hidden;flex-direction:column}
+.rs-dlg[open]{display:flex;animation:rsIn .25s cubic-bezier(.16,1,.3,1)}
+.rs-dlg::backdrop{background:rgba(43,46,51,.55);backdrop-filter:blur(2px)}
+.rs-bar{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 20px;border-bottom:2px solid var(--ink);background:#fff}
+.rs-bar h2{margin:0 auto 0 0;font:700 12px/1 var(--util);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.rs-btn{display:inline-flex;align-items:center;padding:9px 14px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:700 11px/1 var(--util);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.rs-btn:hover{background:var(--ink);color:#fff}
+.rs-x{width:40px;height:40px;border:0;border-radius:50%;background:transparent;font-size:26px;line-height:1;color:var(--ink);cursor:pointer}
+.rs-x:hover{background:#e6ecf4}
+.rs-dlg :focus-visible{outline:3px solid #b53f8e;outline-offset:2px}
+#rsFrame{flex:1;width:100%;border:0;background:#fbfbfb}
+@keyframes rsIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:640px){.rs-dlg{width:100vw;height:100dvh;border-radius:0;border:0}.rs-bar .rs-btn:first-of-type{display:none}.rs-bar{padding-left:16px}}
+@media (prefers-reduced-motion:reduce){.rs-dlg[open]{animation:none}}
+</style>
+<script>
+(function(){
+ var d=document.getElementById('resumeDlg');if(!d||!d.showModal)return;
+ var f=document.getElementById('rsFrame'),last=null;
+ function open(){last=document.activeElement;if(!f.getAttribute('src'))f.src='resume.html';d.showModal();document.documentElement.style.overflow='hidden';document.getElementById('rsClose').focus();
+  if(location.hash!=='#resume')history.replaceState(null,'','#resume')}
+ function done(){document.documentElement.style.overflow='';if(location.hash==='#resume')history.replaceState(null,'',location.pathname+location.search);if(last&&last.focus)last.focus()}
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-resume],a[href="#resume"],a[href="index.html#resume"]');if(!a)return;if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();open()});
+ document.getElementById('rsClose').addEventListener('click',function(){d.close()});
+ d.addEventListener('close',done);
+ d.addEventListener('click',function(e){if(e.target===d)d.close()});
+ document.getElementById('rsPrint').addEventListener('click',function(){try{f.contentWindow.focus();f.contentWindow.print()}catch(e){window.open('resume.html','_blank')}});
+ window.__openResume=open;
+ function fromHash(){if(location.hash==='#resume'&&!d.open)open()}
+ window.addEventListener('hashchange',fromHash);
+ if(location.hash==='#resume')addEventListener('load',function(){setTimeout(fromHash,400)});
+})();
+</script><script>
 (()=>{
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobile=()=>innerWidth<=900;
@@ -1272,3 +1306,4 @@ if(cur===last)return;last=cur;set(cur);
 if(cur&&nav.scrollWidth>nav.clientWidth){const r=cur.a.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.left<n.left||r.right>n.right)nav.scrollBy({left:r.left-n.left-12,behavior:'smooth'})}};
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(spy)},{passive:true});addEventListener('resize',spy);spy();})();</script>
 </html>
+<script src="chat.js" defer></script>

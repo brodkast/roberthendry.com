@@ -1067,4 +1067,4 @@ function start(){if(s.dataset.started)return;s.dataset.started=1;s.classList.rem
  var seen=true;if('IntersectionObserver' in window)new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!seen)play();seen=v},{threshold:.35}).observe(s);
  s.addEventListener('click',play)}
 if(ready())start();else new MutationObserver(function(m,o){if(ready()){o.disconnect();start()}}).observe(R,{attributes:true,attributeFilter:['class']});
-})();</script></body></html><script src="vendor/hairline-kernel.js" defer></script><script src="iso-figures.js" defer></script>
+})();</script><script src="chat.js" defer></script></body></html><script src="vendor/hairline-kernel.js" defer></script><script src="iso-figures.js" defer></script>
