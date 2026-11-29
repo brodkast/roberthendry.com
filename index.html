@@ -897,7 +897,7 @@ if(!bar.querySelector('[data-k="'+k0+'"]'))k0='top';set(k0);
 <aside class="direct rv d1" aria-label="Other ways to reach me">
 <a class="dlink" href="https://www.linkedin.com/in/robert-oscar-hendry" target="_blank" rel="noopener"><span class="dk">LinkedIn</span><span class="dv">robert-oscar-hendry</span><span class="arr">↗</span></a>
 <a class="dlink" href="https://github.com/roberthendry" target="_blank" rel="noopener"><span class="dk">GitHub</span><span class="dv">roberthendry</span><span class="arr">↗</span></a>
-<a class="dlink rs-open" href="resume.html" data-resume aria-haspopup="dialog"><span class="dk">Résumé</span><span class="dv">View résumé</span><span class="arr">↗</span></a>
+<a class="dlink rs-open" href="resume.html"><span class="dk">Résumé</span><span class="dv">View résumé</span><span class="arr">↗</span></a>
 </aside>
 </div></section>
 <script>
@@ -1096,7 +1096,7 @@ if(!bar.querySelector('[data-k="'+k0+'"]'))k0='top';set(k0);
 (function(){
  var d=document.getElementById('resumeDlg');if(!d||!d.showModal)return;
  var f=document.getElementById('rsFrame'),last=null;
- function open(){last=document.activeElement;if(!f.getAttribute('src'))f.src='resume.html';d.showModal();document.documentElement.style.overflow='hidden';document.getElementById('rsClose').focus();
+ function open(){location.href='resume.html';return;last=document.activeElement;if(!f.getAttribute('src'))f.src='resume.html';d.showModal();document.documentElement.style.overflow='hidden';document.getElementById('rsClose').focus();
   if(location.hash!=='#resume')history.replaceState(null,'','#resume')}
  function done(){document.documentElement.style.overflow='';if(location.hash==='#resume')history.replaceState(null,'',location.pathname+location.search);if(last&&last.focus)last.focus()}
  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-resume],a[href="#resume"],a[href="index.html#resume"]');if(!a)return;if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();open()});
