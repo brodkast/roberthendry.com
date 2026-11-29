@@ -73,13 +73,13 @@ function intent(q){
  if(/^(hi|hey|hello|yo|howdy|sup|hiya|good (morning|afternoon|evening))\b[\s!.?]*$/.test(s))
   return {t:'Hi! I answer questions using what’s on this site: case studies, the process, Oscar’s path and how to reach him. What would you like to know?',chips:SUGG.slice(0,3)};
  if(/\b(password|passcode|pass word|unlock|locked)\b/.test(s))
-  return {t:'Nice try. The case-study password is Oscar’s to share, and he guards it like a design token. If you’re talking with him, you already have it; if not, ask nicely:',links:[['Email Oscar for the password','mailto:roberthendry@gmail.com?subject=Case%20study%20password']]};
+  return {t:'Nice try. The case-study password is Oscar’s to share, and he guards it like a design token. If you’re talking with him, you already have it; if not, ask nicely:',links:[['Ask Oscar on LinkedIn','https://www.linkedin.com/in/robert-oscar-hendry']]};
  if(/\b(thanks|thank you|thx|cheers|ty)\b/.test(s)&&s.length<30)return {t:'Anytime. I’ll be here, hovering in the corner like a good floating action button.'};
  if(/\b(who|what) are you\b|\bare you (a |an )?(bot|ai|human|real)\b|\bhow do you work\b/.test(s))
   return {t:'I’m a tiny search bot that only knows what’s written on this site. No AI model, no internet, no opinions. I find the passage that best matches your question and link you to it.'};
  if(/\b(joke|funny|laugh)\b/.test(s))return {t:'Why did the designer break up with the grid? Too many boundaries. (Oscar did not approve this joke.)'};
  if(/\b(contact|email|e-mail|reach|get in touch|hire|linkedin|phone|call him|message him)\b/.test(s))
-  return {t:'The quickest way is email: roberthendry@gmail.com. There’s also LinkedIn and a contact form at the bottom of the home page.',links:[['Email Oscar','mailto:roberthendry@gmail.com'],['LinkedIn','https://www.linkedin.com/in/robert-oscar-hendry'],['Contact form','index.html#contact']]};
+  return {t:'The quickest way is LinkedIn. There’s also a contact form at the bottom of the home page.',links:[['LinkedIn','https://www.linkedin.com/in/robert-oscar-hendry'],['Contact form','index.html#contact']]};
  if(/\b(what (does|do) (he|oscar|you guys) do|who is (he|oscar|robert)|about (him|oscar)|what is his (job|role|title)|current (job|role|title)|where does he work( now)?)\b/.test(s))
   return {t:'Oscar is Head of UX Architecture and Design Systems at CDK Global. He has twenty years of running the full UX process, from requirements and research to testing and analytics, now with AI in every phase. He started as a prototyper (creative technologist) in a UX lab and grew into an architect of design systems, information architecture and platforms.',src:['Home · About','index.html#about'],chips:['Which companies has he worked at?','What is his process?','Show me a case study']};
  if(/\b(r[eé]sum[eé]s?|cv|curriculum vitae)\b/.test(s)&&!/\b(what|which|when|where|how|did|does)\b/.test(s.replace(/^(can i |could i |show me |see |view |open |download |get )/,'')))
