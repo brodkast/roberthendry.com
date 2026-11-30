@@ -5,7 +5,16 @@
 .theme-btn:hover{background:var(--ink);color:var(--paper,#fbfbfb)}
 .theme-btn:focus-visible{outline:2px solid #33619b;outline-offset:3px}
 header.site nav{margin-left:auto}
-@media (max-width:700px){header.site{flex-wrap:wrap}.theme-btn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;padding:5px 10px}.theme-btn .tb-k{display:none}}
+.theme-wrap{position:relative;flex:none}
+.theme-btn .tb-c{font-size:9px;opacity:.6;margin-left:-2px}
+.theme-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:170px;background:var(--paper,#fbfbfb);border:1.5px solid var(--ink);border-radius:10px;padding:6px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35);z-index:60;display:grid;gap:2px}
+.theme-menu[hidden]{display:none}
+.theme-menu button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:6px;cursor:pointer;font:600 12px/1 var(--util,system-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.theme-menu button:hover,.theme-menu button:focus-visible{background:rgba(0,0,0,.06)}
+.theme-menu button:focus-visible{outline:2px solid #33619b;outline-offset:1px}
+.theme-menu .tm-dot{width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor}
+.theme-menu [aria-checked=true] .tm-dot{background:currentColor}
+@media (max-width:700px){header.site{flex-wrap:wrap}.theme-wrap{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px}.theme-btn{padding:5px 10px}.theme-btn .tb-k{display:none}}
 
 /* ---------- Editorial theme: clean, crisp, no hand-drawn marks ---------- */
 html[data-theme="editorial"]{
@@ -58,8 +67,11 @@ html[data-theme="editorial"] .wbproc .phase li.ai{color:var(--mag)}
 html[data-theme="editorial"] .stickies.wbn .cel,html[data-theme="editorial"] .stickies.wbn .shadow{display:none}
 html[data-theme="editorial"] .stickies.wbn .wbo{stroke-width:1.2;stroke-opacity:.35}
 html[data-theme="editorial"] .stickies.wbn .sticky{--r:0deg!important}
+.stickies.wbn .ink-cx{display:none}
 html:not([data-theme="editorial"]) .stickies.wbn .ink-ed{display:none!important}
-html[data-theme="editorial"] .stickies.wbn .ink{display:none!important}
+html:not([data-theme="couture"]) .stickies.wbn .ink-cx{display:none!important}
+html[data-theme="couture"] .stickies.wbn .ink-cx{display:inline}
+html[data-theme="editorial"] .stickies.wbn .ink,html[data-theme="couture"] .stickies.wbn .ink{display:none!important}
 html[data-theme="editorial"] .stickies.wbn .ink-ed{display:inline}
 html[data-theme="editorial"] .stickies.wbn .ink-ed text{font-family:'Inter',ui-sans-serif,system-ui,sans-serif!important}
 html[data-theme="editorial"] .stickies.wbn .ink-ed text[font-weight="600"]{font-family:'Inter Tight','Inter',ui-sans-serif,system-ui,sans-serif!important;font-weight:600!important;letter-spacing:-.02em}
@@ -70,3 +82,103 @@ html[data-theme="editorial"] #gate input{border:1px solid var(--ink)!important;b
 /* chat FAB and résumé keep their shapes, just cleaner */
 html[data-theme="editorial"] .rs-dlg{border-width:1px;border-radius:6px}
 @media (max-width:380px){header.site nav{gap:12px!important}header.site nav a{letter-spacing:.1em}}
+
+/* ---------- Couture theme: high-end fashion house ---------- */
+html[data-theme="couture"]{
+  --ink:#0d0d0d;--paper:#f6f2ea;--card:#fbf9f4;--mute:rgba(13,13,13,.58);--line:rgba(13,13,13,.16);
+  --blue:#0d0d0d;--mag:#0d0d0d;--red:#0d0d0d;
+  --strategy:#0d0d0d;--research:#3a3a3a;--analysis:#5a5a5a;--design:#0d0d0d;--results:#7a7a7a;
+  --disp:'Bodoni Moda',Didot,'Bodoni 72','Times New Roman',serif;
+  --body:'Jost','Futura','Helvetica Neue',sans-serif;
+  --util:'Jost','Futura','Helvetica Neue',sans-serif;
+  --hand:'Bodoni Moda',Didot,serif;
+}
+html[data-theme="couture"]{--bg:var(--paper)}
+html[data-theme="editorial"]{--bg:var(--paper)}
+html[data-theme="couture"] #work .wf-cat{color:var(--ink);font-family:var(--util);font-weight:400;letter-spacing:.3em}
+html[data-theme="couture"] .meta{letter-spacing:.2em!important}
+html[data-theme="couture"] header.site{background:linear-gradient(var(--paper) 60%,rgba(246,242,234,0))}
+html[data-theme="couture"] body{background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:300;-webkit-font-smoothing:antialiased}
+html[data-theme="couture"] ::selection{background:#0d0d0d;color:#f6f2ea}
+
+/* type: Didone display, light geometric body, wide-tracked caps for labels */
+html[data-theme="couture"] h1,html[data-theme="couture"] h2,html[data-theme="couture"] h3,html[data-theme="couture"] h4,
+html[data-theme="couture"] .cs-h,html[data-theme="couture"] .disc span,html[data-theme="couture"] .role *{
+  font-family:var(--disp)!important;font-weight:400!important;letter-spacing:-.01em;text-transform:none}
+html[data-theme="couture"] h1{line-height:.96;letter-spacing:-.025em}
+html[data-theme="couture"] h1 em,html[data-theme="couture"] h2 em{font-style:italic;color:var(--ink)!important;font-family:var(--disp)!important}
+html[data-theme="couture"] p,html[data-theme="couture"] li,html[data-theme="couture"] blockquote{font-family:var(--body);font-weight:300;line-height:1.75}
+html[data-theme="couture"] .label,html[data-theme="couture"] .eyebrow,html[data-theme="couture"] .meta,html[data-theme="couture"] .kicker,
+html[data-theme="couture"] header.site nav a,html[data-theme="couture"] .csCue,html[data-theme="couture"] .catLabel,html[data-theme="couture"] footer{
+  font-family:var(--util)!important;font-weight:400!important;letter-spacing:.32em!important;text-transform:uppercase;color:var(--ink)}
+html[data-theme="couture"] header.site nav a::after{height:1px}
+html[data-theme="couture"] .label i,html[data-theme="couture"] .eyebrow i{background:var(--ink)}
+html[data-theme="couture"] svg text,html[data-theme="couture"] svg tspan{font-family:var(--util)!important;font-weight:400;letter-spacing:.02em}
+html[data-theme="couture"] [style*="Caveat"],html[data-theme="couture"] [style*="Permanent Marker"],html[data-theme="couture"] [style*="Patrick Hand"]{font-family:var(--disp)!important;font-style:italic}
+
+/* imagery in black and white; no sketch wobble or doodles */
+/* black-and-white imagery on the home page only; case study images stay in colour */
+html[data-theme="couture"][data-home] main svg,html[data-theme="couture"][data-home] main img,html[data-theme="couture"][data-home] main video,html[data-theme="couture"][data-home] main iframe,
+html[data-theme="couture"][data-home] .sitefig,html[data-theme="couture"][data-home] .vframe{filter:grayscale(1) contrast(1.06)}
+html[data-theme="couture"] svg [filter]{filter:none!important}
+html[data-theme="couture"] .dl-layer{display:none!important}
+
+/* frames, cards, buttons: hairline, square, no shadow */
+html[data-theme="couture"] .vframe,html[data-theme="couture"] .sitefig,html[data-theme="couture"] .plate figure,
+html[data-theme="couture"] .pcode,html[data-theme="couture"] .pcard,html[data-theme="couture"] .pthumb,
+html[data-theme="couture"] .aicard,html[data-theme="couture"] .sf-video,html[data-theme="couture"] .wbsfig,
+html[data-theme="couture"] .hl-chip,html[data-theme="couture"] header.board{
+  border:1px solid var(--ink)!important;border-radius:0!important;box-shadow:none!important;background:var(--card)}
+html[data-theme="couture"] .aistats{border-top:1px solid var(--ink)!important;border-bottom:1px solid var(--ink)!important}
+html[data-theme="couture"] .phase li:not(.ai)+li.ai{border-top:1px solid var(--line)}
+html[data-theme="couture"] .btn,html[data-theme="couture"] button.copybtn,html[data-theme="couture"] .sendbtn{
+  border-radius:0!important;border:1px solid var(--ink)!important;background:var(--ink);color:var(--paper);font-family:var(--util)!important;font-weight:400!important;letter-spacing:.32em!important}
+html[data-theme="couture"] .btn:hover,html[data-theme="couture"] .sendbtn:hover{background:transparent;color:var(--ink)}
+html[data-theme="couture"] input,html[data-theme="couture"] textarea{border-radius:0!important;border:0!important;border-bottom:1px solid var(--ink)!important;background:transparent!important;font-family:var(--body)}
+html[data-theme="couture"] .csCard:focus-visible{outline:1px solid var(--ink);outline-offset:10px}
+html[data-theme="couture"] .wfilter button{border-radius:0;border:1px solid var(--ink);background:transparent;font-weight:400;letter-spacing:.28em}
+html[data-theme="couture"] .wfilter button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+html[data-theme="couture"] .wfilter sup{background:transparent;color:inherit;border-radius:0}
+html[data-theme="couture"] .theme-btn{border-radius:0;border-width:1px;font-weight:400;letter-spacing:.3em}
+html[data-theme="couture"] .theme-menu{border-radius:0;border-width:1px;box-shadow:none}
+html[data-theme="couture"] .theme-menu button{border-radius:0;font-weight:400;letter-spacing:.26em}
+html[data-theme="couture"] #gate-f,html[data-theme="couture"] #gate form{border:1px solid var(--ink)!important;border-radius:0!important;box-shadow:none!important;background:var(--paper)!important}
+html[data-theme="couture"] #gate input{border:0!important;border-bottom:1px solid var(--ink)!important;border-radius:0!important}
+html[data-theme="couture"] .rs-dlg{border-width:1px;border-radius:0}
+
+/* Process: single fine ring, Didone phase names */
+html[data-theme="couture"] .wbproc .wbB{display:none}
+html[data-theme="couture"] .wbproc .wbf{fill:none!important;stroke:#0d0d0d;stroke-width:1;r:66px;stroke-opacity:calc(var(--fo,0) * 10)}
+html[data-theme="couture"] .wbproc .disc .wbA{display:none}
+html[data-theme="couture"] .wbproc .parrow .wbA{stroke-width:1;transform:none!important}
+html[data-theme="couture"] .wbproc .disc span{font-size:clamp(16px,1.5vw,21px)!important;font-style:italic}
+html[data-theme="couture"] .wbproc .phase ul{font-family:var(--body);font-weight:300;font-size:13px;line-height:1.7;letter-spacing:.02em;color:var(--mute)}
+html[data-theme="couture"] .wbproc .phase li.ai{color:var(--ink);font-style:normal}
+
+/* How I Work: ivory lookbook cards */
+html[data-theme="couture"] .stickies.wbn .cel,html[data-theme="couture"] .stickies.wbn .shadow{display:none}
+html[data-theme="couture"] .stickies.wbn .paper{fill:#fbf9f4!important}
+html[data-theme="couture"] .stickies.wbn .wbo{stroke:#0d0d0d;stroke-width:1}
+html[data-theme="couture"] .stickies.wbn .sticky{--r:0deg!important}
+html[data-theme="couture"] .stickies.wbn .ink-cx text[font-weight="500"]{font-family:'Bodoni Moda',Didot,serif!important;font-weight:500!important;letter-spacing:-.01em}
+html[data-theme="couture"] .stickies.wbn .ink-cx text[font-weight="300"]{font-family:'Jost',sans-serif!important;font-weight:300!important;letter-spacing:.01em}
+@media (max-width:700px){html[data-theme="couture"] header.site nav a{letter-spacing:.14em!important}html[data-theme="couture"] header.site nav{gap:12px!important}html[data-theme="couture"] .label,html[data-theme="couture"] .eyebrow{letter-spacing:.24em!important}}
+@media (max-width:380px){html[data-theme="couture"] header.site nav a{letter-spacing:.07em!important}html[data-theme="couture"] header.site nav{gap:10px!important}}
+
+/* couture-path: Path timeline in a warm grey ramp with hairline ink outlines (no blues) */
+html[data-theme="couture"] #path .chev{position:relative;background:#0d0d0d!important;isolation:isolate}
+html[data-theme="couture"] #path .chev::before{content:"";position:absolute;inset:1px;clip-path:inherit;background:var(--cbg,#f1ede6);z-index:-1}
+html[data-theme="couture"] #path .chev span{position:relative;font-family:var(--util)!important;font-weight:400;letter-spacing:.24em;text-transform:uppercase;font-size:9.5px}
+html[data-theme="couture"] #path .role::before{box-shadow:none!important;border:1px solid #0d0d0d}
+html[data-theme="couture"] #path .chev[style*="bg:#e6ecf4"],html[data-theme="couture"] #path .chev[style*="bg: #e6ecf4"]{--cbg:#f1ede6;color:#0d0d0d!important}
+html[data-theme="couture"] #path .role[style*="seg:#e6ecf4"],html[data-theme="couture"] #path .role[style*="seg: #e6ecf4"]{--seg:#f1ede6!important}
+html[data-theme="couture"] #path .chev[style*="bg:#cfdaea"],html[data-theme="couture"] #path .chev[style*="bg: #cfdaea"]{--cbg:#e2ddd5;color:#0d0d0d!important}
+html[data-theme="couture"] #path .role[style*="seg:#cfdaea"],html[data-theme="couture"] #path .role[style*="seg: #cfdaea"]{--seg:#e2ddd5!important}
+html[data-theme="couture"] #path .chev[style*="bg:#a9bdd9"],html[data-theme="couture"] #path .chev[style*="bg: #a9bdd9"]{--cbg:#c9c4bc;color:#0d0d0d!important}
+html[data-theme="couture"] #path .role[style*="seg:#a9bdd9"],html[data-theme="couture"] #path .role[style*="seg: #a9bdd9"]{--seg:#c9c4bc!important}
+html[data-theme="couture"] #path .chev[style*="bg:#4e74aa"],html[data-theme="couture"] #path .chev[style*="bg: #4e74aa"]{--cbg:#8f8b85;color:#f6f2ea!important}
+html[data-theme="couture"] #path .role[style*="seg:#4e74aa"],html[data-theme="couture"] #path .role[style*="seg: #4e74aa"]{--seg:#8f8b85!important}
+html[data-theme="couture"] #path .chev[style*="bg:#33619b"],html[data-theme="couture"] #path .chev[style*="bg: #33619b"]{--cbg:#5b5955;color:#f6f2ea!important}
+html[data-theme="couture"] #path .role[style*="seg:#33619b"],html[data-theme="couture"] #path .role[style*="seg: #33619b"]{--seg:#5b5955!important}
+html[data-theme="couture"] #path .chev[style*="bg:#2b2e33"],html[data-theme="couture"] #path .chev[style*="bg: #2b2e33"]{--cbg:#1a1a1a;color:#f6f2ea!important}
+html[data-theme="couture"] #path .role[style*="seg:#2b2e33"],html[data-theme="couture"] #path .role[style*="seg: #2b2e33"]{--seg:#1a1a1a!important}
