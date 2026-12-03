@@ -1,4 +1,4 @@
-/* Site style: "sketch" (default, hand-drawn whiteboard), "editorial" (clean sans) or "couture" (high-end fashion).
+/* Site style: "couture" (default, high-end fashion), "sketch" (hand-drawn whiteboard) or "editorial" (clean sans).
    Loaded in <head> so the chosen style applies before first paint; the visitor's pick is remembered. */
 (function(){
   var KEY='rh-theme',R=document.documentElement;
@@ -7,8 +7,8 @@
     editorial:'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap',
     couture:'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Jost:wght@300;400;500&display=swap'
   };
-  var t='sketch';try{t=localStorage.getItem(KEY)||'sketch'}catch(e){}
-  if(!THEMES.some(function(x){return x[0]===t}))t='sketch';
+  var DEF='couture',t=DEF;try{t=localStorage.getItem(KEY)||DEF}catch(e){}
+  if(!THEMES.some(function(x){return x[0]===t}))t=DEF;
   function fonts(v){if(!FONTS[v]||document.getElementById('fonts-'+v))return;var l=document.createElement('link');l.id='fonts-'+v;l.rel='stylesheet';l.href=FONTS[v];(document.head||R).appendChild(l)}
   function label(v){for(var i=0;i<THEMES.length;i++)if(THEMES[i][0]===v)return THEMES[i][1];return 'Sketch'}
   function apply(v){
@@ -23,11 +23,11 @@
   if(/(^|\/)(index\.html)?$/.test(location.pathname))R.setAttribute('data-home','');
   document.addEventListener('DOMContentLoaded',function(){if(document.getElementById('sxpin'))R.setAttribute('data-home','');else R.removeAttribute('data-home')});
   function mount(){
-    var h=document.querySelector('header.site');if(!h||document.getElementById('themeBtn'))return;
+    var h=document.querySelector('body > footer, main ~ footer, footer');if(!h||document.getElementById('themeBtn'))return;
     var w=document.createElement('div');w.className='theme-wrap';
     w.innerHTML='<button type="button" id="themeBtn" class="theme-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="themeMenu"><span class="tb-k" aria-hidden="true">Style</span><span class="tb-v"></span><span class="tb-c" aria-hidden="true">▾</span></button>'+
       '<div id="themeMenu" class="theme-menu" role="menu" aria-label="Site style" hidden>'+THEMES.map(function(x){return '<button type="button" role="menuitemradio" data-v="'+x[0]+'" aria-checked="false"><span class="tm-dot" aria-hidden="true"></span>'+x[1]+'</button>'}).join('')+'</div>';
-    var nav=h.querySelector('nav');if(nav)nav.after(w);else h.appendChild(w);
+    h.appendChild(w);
     var b=w.querySelector('#themeBtn'),m=w.querySelector('#themeMenu');
     function items(){return [].slice.call(m.querySelectorAll('[role=menuitemradio]'))}
     function openM(focusCur){m.hidden=false;b.setAttribute('aria-expanded','true');var c=m.querySelector('[aria-checked=true]')||items()[0];if(focusCur)c.focus()}

@@ -82,14 +82,14 @@ function intent(q){
   return {t:'The quickest way is LinkedIn. There’s also a contact form at the bottom of the home page.',links:[['LinkedIn','https://www.linkedin.com/in/robert-oscar-hendry'],['Contact form','index.html#contact']]};
  if(/\b(what (does|do) (he|oscar|you guys) do|who is (he|oscar|robert)|about (him|oscar)|what is his (job|role|title)|current (job|role|title)|where does he work( now)?)\b/.test(s))
   return {t:'Oscar is Head of UX Architecture and Design Systems at CDK Global. He has twenty years of running the full UX process, from requirements and research to testing and analytics, now with AI in every phase. He started as a prototyper (creative technologist) in a UX lab and grew into an architect of design systems, information architecture and platforms.',src:['Home · About','index.html#about'],chips:['Which companies has he worked at?','What is his process?','Show me a case study']};
- if(/\b(r[eé]sum[eé]s?|cv|curriculum vitae)\b/.test(s)&&!/\b(what|which|when|where|how|did|does)\b/.test(s.replace(/^(can i |could i |show me |see |view |open |download |get )/,'')))
-  return {t:'Here’s Oscar’s résumé. It opens over the page, and you can print it or save it as a PDF from there.',links:[['View résumé','index.html#resume'],['Open in a new tab','resume.html']]};
+ if(/\b(r[eé]sum[eé]s?|cv|curriculum vitae)(?![a-z])/.test(s)&&!/\b(what|which|when|did|does)\b/.test(s.replace(/^(can i |could i |show me |see |view |open |download |get )/,'')))
+  return {t:'Here’s Oscar’s résumé. It opens as its own page, and you can print it or save it as a PDF from there.',links:[['View résumé','resume.html']]};
  if(/\b(how big is (his |the )?team|team size|size of (his |the )?team|how many (designers|people|reports)|does he (manage|lead))\b/.test(s))
   return {t:'At CDK Global he leads a team of 12 designers as a player-coach, across strategy and hands-on work. Earlier he built BitGo’s design department to ten-plus people across time zones, and managed a team of four across EMEA, AMER and APAC at Salesforce.',src:['Résumé','index.html#resume']};
  if(/\b(compan(y|ies)|worked (at|for)|employers?|career|work history|resume|cv|background|previous(ly)? (jobs?|roles?))\b/.test(s))
   return {t:'His path runs through Apollo Education Group, an independent practice, Salesforce, BitGo, Wells Fargo and, now, CDK Global. Roles along the way: Senior Creative Technologist, Product Manager, UX/UI Architect, Senior UX Group Research & Strategy Manager, Head of Design, and Head of UX Architecture and Design Systems.',src:['Home · Path','index.html#path'],links:[['View résumé','index.html#resume']],chips:['What was his role at BitGo?','Tell me about Salesforce','How do I contact him?']};
  if(/\b(case stud(y|ies)|portfolio|projects?|show me (a |some )?(work|case))\b/.test(s)&&!/\b(radial|bitgo|salesforce|unify|apollo|aiva|misdoc|mis|install|patent|chatbot)\b/.test(s))
-  return {t:'There are five groups of case studies: Research, Strategy & AI-Assisted UX; Design Systems; Platform Design; AI Conversational Design; and a Patent. A few good places to start:',links:[['Radial Design System','radial.html'],['Salesforce Framework','salesforce.html'],['Unify Platform','unify.html'],['AIVA Platform Assistant','aiva-assistant.html'],['All case studies','index.html#work']]};
+  return {t:'There are five groups of case studies: Platform Design; AI Conversational Design; Research, Strategy & AI-Assisted UX; Design Systems; and Accessibility. Each one opens with a password from Oscar. A few good places to start:',links:[['Unify Platform','unify.html'],['AIVA Platform Assistant','aiva-assistant.html'],['UX Measurement for Executives','ux-measurement.html'],['Radial Design System','radial.html'],['All case studies','index.html#work']]};
  if(/\b(process|method|how does he work|approach)\b/.test(s)&&s.split(' ').length<8)
   return {t:'His process runs Strategy → Research → Analysis → AI Context → Design → Results. Strategy covers requirements, goals and measurement; research covers interviews, surveys, testing and analytics; analysis turns that into personas, task flows and experience maps; every artifact becomes AI context; design runs from sketches and wireframes to tested prototypes; results are tracked with KPIs, analytics and voice of customer.',src:['Home · Process','index.html#process']};
  if(/\b(meaning of life|weather|stock|bitcoin price|lottery|recipe|sports? score)\b/.test(s))return {t:joke()};
@@ -186,5 +186,8 @@ function answer(q){
  var txt=bestSentences(c.t,q,2);
  return {t:txt,src:[label(c),link],links:others.length?others.map(function(o){return ['Also: '+o[0],o[1]]}):null}}
 
+/* small hook so other site scripts (mood.js) can open the chat with a message and suggestions */
+window.ohChat={isOpen:function(){return !!(box&&box.classList.contains('open'))},
+ offer:function(text,list){if(!box)return;open();if(text)say({t:text});if(list)setChips(list);setTimeout(function(){log.scrollTop=log.scrollHeight},30)}};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
 })();
