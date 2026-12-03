@@ -1,4 +1,4 @@
-/* Site style: "couture" (default, high-end fashion), "sketch" (hand-drawn whiteboard) or "stark" (bold Swiss design-house grotesk).
+/* Site style: "stark" (default, bold Swiss design-house grotesk), "couture" (high-end fashion) or "sketch" (hand-drawn whiteboard).
    Loaded in <head> so the chosen style applies before first paint; the visitor's pick is remembered. */
 (function(){
   var KEY='rh-theme',R=document.documentElement;
@@ -7,7 +7,7 @@
     stark:'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;700&display=swap',
     couture:'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Jost:wght@300;400;500&display=swap'
   };
-  var DEF='couture',t=DEF;try{t=localStorage.getItem(KEY)||DEF}catch(e){}
+  var DEF='stark',t=DEF;try{t=localStorage.getItem(KEY)||DEF}catch(e){}
   if(t==='editorial'){t='stark';try{localStorage.setItem(KEY,t)}catch(e){}}
   if(!THEMES.some(function(x){return x[0]===t}))t=DEF;
   function fonts(v){if(!FONTS[v]||document.getElementById('fonts-'+v))return;var l=document.createElement('link');l.id='fonts-'+v;l.rel='stylesheet';l.href=FONTS[v];(document.head||R).appendChild(l)}
