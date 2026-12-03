@@ -5,8 +5,8 @@ if (!window.HL) return;
 const { Cam, fit, proj, facing, rings, circ, prism, mk, solid, put, open, spring, stepS, register, pointer, disposer, inject, clamp, lerp } = HL;
 
 /* parts: every build() returns the same parts in the same order, back to front */
-const box = (x0, y0, x1, y1, z0, z1, o = {}) => ({ k: 'b', x0, y0, x1, y1, z0, z1: Math.max(z1, z0 + 0.6), r: o.r ?? 2.5, hi: !!o.hi });
-const cyl = (cx, cy, R, z0, z1, o = {}) => ({ k: 'c', cx, cy, R, z0, z1: Math.max(z1, z0 + 0.6), hi: !!o.hi });
+const box = (x0, y0, x1, y1, z0, z1, o = {}) => ({ k: 'b', x0, y0, x1, y1, z0, z1: Math.max(z1, z0 + 0.6), r: o.r ?? 2.5, hi: !!o.hi, op: o.op ?? 1, grey: !!o.grey });
+const cyl = (cx, cy, R, z0, z1, o = {}) => ({ k: 'c', cx, cy, R, z0, z1: Math.max(z1, z0 + 0.6), hi: !!o.hi, op: o.op ?? 1 });
 const line = (pts, cls = 'lo') => ({ k: 'l', pts, cls });
 const shift = (ring, cx, cy) => ring.map((q) => ({ ...q, u: q.u + cx, v: q.v + cy }));
 const ease = (v) => { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); };
@@ -32,12 +32,16 @@ const FIG = {
       cyl(45, 45, 16, 3, 7), cyl(45, 45, 16, 8.5, 12.5), cyl(45, 45, 16, 14, 18, { hi: 1 }),
       cyl(B[0], B[1], 5, 0, h), cyl(Cc[0], Cc[1], 5, 0, h),
     ]; } },
-  unify: { label: 'A single doorway standing in front of a platform that carries nine product tiles.',
+  unify: { label: 'A platform that slides in and carries six product tiles, three of them grey, dropped onto it one by one.',
     cap: 'One front door, then every product behind it.',
-    build(t) { const rest = [2, 5, 3, 6, 2, 4, 3, 5, 2], p = [box(0, 0, 86, 86, -6, 0, { r: 11 })];
-      for (let s = 0; s <= 4; s++) for (let i = 0; i < 3; i++) { const j = s - i; if (j < 0 || j > 2) continue;
-        const x = 6 + i * 27, y = 6 + j * 27; p.push(box(x, y, x + 20, y + 20, 0, 3 + rest[i * 3 + j] + t * (5 + 3 * Math.sin(i * 2 + j)), { r: 4 })); }
-      p.push(line([[86, 43, 0.2], [118, 43, 0.2]], 'dash'), box(104, 25, 109, 30, 0, 30, { r: 1.5 }), box(104, 56, 109, 61, 0, 30, { r: 1.5 }), box(103, 24, 110, 62, 30, 35, { r: 2, hi: 1 }));
+    introDur: 2.6, ownIntro: true,
+    /* e: intro progress 0..1. The plate slides in from the left, then the nine tiles drop onto it in turn. */
+    build(t, u, e = 1) { const rest = [2, 5, 3, 6, 2, 4, 3, 5, 2], dx = -150 * Math.pow(1 - ease(clamp(e / 0.32, 0, 1)), 2);
+      const p = [box(dx, 0, 86 + dx, 86, -6, 0, { r: 11 })]; let n = 0;
+      const OFF = ['2,0', '0,2', '2,2'], GREY = ['1,0', '0,1', '1,2'];
+      for (let s = 0; s <= 4; s++) for (let i = 0; i < 3; i++) { const j = s - i; if (j < 0 || j > 2 || OFF.includes(i + ',' + j)) continue;
+        const x = 6 + i * 27 + dx, y = 6 + j * 27, d = clamp((e - 0.34 - n * 0.09) / 0.18, 0, 1), fall = 46 * (1 - d) * (1 - d); n++;
+        p.push(box(x, y, x + 20, y + 20, fall, fall + 3 + rest[i * 3 + j] + t * (5 + 3 * Math.sin(i * 2 + j)), { r: 4, op: d > 0 ? 1 : 0, grey: GREY.includes(i + ',' + j) })); }
       return p; } },
   'unify-nav': { label: 'An app window with a navigation rail, and three people in front of it; the rail changes with the person chosen.',
     cap: 'Same product, different navigation, depending on who walks up to it.',
@@ -116,7 +120,31 @@ const FIG = {
       return p; } },
 };
 
+/* Shared intro, the Unify sequence applied to every figure: the largest base slab slides in from the left,
+   then the other parts drop onto it one at a time, already in the hover pose. e: intro progress 0..1. */
+function introOf(fig) {
+  if (fig.ownIntro) return fig;
+  const parts = fig.build(1, fig.rest ?? 0.5), area = (q) => (q.k === 'b' ? (q.x1 - q.x0) * (q.y1 - q.y0) : q.k === 'c' ? Math.PI * q.R * q.R : 0);
+  const sizes = parts.map(area), big = Math.max(...sizes), bi = sizes.indexOf(big), second = Math.max(0, ...sizes.filter((_, i) => i !== bi));
+  const base = big > 1.8 * second ? bi : -1, drops = parts.map((q, i) => (i !== base && q.k !== 'l' ? i : -1)).filter((i) => i >= 0), N = drops.length;
+  const slide = base >= 0 ? 0.3 : 0, step = Math.min(0.09, (0.94 - slide - 0.18) / Math.max(1, N - 1));
+  return { ...fig, introDur: fig.introDur || Math.min(4.2, 1.4 + N * 0.24), build(t, u, e = 1) {
+    const ps = fig.build(t, u); if (e >= 1) return ps;
+    const dx = base >= 0 ? -150 * Math.pow(1 - ease(clamp(e / slide, 0, 1)), 2) : 0, on = base >= 0 ? clamp((e - slide * 0.4) / (slide * 0.6), 0, 1) : clamp(e / 0.15, 0, 1);
+    return ps.map((q, i) => {
+      const k = drops.indexOf(i);
+      if (k < 0) { /* the slab and the lines drawn on it travel together */
+        if (q.k === 'b') return { ...q, x0: q.x0 + dx, x1: q.x1 + dx };
+        if (q.k === 'c') return { ...q, cx: q.cx + dx };
+        return { ...q, pts: q.pts.map((p) => [p[0] + dx, p[1], p[2]]), op: on };
+      }
+      const d = clamp((e - slide - 0.04 - k * step) / 0.18, 0, 1), f = 46 * (1 - d) * (1 - d);
+      return { ...q, z0: q.z0 + f, z1: q.z1 + f, op: d > 0 ? 1 : 0 };
+    }); } };
+}
+
 function mount(stage, fig, intro, pose) {
+  if (intro && !pose) fig = introOf(fig);
   const bag = disposer(); inject(document);
   stage.setAttribute('data-hairline', 'oh-' + stage.dataset.iso); stage.setAttribute('role', 'img'); stage.setAttribute('aria-label', fig.label);
   const svg = mk('svg', { viewBox: '0 0 400 320', 'aria-hidden': 'true' }, stage), g = mk('g', {}, svg), uRest = fig.rest ?? 0.5;
@@ -133,10 +161,12 @@ function mount(stage, fig, intro, pose) {
   const P = proj(C), front = facing(C);
   const els = fig.build(0, uRest).map((q) => (q.k === 'l' ? mk('path', { class: 'nf ' + q.cls }, g) : solid(g)));
   let last = '';
-  function draw(t, u) {
-    const key = t.toFixed(3) + '|' + u.toFixed(3); if (key === last) return; last = key;
-    fig.build(t, u).forEach((q, i) => { const el = els[i];
-      if (q.k === 'l') { el.setAttribute('d', open(q.pts.map((p) => P(p[0], p[1], p[2])))); return; }
+  function draw(t, u, e = 1) {
+    const key = t.toFixed(3) + '|' + u.toFixed(3) + '|' + e.toFixed(3); if (key === last) return; last = key;
+    fig.build(t, u, e).forEach((q, i) => { const el = els[i];
+      if (el.g) el.g.style.opacity = q.op ?? 1;
+      if (el.sil) el.sil.style.fill = q.grey ? 'color-mix(in srgb, var(--hl-lo) 60%, var(--hl-plate))' : '';
+      if (q.k === 'l') { el.setAttribute('d', open(q.pts.map((p) => P(p[0], p[1], p[2])))); el.style.opacity = q.op ?? 1; return; }
       let ring, inner;
       if (q.k === 'b') [ring, inner] = rings(q.x0, q.y0, q.x1, q.y1, q.r, Math.min(1.2, (Math.min(q.x1 - q.x0, q.y1 - q.y0)) / 4));
       else { ring = shift(circ(q.R, 28), q.cx, q.cy); inner = shift(circ(Math.max(0.4, q.R - Math.min(1.2, q.R / 3)), 28), q.cx, q.cy); }
@@ -144,21 +174,29 @@ function mount(stage, fig, intro, pose) {
     });
   }
   if (pose) { draw(pose[0], pose[1] ?? uRest); return bag.dispose; }
-  const ts = spring(0), us = spring(uRest); let inside = false, clock = 0, played = !intro;
+  const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, ID = intro && fig.introDur && !RM ? fig.introDur : 0;
+  const ts = spring(ID ? 1 : 0), us = spring(ID ? 0.85 : uRest); let inside = false, clock = 0, played = !intro;
+  let reps = ID ? 1 : 0; /* intro figures replay once, 2 s after the first run settles */
   const loop = register(stage, (dt) => {
     clock += dt;
-    if (!inside) { const on = !played && clock > 0.5 && clock < 2.1; ts.t = on ? 1 : 0; us.t = on ? 0.85 : uRest; if (clock >= 2.1) played = true; }
-    const a = stepS(ts, dt), b = stepS(us, dt); draw(clamp(ts.x, 0, 1), clamp(us.x, 0, 1));
-    return a || b || !played;
+    if (inside) reps = 0;
+    if (reps && played && clock - ID > 1.6 + 2) { reps--; clock = 0; played = false; }
+    const e = ID ? clamp(clock / ID, 0, 1) : 1, c2 = clock - ID;
+    if (!inside) { const on = !played && (ID ? c2 < 1.6 : c2 > 0.5 && c2 < 2.1); ts.t = on ? 1 : 0; us.t = on ? 0.85 : uRest; if (c2 >= (ID ? 1.6 : 2.1)) played = true; }
+    const a = stepS(ts, dt), b = stepS(us, dt); draw(clamp(ts.x, 0, 1), clamp(us.x, 0, 1), e);
+    return a || b || !played || e < 1 || reps > 0;
   });
   bag.add(loop.unregister);
   bag.add(pointer(stage, { move([x]) { inside = true; played = true; ts.t = 1; us.t = clamp((x - 60) / 280, 0, 1); loop.wake(); }, leave() { inside = false; loop.wake(); } }));
-  draw(0, uRest); loop.wake();
+  draw(ID ? 1 : 0, ID ? 0.85 : uRest, ID ? 0 : 1); loop.wake();
   return bag.dispose;
 }
 
 const slots = [...document.querySelectorAll('[data-iso]')];
-const go = (el) => { const fig = FIG[el.dataset.iso]; if (!fig || el.dataset.on) return; el.dataset.on = '1';
+const DOC = document.documentElement, busy = () => DOC.classList.contains('pg-loading');
+/* wait for the page loader to clear, so the intro plays where people can see it */
+const go = (el) => { if (busy() && !el.classList.contains('hl-chip')) { const mo = new MutationObserver(() => { if (!busy()) { mo.disconnect(); go(el); } }); mo.observe(DOC, { attributes: true, attributeFilter: ['class'] }); return; }
+  const fig = FIG[el.dataset.iso]; if (!fig || el.dataset.on) return; el.dataset.on = '1';
   try { mount(el, fig, !el.classList.contains('hl-chip')); if (el.classList.contains('hl-chip')) { el.setAttribute('aria-hidden', 'true'); el.removeAttribute('role'); el.removeAttribute('aria-label'); } el.classList.add('hl-in'); } catch (e) { el.hidden = true; console.error(e); } };
 if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); go(e.target); } }), { rootMargin: '200px' }); slots.forEach((s) => io.observe(s)); } else slots.forEach(go);
 window.OH_ISO = { FIG, mount };
