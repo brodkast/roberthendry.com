@@ -2,12 +2,15 @@
 // Drawn on the hairline kernel (vendor/hairline-kernel.js, MIT, Lucas Marques): rounded solids, one stroke, one highlight.
 (() => {
 if (!window.HL) return;
-const { Cam, fit, proj, facing, rings, circ, prism, mk, solid, put, open, spring, stepS, register, pointer, disposer, inject, clamp, lerp } = HL;
+const { Cam, fit, proj, facing, rings, circ, prism, mk, solid, put, open, spring, stepS, register, pointer, disposer, inject, clamp, lerp, hull, ringAt, poly } = HL;
 
 /* parts: every build() returns the same parts in the same order, back to front */
-const box = (x0, y0, x1, y1, z0, z1, o = {}) => ({ k: 'b', x0, y0, x1, y1, z0, z1: Math.max(z1, z0 + 0.6), r: o.r ?? 2.5, hi: !!o.hi, op: o.op ?? 1, grey: !!o.grey, rot: o.rot || 0 });
+const box = (x0, y0, x1, y1, z0, z1, o = {}) => ({ k: 'b', x0, y0, x1, y1, z0, z1: Math.max(z1, z0 + 0.6), r: o.r ?? 2.5, hi: !!o.hi, op: o.op ?? 1, grey: !!o.grey, rot: o.rot || 0, pivot: !!o.pivot });
 const cyl = (cx, cy, R, z0, z1, o = {}) => ({ k: 'c', cx, cy, R, z0, z1: Math.max(z1, z0 + 0.6), hi: !!o.hi, op: o.op ?? 1 });
 const line = (pts, cls = 'lo') => ({ k: 'l', pts, cls });
+const cone = (cx, cy, R0, R1, z0, z1, o = {}) => ({ k: 'n', cx, cy, R0, R1, z0, z1, hi: !!o.hi, op: o.op ?? 1 });
+/* a solid lying along y: radius R0 at y0, R1 at y1, its axis at height zc above x (a marker body, or with R1 < R0 a tapered cap) */
+const lie = (x, y0, y1, zc, R0, R1, o = {}) => ({ k: 'h', x, y0, y1, zc, R0, R1, hi: !!o.hi, op: o.op ?? 1, end: !!o.end });
 const shift = (ring, cx, cy) => ring.map((q) => ({ ...q, u: q.u + cx, v: q.v + cy }));
 const ease = (v) => { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); };
 
@@ -48,6 +51,34 @@ const FIG = {
     cap: 'A blank canvas. The interface is drawn when you ask for it.',
     ownIntro: true, spin: 15, /* degrees per second */
     build(t, u, e = 1, a = 0) { return [box(-42, -42, 42, 42, -5, 0, { r: 12, rot: a })]; } },
+  /* "connect": a whiteboard, still, with a diagram already drawn on it; three capped markers lie on it and roll
+     slowly back and forth across it. Background for the home contact section. (spin is used only as a clock.) */
+  connect: { label: 'A whiteboard with a network diagram drawn on it, and three capped markers rolling across it.',
+    ownIntro: true, spin: 1, stopAt: 2.2,
+    build(t, u, e = 1, a = 0) {
+      /* the markers roll, then ease to a stop 2 s after the board comes into view */
+      const sv = clamp(a / 2, 0, 1), T = 6 * (1 - (1 - sv) * (1 - sv)), L = (pts, cls = '') => line(pts.map(([x, y]) => [x, y, 0.15]), cls);
+      const circle = (x, y, r, n = 18) => [...Array(n + 1).keys()].map((k) => [x + r * Math.cos(k / n * 2 * Math.PI), y + r * Math.sin(k / n * 2 * Math.PI)]);
+      const p = [box(-66, -44, 66, 44, -3, 0, { r: 3 })];
+      p.push(line([[-62, -40, 0.1], [62, -40, 0.1], [62, 40, 0.1], [-62, 40, 0.1], [-62, -40, 0.1]], 'lo'));
+      /* the drawing: a hub and five nodes, every link drawn; a small flow of three boxes; an underline */
+      const hub = [-10, 4], nodes = [[-40, -14], [-42, 22], [14, -16], [22, 16], [-8, 30]];
+      p.push(L(circle(hub[0], hub[1], 8, 22)));
+      nodes.forEach((n) => { const dx = n[0] - hub[0], dy = n[1] - hub[1], D = Math.hypot(dx, dy);
+        p.push(L([[hub[0] + dx / D * 8, hub[1] + dy / D * 8], [n[0] - dx / D * 5, n[1] - dy / D * 5]]), L(circle(n[0], n[1], 5, 14))); });
+      [[-50, -34], [-26, -34], [-2, -34]].forEach(([x, y], k) => { p.push(L([[x, y], [x + 16, y], [x + 16, y + 8], [x, y + 8], [x, y]])); if (k < 2) p.push(L([[x + 17, y + 4], [x + 23, y + 4]])); });
+      p.push(L([[34, -30], [40, -36], [46, -26], [52, -34], [58, -28]], 'lo'), L([[34, 32], [58, 32]], 'hi'), L([[36, 36], [54, 36]], 'lo'));
+      /* markers: body plus a slightly conical cap, lying along y, rolling along x; a stripe on the barrel shows the roll */
+      const R = 3.2, front = (th) => Math.sin(th) * 0.6 + Math.cos(th) * 0.6 > 0;
+      const ms = [[-30, 16, -40, 0.9, 0], [4, 22, -9, 0.6, 2.1], [36, 16, 14, 0.75, 4.2]].map(([xc, amp, y0, w, ph], k) => {
+        const x = xc + amp * Math.sin(T * w * 0.35 + ph); return { k, x, y0, th: x / R }; });
+      ms.sort((m, n) => m.x + m.y0 - (n.x + n.y0)).forEach((m) => {
+        p.push(lie(m.x, m.y0, m.y0 + 19, R, R, R));
+        const st = line([[m.x + R * Math.sin(m.th), m.y0 + 3, R + R * Math.cos(m.th)], [m.x + R * Math.sin(m.th), m.y0 + 16, R + R * Math.cos(m.th)]], 'lo');
+        st.op = front(m.th) ? 1 : 0; p.push(st);
+        p.push(lie(m.x, m.y0 + 18, m.y0 + 26, R, R + 0.6, R - 0.9, { hi: m.k === 1, end: true }));
+      });
+      return p; } },
   'unify-nav': { label: 'An app window with a navigation rail, and three people in front of it; the rail changes with the person chosen.',
     cap: 'Same product, different navigation, depending on who walks up to it.',
     rest: 0.5,
@@ -158,6 +189,8 @@ function mount(stage, fig, intro, pose) {
   for (const [t, u] of [[0, uRest], [1, 0], [1, 1], [1, uRest], [0.5, uRest]]) for (const q of [].concat(...(fig.spin ? [0, 45] : [0]).map((ang) => fig.build(t, u, 1, ang)))) {
     if (q.k === 'b') for (const x of [q.x0, q.x1]) for (const y of [q.y0, q.y1]) for (const z of [q.z0, q.z1]) pts.push([x, y, z]);
     else if (q.k === 'c') for (const a of [0, 1, 2, 3]) for (const z of [q.z0, q.z1]) pts.push([q.cx + q.R * Math.cos(a * Math.PI / 2), q.cy + q.R * Math.sin(a * Math.PI / 2), z]);
+    else if (q.k === 'h') for (const y of [q.y0, q.y1]) for (const d of [-1, 1]) pts.push([q.x + d * q.R0, y, q.zc + d * q.R0]);
+    else if (q.k === 'n') for (const a of [0, 1, 2, 3]) for (const z of [q.z0, q.z1]) pts.push([q.cx + q.R0 * Math.cos(a * Math.PI / 2), q.cy + q.R0 * Math.sin(a * Math.PI / 2), z]);
     else pts.push(...q.pts);
   }
   const P1 = proj(Cam(45, 0.5, 1)), s1 = pts.map((p) => P1(p[0], p[1], p[2]));
@@ -173,12 +206,18 @@ function mount(stage, fig, intro, pose) {
     fig.build(t, u, e, ang).forEach((q, i) => { const el = els[i];
       if (el.g) el.g.style.opacity = q.op ?? 1;
       if (el.sil) el.sil.style.fill = q.grey ? 'color-mix(in srgb, var(--hl-lo) 60%, var(--hl-plate))' : '';
-      if (q.k === 'l') { el.setAttribute('d', open(q.pts.map((p) => P(p[0], p[1], p[2])))); el.style.opacity = q.op ?? 1; return; }
+      if (q.k === 'l') { el.setAttribute('d', open(q.pts.map((p) => P(p[0], p[1], p[2])))); el.style.opacity = q.op ?? 1; const cl = 'nf ' + q.cls; if (el.getAttribute('class') !== cl) el.setAttribute('class', cl); return; }
       let ring, inner;
       if (q.k === 'b') [ring, inner] = rings(q.x0, q.y0, q.x1, q.y1, q.r, Math.min(1.2, (Math.min(q.x1 - q.x0, q.y1 - q.y0)) / 4));
-      if (q.k === 'b' && q.rot) { const cx = (q.x0 + q.x1) / 2, cy = (q.y0 + q.y1) / 2, c = Math.cos(q.rot * Math.PI / 180), sn = Math.sin(q.rot * Math.PI / 180);
+      if (q.k === 'b' && q.rot) { const cx = q.pivot ? 0 : (q.x0 + q.x1) / 2, cy = q.pivot ? 0 : (q.y0 + q.y1) / 2, c = Math.cos(q.rot * Math.PI / 180), sn = Math.sin(q.rot * Math.PI / 180);
         const R = (rg) => rg.map((p) => ({ ...p, u: cx + (p.u - cx) * c - (p.v - cy) * sn, v: cy + (p.u - cx) * sn + (p.v - cy) * c, nu: p.nu * c - p.nv * sn, nv: p.nu * sn + p.nv * c }));
         ring = R(ring); inner = R(inner); }
+      if (q.k === 'h') { const C0 = [], C1 = [];
+        for (let k = 0; k < 28; k++) { const f = k / 28 * 2 * Math.PI, cs = Math.cos(f), sn = Math.sin(f);
+          C0.push(P(q.x + q.R0 * sn, q.y0, q.zc + q.R0 * cs)); C1.push(P(q.x + q.R1 * sn, q.y1, q.zc + q.R1 * cs)); }
+        put(el, { sil: poly(hull(C0.concat(C1))), crease: q.end ? poly(C1) : '' }); el.sil.classList.toggle('hi', q.hi); return; }
+      if (q.k === 'n') { const r0 = shift(circ(q.R0, 28), q.cx, q.cy), r1 = shift(circ(q.R1, 28), q.cx, q.cy), top = ringAt(P, r1, q.z1);
+        put(el, { sil: poly(hull(ringAt(P, r0, q.z0).concat(top))), crease: poly(top) }); el.sil.classList.toggle('hi', q.hi); return; }
       if (q.k === 'c') { ring = shift(circ(q.R, 28), q.cx, q.cy); inner = shift(circ(Math.max(0.4, q.R - Math.min(1.2, q.R / 3)), 28), q.cx, q.cy); }
       put(el, prism(P, front, ring, inner, q.z0, q.z1)); el.sil.classList.toggle('hi', q.hi);
     });
@@ -194,7 +233,7 @@ function mount(stage, fig, intro, pose) {
     const e = ID ? clamp(clock / ID, 0, 1) : 1, c2 = clock - ID;
     if (!inside) { const on = !played && (ID ? c2 < 1.6 : c2 > 0.5 && c2 < 2.1); ts.t = on ? 1 : 0; us.t = on ? 0.85 : uRest; if (c2 >= (ID ? 1.6 : 2.1)) played = true; }
     const a = stepS(ts, dt), b = stepS(us, dt); draw(clamp(ts.x, 0, 1), clamp(us.x, 0, 1), e);
-    return a || b || !played || e < 1 || reps > 0 || (fig.spin && !RM0);
+    return a || b || !played || e < 1 || reps > 0 || (fig.spin && !RM0 && !(fig.stopAt && clock > fig.stopAt));
   });
   bag.add(loop.unregister);
   bag.add(pointer(stage, { move([x]) { inside = true; played = true; ts.t = 1; us.t = clamp((x - 60) / 280, 0, 1); loop.wake(); }, leave() { inside = false; loop.wake(); } }));

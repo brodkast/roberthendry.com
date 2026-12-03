@@ -311,3 +311,14 @@ a.next h2{font-size:clamp(15px,1.4vw,18px)!important;line-height:1.3!important;l
  .hero.wrap:not(.home) .scroll-cue{display:none!important}
  .hero.wrap:not(.home) .cols{margin-top:28px!important;padding-top:18px!important;gap:18px!important}
 }
+/* Chat: a quiet tab on the left edge instead of a round button (all styles) */
+#ohc-btn#ohc-btn{left:0;right:auto;top:50%;bottom:auto;width:30px;height:auto;padding:12px 0 14px;display:flex;flex-direction:column;align-items:center;gap:10px;
+ border:1px solid var(--line,rgba(43,46,51,.18))!important;border-left:0!important;border-radius:0 9px 9px 0!important;background:var(--paper,#fbfbfb)!important;
+ box-shadow:none!important;opacity:.55;transform:translateY(-50%)!important;transition:opacity .2s,width .2s,background .2s}
+#ohc-btn#ohc-btn:hover,#ohc-btn#ohc-btn:focus-visible{opacity:1;width:34px;transform:translateY(-50%)!important}
+#ohc-btn#ohc-btn .ohc-logo{display:none}
+#ohc-btn#ohc-btn::after{content:"Ask me";writing-mode:vertical-rl;transform:rotate(180deg);font:600 10px/1 var(--util,var(--body,system-ui));letter-spacing:.2em;text-transform:uppercase;color:var(--ink,#2b2e33)}
+#ohc-btn#ohc-btn[aria-expanded=true]{opacity:0;pointer-events:none}
+#ohc#ohc{left:max(14px,env(safe-area-inset-left));right:auto;transform-origin:bottom left}
+#ohm#ohm{left:44px;right:auto;top:calc(50% + 46px);bottom:auto;border-radius:4px 14px 14px 14px}
+@media(max-width:700px){#ohc#ohc{left:8px;right:8px}#ohm#ohm{left:40px;max-width:calc(100vw - 56px)}}
