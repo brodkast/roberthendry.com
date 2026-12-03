@@ -53,6 +53,18 @@ const FIG = {
     cap: 'A blank canvas. The interface is drawn when you ask for it.',
     ownIntro: true, spin: 15, /* degrees per second */
     build(t, u, e = 1, a = 0) { return [box(-42, -42, 42, 42, -5, 0, { r: 12, rot: a })]; } },
+  /* "coin": the default plane as a flat cylinder, like a coin, turning slowly (a mark on its face shows the turn). */
+  coin: { label: 'A flat coin-like disc: a three-part pie chart appears on its face, then it spins three times and stops.',
+    ownIntro: true, spin: 1, stopAt: 5.2, /* spin used as a clock: a = seconds */
+    build(t, u, e = 1, a = 0) {
+      const T = 4.4, k = clamp((a - 0.6) / T, 0, 1), ease = 1 - Math.pow(1 - k, 3);
+      const rot = ease * 3 * 2 * Math.PI, R = 33, z = 0.75, op = clamp(a / 0.6, 0, 1);
+      const ray = (deg) => { const r = rot + deg * Math.PI / 180; return line([[0, 0, z], [R * Math.cos(r), R * Math.sin(r), z]], 'lo'); };
+      const arc = (d0, d1, rr, cls) => { const pts = []; for (let i = 0; i <= 24; i++) { const r = rot + (d0 + (d1 - d0) * i / 24) * Math.PI / 180; pts.push([rr * Math.cos(r), rr * Math.sin(r), z]); } return line(pts, cls); };
+      const wedge = (d0, d1, cls) => { const pts = [[0, 0, z]]; for (let i = 0; i <= 24; i++) { const r = rot + (d0 + (d1 - d0) * i / 24) * Math.PI / 180; pts.push([R * Math.cos(r), R * Math.sin(r), z]); } pts.push([0, 0, z]); return line(pts, cls); };
+      const parts = [wedge(0, 150, 'pie1'), wedge(150, 250, 'pie2'), wedge(250, 360, 'pie3'), ray(0), ray(150), ray(250)];
+      parts.forEach((q) => { q.op = op; });
+      return [cyl(0, 0, 44, -6, 0), cyl(0, 0, 33, 0, 0.7), ...parts]; } },
   /* "connect": a whiteboard, still, with a diagram already drawn on it; three capped markers lie on it and roll
      slowly back and forth across it. Background for the home contact section. (spin is used only as a clock.) */
   connect: { label: 'A whiteboard with a network diagram drawn on it, and three capped markers rolling across it.',
