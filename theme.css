@@ -322,3 +322,6 @@ a.next h2{font-size:clamp(15px,1.4vw,18px)!important;line-height:1.3!important;l
 #ohc#ohc{left:max(14px,env(safe-area-inset-left));right:auto;transform-origin:bottom left}
 #ohm#ohm{left:44px;right:auto;top:calc(50% + 46px);bottom:auto;border-radius:4px 14px 14px 14px}
 @media(max-width:700px){#ohc#ohc{left:8px;right:8px}#ohm#ohm{left:40px;max-width:calc(100vw - 56px)}}
+
+/* short version: no dashed frame around embedded images */
+.st-media figure,.st-media .vframe,.st-media .sitefig,.st-media .wbsfig,.st-media .evfig{border:0!important;outline:0!important}

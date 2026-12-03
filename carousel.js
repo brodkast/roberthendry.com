@@ -104,7 +104,7 @@
       });
     } else {
       var src = [].slice.call(document.querySelectorAll('figure[data-svg], figure.sitefig, figure[data-orig-ref]')).filter(function (f) {
-        return !f.closest('.hero, header, footer, .archive') && (f.dataset.origRef || (f.hidden && (f.querySelector('img') || f.querySelector('svg'))) || (!f.querySelector('svg.wbs') && (f.dataset.svg || f.querySelector('img'))));
+        return !f.closest('.hero, header, footer, .archive') && !f.hasAttribute('data-nocz') && (f.dataset.origRef || (f.hidden && (f.querySelector('img') || f.querySelector('svg'))) || (!f.querySelector('svg.wbs') && (f.dataset.svg || f.querySelector('img'))));
       });
       if (!src.length) return;
       sec = document.createElement('section'); sec.className = 'archive wrap'; sec.setAttribute('aria-label', 'More from the project');

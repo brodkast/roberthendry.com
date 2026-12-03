@@ -2,12 +2,14 @@
 // Drawn on the hairline kernel (vendor/hairline-kernel.js, MIT, Lucas Marques): rounded solids, one stroke, one highlight.
 (() => {
 if (!window.HL) return;
-const { Cam, fit, proj, facing, rings, circ, prism, mk, solid, put, open, spring, stepS, register, pointer, disposer, inject, clamp, lerp, hull, ringAt, poly } = HL;
+const { Cam, fit, proj, facing, rings, circ, prism, mk, solid, put, open, spring, stepS, register, pointer, disposer, inject, clamp, lerp, hull, ringAt, poly, run } = HL;
 
 /* parts: every build() returns the same parts in the same order, back to front */
 const box = (x0, y0, x1, y1, z0, z1, o = {}) => ({ k: 'b', x0, y0, x1, y1, z0, z1: Math.max(z1, z0 + 0.6), r: o.r ?? 2.5, hi: !!o.hi, op: o.op ?? 1, grey: !!o.grey, rot: o.rot || 0, pivot: !!o.pivot });
 const cyl = (cx, cy, R, z0, z1, o = {}) => ({ k: 'c', cx, cy, R, z0, z1: Math.max(z1, z0 + 0.6), hi: !!o.hi, op: o.op ?? 1 });
 const line = (pts, cls = 'lo') => ({ k: 'l', pts, cls });
+const ball = (x, y, z, R, o = {}) => ({ k: 's', x, y, z, R, hi: !!o.hi, grey: !!o.grey, op: 1 });
+const rod = (a, b, r = 1.3) => ({ k: 'r', a, b, r, op: 1 });
 const cone = (cx, cy, R0, R1, z0, z1, o = {}) => ({ k: 'n', cx, cy, R0, R1, z0, z1, hi: !!o.hi, op: o.op ?? 1 });
 /* a solid lying along y: radius R0 at y0, R1 at y1, its axis at height zc above x (a marker body, or with R1 < R0 a tapered cap) */
 const lie = (x, y0, y1, zc, R0, R1, o = {}) => ({ k: 'h', x, y0, y1, zc, R0, R1, hi: !!o.hi, op: o.op ?? 1, end: !!o.end });
@@ -79,6 +81,22 @@ const FIG = {
         p.push(lie(m.x, m.y0 + 18, m.y0 + 26, R, R + 0.6, R - 0.9, { hi: m.k === 1, end: true }));
       });
       return p; } },
+  /* "molecule": a ball-and-stick molecule (a four-carbon chain with its hydrogens), turning slowly. Atoms and bonds
+     are re-sorted back to front every frame. Radial short version, "The approach" (atomic design). */
+  molecule: { label: 'A ball-and-stick molecule: four grey atoms in a chain, each holding small white atoms, turning slowly.',
+    ownIntro: true, spin: 10,
+    build(t, u, e = 1, a = 0) {
+      const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180), R = ([x, y, z]) => [x * c - y * s, x * s + y * c, z];
+      const C = [[-34, 4, 34], [-10, -8, 42], [0, 6, 14], [26, 10, 10]].map(R);
+      const H = [[0, [-50, 10, 30]], [0, [-34, 18, 22]], [1, [-6, -24, 52]], [1, [-14, -16, 58]], [2, [-14, 18, 4]], [2, [6, 22, 6]],
+        [3, [30, 4, 30]], [3, [42, 22, 2]], [3, [24, 26, -2]], [3, [34, -6, 0]]].map(([k, p]) => [k, R(p)]);
+      const atoms = C.map((p) => ({ p, R: 9, grey: 1 })).concat(H.map(([, p]) => ({ p, R: 5.5 })));
+      const bonds = [[C[0], C[1]], [C[1], C[2]], [C[2], C[3]]].concat(H.map(([k, p]) => [C[k], p]));
+      const depth = (p) => (p[0] * Math.SQRT1_2 + p[1] * Math.SQRT1_2) * 0.87 + p[2] * 0.5;
+      const items = atoms.map((q) => ({ d: depth(q.p), part: ball(q.p[0], q.p[1], q.p[2], q.R, { grey: q.grey }) }))
+        .concat(bonds.map(([m, n]) => ({ d: Math.min(depth(m), depth(n)) - 0.5, part: rod(m, n, 1.4) })));
+      items.sort((m, n) => m.d - n.d);
+      return items.map((i) => i.part); } },
   'unify-nav': { label: 'An app window with a navigation rail, and three people in front of it; the rail changes with the person chosen.',
     cap: 'Same product, different navigation, depending on who walks up to it.',
     rest: 0.5,
@@ -186,9 +204,11 @@ function mount(stage, fig, intro, pose) {
   const svg = mk('svg', { viewBox: '0 0 400 320', 'aria-hidden': 'true' }, stage), g = mk('g', {}, svg), uRest = fig.rest ?? 0.5;
   /* fit the camera to every pose */
   const pts = [];
-  for (const [t, u] of [[0, uRest], [1, 0], [1, 1], [1, uRest], [0.5, uRest]]) for (const q of [].concat(...(fig.spin ? [0, 45] : [0]).map((ang) => fig.build(t, u, 1, ang)))) {
+  for (const [t, u] of [[0, uRest], [1, 0], [1, 1], [1, uRest], [0.5, uRest]]) for (const q of [].concat(...(fig.spin ? [0, 45, 90, 135, 180, 225, 270, 315] : [0]).map((ang) => fig.build(t, u, 1, ang)))) {
     if (q.k === 'b') for (const x of [q.x0, q.x1]) for (const y of [q.y0, q.y1]) for (const z of [q.z0, q.z1]) pts.push([x, y, z]);
     else if (q.k === 'c') for (const a of [0, 1, 2, 3]) for (const z of [q.z0, q.z1]) pts.push([q.cx + q.R * Math.cos(a * Math.PI / 2), q.cy + q.R * Math.sin(a * Math.PI / 2), z]);
+    else if (q.k === 's') for (const d of [-1, 1]) { pts.push([q.x + d * q.R, q.y, q.z], [q.x, q.y + d * q.R, q.z], [q.x, q.y, q.z + d * q.R]); }
+    else if (q.k === 'r') pts.push(q.a, q.b);
     else if (q.k === 'h') for (const y of [q.y0, q.y1]) for (const d of [-1, 1]) pts.push([q.x + d * q.R0, y, q.zc + d * q.R0]);
     else if (q.k === 'n') for (const a of [0, 1, 2, 3]) for (const z of [q.z0, q.z1]) pts.push([q.cx + q.R0 * Math.cos(a * Math.PI / 2), q.cy + q.R0 * Math.sin(a * Math.PI / 2), z]);
     else pts.push(...q.pts);
@@ -212,6 +232,14 @@ function mount(stage, fig, intro, pose) {
       if (q.k === 'b' && q.rot) { const cx = q.pivot ? 0 : (q.x0 + q.x1) / 2, cy = q.pivot ? 0 : (q.y0 + q.y1) / 2, c = Math.cos(q.rot * Math.PI / 180), sn = Math.sin(q.rot * Math.PI / 180);
         const R = (rg) => rg.map((p) => ({ ...p, u: cx + (p.u - cx) * c - (p.v - cy) * sn, v: cy + (p.u - cx) * sn + (p.v - cy) * c, nu: p.nu * c - p.nv * sn, nv: p.nu * sn + p.nv * c }));
         ring = R(ring); inner = R(inner); }
+      if (q.k === 's') { const c0 = P(q.x, q.y, q.z), rs = q.R * C.S, pts = [];
+        for (let k = 0; k < 40; k++) { const f = k / 40 * 2 * Math.PI; pts.push([c0[0] + rs * Math.cos(f), c0[1] + rs * Math.sin(f)]); }
+        const eq = run(shift(circ(q.R * 0.98, 32), q.x, q.y), front);
+        put(el, { sil: poly(pts), crease: eq.length > 1 ? open(ringAt(P, eq, q.z)) : '' });
+        el.sil.style.fill = q.grey ? 'color-mix(in srgb, var(--hl-lo) 60%, var(--hl-plate))' : ''; el.sil.classList.toggle('hi', q.hi); return; }
+      if (q.k === 'r') { const A = P(...q.a), B = P(...q.b), rs = q.r * C.S, pts = [];
+        for (let k = 0; k < 16; k++) { const f = k / 16 * 2 * Math.PI; pts.push([A[0] + rs * Math.cos(f), A[1] + rs * Math.sin(f)], [B[0] + rs * Math.cos(f), B[1] + rs * Math.sin(f)]); }
+        put(el, { sil: poly(hull(pts)), crease: '' }); el.sil.classList.toggle('hi', false); return; }
       if (q.k === 'h') { const C0 = [], C1 = [];
         for (let k = 0; k < 28; k++) { const f = k / 28 * 2 * Math.PI, cs = Math.cos(f), sn = Math.sin(f);
           C0.push(P(q.x + q.R0 * sn, q.y0, q.zc + q.R0 * cs)); C1.push(P(q.x + q.R1 * sn, q.y1, q.zc + q.R1 * cs)); }
