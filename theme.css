@@ -20,7 +20,7 @@ footer{flex-wrap:wrap;align-items:center;row-gap:12px}
 
 /* ---------- Stark theme: bold Swiss design house, Geist, black/white + one signal red ---------- */
 html[data-theme="stark"]{
-  --ink:#000;--paper:#fff;--card:#fff;--mute:rgba(0,0,0,.6);--line:#000;--blue:#000;--mag:#ff2d00;--red:#ff2d00;
+  --ink:#000;--paper:#fff;--card:#fff;--mute:rgba(0,0,0,.6);--line:#000;--blue:#000;--mag:#b53f8e;--red:#b53f8e;
   --disp:'Geist','Helvetica Neue',Helvetica,Arial,sans-serif;
   --body:'Geist','Helvetica Neue',Helvetica,Arial,sans-serif;
   --util:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -45,7 +45,7 @@ html[data-theme="stark"] #work .wf-cat{color:var(--red)}
 html[data-theme="stark"] svg text,html[data-theme="stark"] svg tspan{font-family:var(--body)!important;font-weight:500;letter-spacing:-.01em}
 html[data-theme="stark"] svg text[font-weight="700"],html[data-theme="stark"] svg text[font-weight="bold"]{font-weight:700}
 html[data-theme="stark"] [style*="Caveat"],html[data-theme="stark"] [style*="Permanent Marker"],html[data-theme="stark"] [style*="Patrick Hand"]{font-family:var(--body)!important;font-weight:700}
-html[data-theme="stark"] ::selection{background:#ff2d00;color:#fff}
+html[data-theme="stark"] ::selection{background:#b53f8e;color:#fff}
 
 /* no sketch wobble, glow or hand-drawn shadows */
 html[data-theme="stark"] svg [filter]{filter:none!important}
@@ -60,14 +60,14 @@ html[data-theme="stark"] .aistats{border-top:2px solid #000!important;border-bot
 html[data-theme="stark"] .phase li:not(.ai)+li.ai{border-top:2px solid #000}
 html[data-theme="stark"] .btn,html[data-theme="stark"] button.copybtn,html[data-theme="stark"] .sendbtn{
   border-radius:0!important;border:2px solid #000!important;background:#000;color:#fff;font-family:var(--util)!important;font-weight:500!important;letter-spacing:.02em!important;text-transform:uppercase}
-html[data-theme="stark"] .btn:hover,html[data-theme="stark"] .sendbtn:hover{background:#ff2d00;border-color:#ff2d00!important}
+html[data-theme="stark"] .btn:hover,html[data-theme="stark"] .sendbtn:hover{background:#b53f8e;border-color:#b53f8e!important}
 html[data-theme="stark"] input,html[data-theme="stark"] textarea{border-radius:0!important;border:2px solid #000!important;background:#fff!important}
-html[data-theme="stark"] input:focus,html[data-theme="stark"] textarea:focus{outline:none;border-color:#ff2d00!important}
-html[data-theme="stark"] .csCard:focus-visible{outline:3px solid #ff2d00;outline-offset:4px}
-html[data-theme="stark"] .csCard:hover .cs-h{color:#ff2d00}
+html[data-theme="stark"] input:focus,html[data-theme="stark"] textarea:focus{outline:none;border-color:#b53f8e!important}
+html[data-theme="stark"] .csCard:focus-visible{outline:3px solid #b53f8e;outline-offset:4px}
+html[data-theme="stark"] .csCard:hover .cs-h{color:#b53f8e}
 html[data-theme="stark"] .wfilter button{border-radius:0;border:2px solid #000;background:#fff}
 html[data-theme="stark"] .wfilter button:hover{background:#000;color:#fff}
-html[data-theme="stark"] .wfilter button[aria-pressed="true"]{background:#ff2d00;border-color:#ff2d00;color:#fff}
+html[data-theme="stark"] .wfilter button[aria-pressed="true"]{background:#b53f8e;border-color:#b53f8e;color:#fff}
 html[data-theme="stark"] .wfilter sup{background:transparent;color:inherit;border-radius:0}
 html[data-theme="stark"] .theme-btn,html[data-theme="stark"] .theme-menu{border-radius:0;border-width:2px;box-shadow:none}
 html[data-theme="stark"] .theme-menu button{border-radius:0;font-family:var(--util)}
@@ -77,10 +77,10 @@ html[data-theme="stark"] .theme-menu button:hover{background:#000;color:#fff}
 html[data-theme="stark"] .wbproc .wbB{display:none}
 html[data-theme="stark"] .wbproc .disc .wbA{display:none}
 html[data-theme="stark"] .wbproc .wbf{fill:none!important;stroke:#000;stroke-width:2.5;r:66px;stroke-opacity:calc(var(--fo,0) * 10)}
-html[data-theme="stark"] .wbproc .phase.ctx .wbf{stroke:#ff2d00}
+html[data-theme="stark"] .wbproc .phase.ctx .wbf{stroke:#b53f8e}
 html[data-theme="stark"] .wbproc .parrow .wbA{stroke-width:2.5;stroke-opacity:1;stroke:#000;transform:none!important}
 html[data-theme="stark"] .wbproc .disc span{font-size:clamp(15px,1.4vw,19px)!important;color:#000}
-html[data-theme="stark"] .wbproc .phase.ctx .disc span{color:#ff2d00}
+html[data-theme="stark"] .wbproc .phase.ctx .disc span{color:#b53f8e}
 html[data-theme="stark"] .wbproc .phase ul{font-family:var(--body);font-weight:400;font-size:13.5px;line-height:1.5;color:#000}
 html[data-theme="stark"] .wbproc .phase li.ai{color:var(--mag)}
 
@@ -217,9 +217,9 @@ html[data-theme="stark"] #path .chev[style*="bg:#33619b"],html[data-theme="stark
 html[data-theme="couture"] #path .role[style*="seg:#33619b"],html[data-theme="couture"] #path .role[style*="seg: #33619b"]{--seg:#5b5955!important}
 html[data-theme="stark"] #path .role[style*="seg:#33619b"],html[data-theme="stark"] #path .role[style*="seg: #33619b"]{--seg:#3d3d3d!important}
 html[data-theme="couture"] #path .chev[style*="bg:#2b2e33"],html[data-theme="couture"] #path .chev[style*="bg: #2b2e33"]{--cbg:#1a1a1a;color:#f6f2ea!important}
-html[data-theme="stark"] #path .chev[style*="bg:#2b2e33"],html[data-theme="stark"] #path .chev[style*="bg: #2b2e33"]{--cbg:#ff2d00;color:#fff!important}
+html[data-theme="stark"] #path .chev[style*="bg:#2b2e33"],html[data-theme="stark"] #path .chev[style*="bg: #2b2e33"]{--cbg:#b53f8e;color:#fff!important}
 html[data-theme="couture"] #path .role[style*="seg:#2b2e33"],html[data-theme="couture"] #path .role[style*="seg: #2b2e33"]{--seg:#1a1a1a!important}
-html[data-theme="stark"] #path .role[style*="seg:#2b2e33"],html[data-theme="stark"] #path .role[style*="seg: #2b2e33"]{--seg:#ff2d00!important}
+html[data-theme="stark"] #path .role[style*="seg:#2b2e33"],html[data-theme="stark"] #path .role[style*="seg: #2b2e33"]{--seg:#b53f8e!important}
 
 /* Couture: site chatbot */
 html[data-theme="couture"] #ohc-btn{border-radius:0!important;border:1px solid #0d0d0d!important;background:#0d0d0d!important;box-shadow:none!important}
@@ -251,7 +251,7 @@ html[data-theme="stark"] #ohc .hd .x:hover{background:#000!important;color:#fff!
 html[data-theme="stark"] #ohc .m{border-radius:0!important;font-weight:300;line-height:1.6;font-size:14.5px}
 html[data-theme="stark"] #ohc .m.u{background:#000!important;border:2px solid #000!important;color:#fff}
 html[data-theme="stark"] #ohc .m.b{background:#fff!important;border:2px solid #000!important}
-html[data-theme="stark"] #ohc .m.b.fun{background:#fff!important;border-color:#000!important;font-family:'Geist',sans-serif;font-weight:700;color:#ff2d00}
+html[data-theme="stark"] #ohc .m.b.fun{background:#fff!important;border-color:#000!important;font-family:'Geist',sans-serif;font-weight:700;color:#b53f8e}
 html[data-theme="stark"] #ohc .src{font-family:'Geist Mono',monospace!important;font-weight:400!important;letter-spacing:.02em!important;color:rgba(13,13,13,.55)!important}
 html[data-theme="stark"] #ohc .m a{color:#000!important;text-decoration-thickness:1px}
 html[data-theme="stark"] #ohc .lk a{border:2px solid #000!important;border-radius:0!important;color:#000!important;font-size:11px;letter-spacing:.02em;text-transform:uppercase}
@@ -265,21 +265,21 @@ html[data-theme="stark"] #ohc-btn:focus-visible,html[data-theme="stark"] #ohc bu
 
 /* Stark: mood help bubble and cursor HUD */
 html[data-theme="stark"] #ohm{border:2px solid #000;border-radius:0;background:#fff;color:#000;font-family:'Geist',sans-serif;font-weight:500}
-html[data-theme="stark"] #ohm .go{border-radius:0;background:#ff2d00;color:#fff;font-family:'Geist Mono',monospace;font-weight:500;letter-spacing:.02em}
-html[data-theme="stark"] #ohc-btn.ohm-p{animation-name:ohm-pulse-s}@keyframes ohm-pulse-s{0%{box-shadow:0 0 0 0 rgba(255,45,0,.5)}100%{box-shadow:0 0 0 16px rgba(255,45,0,0)}}
+html[data-theme="stark"] #ohm .go{border-radius:0;background:#b53f8e;color:#fff;font-family:'Geist Mono',monospace;font-weight:500;letter-spacing:.02em}
+html[data-theme="stark"] #ohc-btn.ohm-p{animation-name:ohm-pulse-s}@keyframes ohm-pulse-s{0%{box-shadow:0 0 0 0 rgba(181,63,142,.5)}100%{box-shadow:0 0 0 16px rgba(181,63,142,0)}}
 html[data-theme="stark"] .mood-hud.site-hud{--hud-ink:#000;--hud-halo:rgb(255 255 255 / .92);--hud-glow:#fff;--hud-paper:#fff}
 /* Stark: recolour diagram blue to black and magenta to the signal red */
 html[data-theme="stark"] main svg [stroke="#33619b" i]{stroke:#000}
 html[data-theme="stark"] main svg [fill="#33619b" i]{fill:#000}
-html[data-theme="stark"] main svg [stroke="#b53f8e" i]{stroke:#ff2d00}
-html[data-theme="stark"] main svg [fill="#b53f8e" i]{fill:#ff2d00}
+html[data-theme="stark"] main svg [stroke="#b53f8e" i]{stroke:#b53f8e}
+html[data-theme="stark"] main svg [fill="#b53f8e" i]{fill:#b53f8e}
 html[data-theme="stark"] main svg [fill="#e6ecf4" i],html[data-theme="stark"] main svg [fill="#f6e3ee" i]{fill:#f2f2f2}
 
 /* Stark: the oh! logos in signal red, white letters */
-html[data-theme="stark"] .lmark rect[mask]{fill:#ff2d00}
-html[data-theme="stark"] #ohc-btn{background:#ff2d00!important;border-color:#ff2d00!important}
+html[data-theme="stark"] .lmark rect[mask]{fill:#b53f8e}
+html[data-theme="stark"] #ohc-btn{background:#b53f8e!important;border-color:#b53f8e!important}
 html[data-theme="stark"] #ohc-btn:hover{background:#000!important;border-color:#000!important}
-html[data-theme="stark"] #ohc form button{background:#ff2d00!important}
+html[data-theme="stark"] #ohc form button{background:#b53f8e!important}
 /* Next case study: one small line, every theme */
 a.next{display:flex!important;align-items:baseline;flex-wrap:wrap;gap:6px 14px;padding-top:18px!important;padding-bottom:18px!important;margin-top:24px!important}
 a.next .kicker{margin:0!important}
