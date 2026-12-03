@@ -1,13 +1,14 @@
-/* Site style: "couture" (default, high-end fashion), "sketch" (hand-drawn whiteboard) or "editorial" (clean sans).
+/* Site style: "couture" (default, high-end fashion), "sketch" (hand-drawn whiteboard) or "stark" (bold Swiss design-house grotesk).
    Loaded in <head> so the chosen style applies before first paint; the visitor's pick is remembered. */
 (function(){
   var KEY='rh-theme',R=document.documentElement;
-  var THEMES=[['sketch','Sketch'],['editorial','Editorial'],['couture','Couture']];
+  var THEMES=[['sketch','Sketch'],['stark','Stark'],['couture','Couture']];
   var FONTS={
-    editorial:'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap',
+    stark:'https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;700&display=swap',
     couture:'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Jost:wght@300;400;500&display=swap'
   };
   var DEF='couture',t=DEF;try{t=localStorage.getItem(KEY)||DEF}catch(e){}
+  if(t==='editorial'){t='stark';try{localStorage.setItem(KEY,t)}catch(e){}}
   if(!THEMES.some(function(x){return x[0]===t}))t=DEF;
   function fonts(v){if(!FONTS[v]||document.getElementById('fonts-'+v))return;var l=document.createElement('link');l.id='fonts-'+v;l.rel='stylesheet';l.href=FONTS[v];(document.head||R).appendChild(l)}
   function label(v){for(var i=0;i<THEMES.length;i++)if(THEMES[i][0]===v)return THEMES[i][1];return 'Sketch'}
