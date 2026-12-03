@@ -5,7 +5,7 @@ if (!window.HL) return;
 const { Cam, fit, proj, facing, rings, circ, prism, mk, solid, put, open, spring, stepS, register, pointer, disposer, inject, clamp, lerp } = HL;
 
 /* parts: every build() returns the same parts in the same order, back to front */
-const box = (x0, y0, x1, y1, z0, z1, o = {}) => ({ k: 'b', x0, y0, x1, y1, z0, z1: Math.max(z1, z0 + 0.6), r: o.r ?? 2.5, hi: !!o.hi, op: o.op ?? 1, grey: !!o.grey });
+const box = (x0, y0, x1, y1, z0, z1, o = {}) => ({ k: 'b', x0, y0, x1, y1, z0, z1: Math.max(z1, z0 + 0.6), r: o.r ?? 2.5, hi: !!o.hi, op: o.op ?? 1, grey: !!o.grey, rot: o.rot || 0 });
 const cyl = (cx, cy, R, z0, z1, o = {}) => ({ k: 'c', cx, cy, R, z0, z1: Math.max(z1, z0 + 0.6), hi: !!o.hi, op: o.op ?? 1 });
 const line = (pts, cls = 'lo') => ({ k: 'l', pts, cls });
 const shift = (ring, cx, cy) => ring.map((q) => ({ ...q, u: q.u + cx, v: q.v + cy }));
@@ -43,6 +43,11 @@ const FIG = {
         const x = 6 + i * 27 + dx, y = 6 + j * 27, d = clamp((e - 0.34 - n * 0.09) / 0.18, 0, 1), fall = 46 * (1 - d) * (1 - d); n++;
         p.push(box(x, y, x + 20, y + 20, fall, fall + 3 + rest[i * 3 + j] + t * (5 + 3 * Math.sin(i * 2 + j)), { r: 4, op: d > 0 ? 1 : 0, grey: GREY.includes(i + ',' + j) })); }
       return p; } },
+  /* "default": a single empty plane, slowly turning. Used by data-iso="default" and by any data-iso name without a drawing of its own. */
+  default: { label: 'A single empty plane, turning slowly: a blank canvas the interface is drawn onto.',
+    cap: 'A blank canvas. The interface is drawn when you ask for it.',
+    ownIntro: true, spin: 15, /* degrees per second */
+    build(t, u, e = 1, a = 0) { return [box(-42, -42, 42, 42, -5, 0, { r: 12, rot: a })]; } },
   'unify-nav': { label: 'An app window with a navigation rail, and three people in front of it; the rail changes with the person chosen.',
     cap: 'Same product, different navigation, depending on who walks up to it.',
     rest: 0.5,
@@ -150,7 +155,7 @@ function mount(stage, fig, intro, pose) {
   const svg = mk('svg', { viewBox: '0 0 400 320', 'aria-hidden': 'true' }, stage), g = mk('g', {}, svg), uRest = fig.rest ?? 0.5;
   /* fit the camera to every pose */
   const pts = [];
-  for (const [t, u] of [[0, uRest], [1, 0], [1, 1], [1, uRest], [0.5, uRest]]) for (const q of fig.build(t, u)) {
+  for (const [t, u] of [[0, uRest], [1, 0], [1, 1], [1, uRest], [0.5, uRest]]) for (const q of [].concat(...(fig.spin ? [0, 45] : [0]).map((ang) => fig.build(t, u, 1, ang)))) {
     if (q.k === 'b') for (const x of [q.x0, q.x1]) for (const y of [q.y0, q.y1]) for (const z of [q.z0, q.z1]) pts.push([x, y, z]);
     else if (q.k === 'c') for (const a of [0, 1, 2, 3]) for (const z of [q.z0, q.z1]) pts.push([q.cx + q.R * Math.cos(a * Math.PI / 2), q.cy + q.R * Math.sin(a * Math.PI / 2), z]);
     else pts.push(...q.pts);
@@ -159,23 +164,28 @@ function mount(stage, fig, intro, pose) {
   const w = Math.max(...s1.map((p) => p[0])) - Math.min(...s1.map((p) => p[0])), h = Math.max(...s1.map((p) => p[1])) - Math.min(...s1.map((p) => p[1]));
   const C = Cam(45, 0.5, Math.min(340 / w, 262 / h, 2.6)); fit(C, pts, 200, 160);
   const P = proj(C), front = facing(C);
+  const RM0 = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; let clock = 0;
   const els = fig.build(0, uRest).map((q) => (q.k === 'l' ? mk('path', { class: 'nf ' + q.cls }, g) : solid(g)));
   let last = '';
   function draw(t, u, e = 1) {
-    const key = t.toFixed(3) + '|' + u.toFixed(3) + '|' + e.toFixed(3); if (key === last) return; last = key;
-    fig.build(t, u, e).forEach((q, i) => { const el = els[i];
+    const ang = fig.spin && !RM0 ? (clock * fig.spin) % 360 : 0;
+    const key = t.toFixed(3) + '|' + u.toFixed(3) + '|' + e.toFixed(3) + '|' + ang.toFixed(2); if (key === last) return; last = key;
+    fig.build(t, u, e, ang).forEach((q, i) => { const el = els[i];
       if (el.g) el.g.style.opacity = q.op ?? 1;
       if (el.sil) el.sil.style.fill = q.grey ? 'color-mix(in srgb, var(--hl-lo) 60%, var(--hl-plate))' : '';
       if (q.k === 'l') { el.setAttribute('d', open(q.pts.map((p) => P(p[0], p[1], p[2])))); el.style.opacity = q.op ?? 1; return; }
       let ring, inner;
       if (q.k === 'b') [ring, inner] = rings(q.x0, q.y0, q.x1, q.y1, q.r, Math.min(1.2, (Math.min(q.x1 - q.x0, q.y1 - q.y0)) / 4));
-      else { ring = shift(circ(q.R, 28), q.cx, q.cy); inner = shift(circ(Math.max(0.4, q.R - Math.min(1.2, q.R / 3)), 28), q.cx, q.cy); }
+      if (q.k === 'b' && q.rot) { const cx = (q.x0 + q.x1) / 2, cy = (q.y0 + q.y1) / 2, c = Math.cos(q.rot * Math.PI / 180), sn = Math.sin(q.rot * Math.PI / 180);
+        const R = (rg) => rg.map((p) => ({ ...p, u: cx + (p.u - cx) * c - (p.v - cy) * sn, v: cy + (p.u - cx) * sn + (p.v - cy) * c, nu: p.nu * c - p.nv * sn, nv: p.nu * sn + p.nv * c }));
+        ring = R(ring); inner = R(inner); }
+      if (q.k === 'c') { ring = shift(circ(q.R, 28), q.cx, q.cy); inner = shift(circ(Math.max(0.4, q.R - Math.min(1.2, q.R / 3)), 28), q.cx, q.cy); }
       put(el, prism(P, front, ring, inner, q.z0, q.z1)); el.sil.classList.toggle('hi', q.hi);
     });
   }
   if (pose) { draw(pose[0], pose[1] ?? uRest); return bag.dispose; }
   const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, ID = intro && fig.introDur && !RM ? fig.introDur : 0;
-  const ts = spring(ID ? 1 : 0), us = spring(ID ? 0.85 : uRest); let inside = false, clock = 0, played = !intro;
+  const ts = spring(ID ? 1 : 0), us = spring(ID ? 0.85 : uRest); let inside = false, played = !intro;
   let reps = ID ? 1 : 0; /* intro figures replay once, 2 s after the first run settles */
   const loop = register(stage, (dt) => {
     clock += dt;
@@ -184,7 +194,7 @@ function mount(stage, fig, intro, pose) {
     const e = ID ? clamp(clock / ID, 0, 1) : 1, c2 = clock - ID;
     if (!inside) { const on = !played && (ID ? c2 < 1.6 : c2 > 0.5 && c2 < 2.1); ts.t = on ? 1 : 0; us.t = on ? 0.85 : uRest; if (c2 >= (ID ? 1.6 : 2.1)) played = true; }
     const a = stepS(ts, dt), b = stepS(us, dt); draw(clamp(ts.x, 0, 1), clamp(us.x, 0, 1), e);
-    return a || b || !played || e < 1 || reps > 0;
+    return a || b || !played || e < 1 || reps > 0 || (fig.spin && !RM0);
   });
   bag.add(loop.unregister);
   bag.add(pointer(stage, { move([x]) { inside = true; played = true; ts.t = 1; us.t = clamp((x - 60) / 280, 0, 1); loop.wake(); }, leave() { inside = false; loop.wake(); } }));
@@ -192,12 +202,27 @@ function mount(stage, fig, intro, pose) {
   return bag.dispose;
 }
 
+/* Every header starts on the default animation: a turning plane shown at once, which fades out
+   when the header's own drawing is ready. If that drawing never arrives, the plane stays. */
+const preCss = () => { if (document.getElementById('hl-pre-css')) return; const st = document.createElement('style'); st.id = 'hl-pre-css';
+  st.textContent = '.hl-pre-host{position:relative}.hl-pre{position:absolute;left:0;top:0;width:100%;aspect-ratio:5/4;z-index:1;transition:opacity .6s ease;pointer-events:none}.hl-pre.out{opacity:0}' +
+    '.hl-pre-host>[data-hl],.hl-pre-host>[data-iso]:not(.hl-pre){transition:opacity .6s ease}.hl-pre-host.pre-on>[data-hl],.hl-pre-host.pre-on>[data-iso]:not(.hl-pre){opacity:0!important}';
+  document.head.appendChild(st); };
+function pre(el) {
+  if (el.classList.contains('hl-chip') || el.dataset.iso === 'default' || el.dataset.pre === 'off' || !el.parentNode) return { done() {} };
+  preCss(); const host = el.parentNode; host.classList.add('hl-pre-host', 'pre-on');
+  const p = document.createElement('div'); p.className = 'hl-pre'; p.setAttribute('aria-hidden', 'true'); p.dataset.iso = 'default'; p.classList.add('hl-in'); host.insertBefore(p, el);
+  let kill = null; try { kill = mount(p, FIG.default, false); } catch (e) {}
+  let ended = false;
+  return { done(delay = 0) { if (ended) return; ended = true; setTimeout(() => { host.classList.remove('pre-on'); p.classList.add('out'); setTimeout(() => { try { kill && kill(); } catch (e) {} p.remove(); }, 700); }, delay); } };
+}
 const slots = [...document.querySelectorAll('[data-iso]')];
 const DOC = document.documentElement, busy = () => DOC.classList.contains('pg-loading');
 /* wait for the page loader to clear, so the intro plays where people can see it */
-const go = (el) => { if (busy() && !el.classList.contains('hl-chip')) { const mo = new MutationObserver(() => { if (!busy()) { mo.disconnect(); go(el); } }); mo.observe(DOC, { attributes: true, attributeFilter: ['class'] }); return; }
-  const fig = FIG[el.dataset.iso]; if (!fig || el.dataset.on) return; el.dataset.on = '1';
+const go = (el) => { if (!el._pre) el._pre = pre(el);
+  if (busy() && !el.classList.contains('hl-chip')) { const mo = new MutationObserver(() => { if (!busy()) { mo.disconnect(); go(el); } }); mo.observe(DOC, { attributes: true, attributeFilter: ['class'] }); return; }
+  const fig = FIG[el.dataset.iso] || FIG.default; if (!fig || el.dataset.on) return; el.dataset.on = '1'; el._pre.done(900);
   try { mount(el, fig, !el.classList.contains('hl-chip')); if (el.classList.contains('hl-chip')) { el.setAttribute('aria-hidden', 'true'); el.removeAttribute('role'); el.removeAttribute('aria-label'); } el.classList.add('hl-in'); } catch (e) { el.hidden = true; console.error(e); } };
 if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); go(e.target); } }), { rootMargin: '200px' }); slots.forEach((s) => io.observe(s)); } else slots.forEach(go);
-window.OH_ISO = { FIG, mount };
+window.OH_ISO = { FIG, mount, pre };
 })();

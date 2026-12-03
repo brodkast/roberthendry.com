@@ -104,7 +104,7 @@
       });
     } else {
       var src = [].slice.call(document.querySelectorAll('figure[data-svg], figure.sitefig, figure[data-orig-ref]')).filter(function (f) {
-        return !f.closest('.hero, header, footer, .archive') && (f.dataset.origRef || (!f.querySelector('svg.wbs') && (f.dataset.svg || f.querySelector('img'))));
+        return !f.closest('.hero, header, footer, .archive') && (f.dataset.origRef || (f.hidden && (f.querySelector('img') || f.querySelector('svg'))) || (!f.querySelector('svg.wbs') && (f.dataset.svg || f.querySelector('img'))));
       });
       if (!src.length) return;
       sec = document.createElement('section'); sec.className = 'archive wrap'; sec.setAttribute('aria-label', 'More from the project');
@@ -114,7 +114,13 @@
         var n;
         if (f.dataset.origRef) n = slideFromRef(f.dataset.origRef, f.dataset.origAlt);
         else if (f.dataset.svg) n = slideFromRef(f.dataset.svg, f.dataset.alt);
-        else { n = document.createElement('figure'); n.className = 'sitefig'; n.appendChild(f.querySelector('img').cloneNode()); slideFromImg(n); }
+        else if (f.querySelector('img')) { n = document.createElement('figure'); n.className = 'sitefig'; n.appendChild(f.querySelector('img').cloneNode()); slideFromImg(n); }
+        else { /* a hidden header drawing kept for the collection */
+          var sv = f.querySelector('svg').cloneNode(true); sv.removeAttribute('id'); sv.removeAttribute('width'); sv.removeAttribute('height');
+          if (sv.classList.contains('wbs')) { var still = function (x) { return function () { if (window.WBS) try { WBS.play(x, { mode: 'static' }); } catch (e) {} }; }(sv); window.WBS ? still() : addEventListener('load', still); }
+          n = document.createElement('figure'); n.className = 'sitefig'; n.dataset.alt = sv.getAttribute('aria-label') || '';
+          var m = document.createElement('div'); m.className = 'cz-m'; m.appendChild(sv); n.appendChild(m);
+          var vb = sv.viewBox && sv.viewBox.baseVal; if (vb && vb.width) n.style.setProperty('--ar', (vb.width / vb.height).toFixed(3)); }
         grid.appendChild(n); slides.push(n);
       });
       var ft = document.querySelector('body > footer') || document.querySelector('footer');
