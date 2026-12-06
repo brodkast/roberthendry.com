@@ -757,7 +757,7 @@ html.pg-loading,html.pg-loading body{overflow:hidden}
 <g id="thTip"><circle r="9" class="th-halo"/><path d="M-7 -6 L3 0 L-7 6" class="th-head"/></g>
 </svg>
 <style id="hero-overlap">
-/* Home hero: the flow diagram's window spans 90% of the page (80% wider than its old half),
+/* Home hero: the flow diagram's window spans the right 80% of the page, just overlapping the title,
    and the title and subtext sit over it on a soft fade of the page colour */
 @media (min-width:901px){
  .hero.home{position:relative}
@@ -765,7 +765,7 @@ html.pg-loading,html.pg-loading body{overflow:hidden}
  .hero.home .home-copy a,.hero.home .home-copy button{pointer-events:auto}
  .hero.home .home-copy::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:0;right:-22%;
   background:linear-gradient(90deg,var(--paper,#fbfbfb) 0,var(--paper,#fbfbfb) 52%,color-mix(in srgb,var(--paper,#fbfbfb) 72%,transparent) 74%,transparent 100%);pointer-events:none}
- .hero.home .journey{grid-row:1;grid-column:1/-1;justify-self:end;width:90%;position:relative;z-index:1}
+ .hero.home .journey{grid-row:1;grid-column:1/-1;justify-self:end;width:80%;position:relative;z-index:1}
 }
 </style><section class="hero home">
 <div class="home-copy"><p class="kicker rv">UX Architecture · Design Systems · Case Studies</p>

@@ -62,13 +62,26 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* Header drawing caption tucks behind an (i) button */
 (function(){function go(){document.querySelectorAll('.hero.wrap .hero-grid>figure>figcaption').forEach(function(c,i){if(c.previousElementSibling&&c.previousElementSibling.classList.contains('figi'))return;
   c.id=c.id||('figcap'+i);c.setAttribute('role','tooltip');var b=document.createElement('button');b.type='button';b.className='figi';b.textContent='i';b.setAttribute('aria-label','How this drawing works');b.setAttribute('aria-describedby',c.id);c.parentNode.insertBefore(b,c);place(c.parentNode)})}
-/* sit the (i) just off the drawing's right edge, at its mid height, and the caption just above it */
+/* sit the (i) at the drawing's far right corner (right edge, bottom), and the caption just above it */
 function place(fig){var b=fig.querySelector(':scope>.figi'),c=fig.querySelector(':scope>figcaption'),s=fig.querySelector('svg');if(!b||!s)return;
   var g=null;s.querySelectorAll('path,circle,ellipse,polygon,polyline,line').forEach(function(el){var r=el.getBoundingClientRect();if(!r.width&&!r.height)return;var o=1,n=el;while(n&&n!==s){var cs=getComputedStyle(n);if(cs.display==='none'||cs.visibility==='hidden'){o=0;break}o*=parseFloat(cs.opacity);n=n.parentNode}if(o<.05)return;
     if(!g)g={r:r.right,t:r.top,b:r.bottom};else{g.r=Math.max(g.r,r.right);g.t=Math.min(g.t,r.top);g.b=Math.max(g.b,r.bottom)}});
-  if(!g)return;var f=fig.getBoundingClientRect(),x=Math.min(g.r-f.left+6,f.width-20),y=(g.t+g.b)/2-f.top-10;
+  if(!g)return;var f=fig.getBoundingClientRect(),x=Math.min(g.r-f.left+6,f.width-20),y=g.b-f.top-20;
   b.style.left=x+'px';b.style.top=y+'px';b.style.right='auto';b.style.bottom='auto';
   if(c){c.style.right='auto';c.style.bottom='auto';c.style.left=Math.max(0,x-230)+'px';c.style.top='auto';c.style.bottom=(f.height-y+6)+'px'}}
 function placeAll(){document.querySelectorAll('.hero.wrap .hero-grid>figure').forEach(place)}
 addEventListener('resize',placeAll);(function(){var n=0,iv=setInterval(function(){placeAll();if(++n>40)clearInterval(iv)},400)})();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
+
+/* Header drawings sit low enough to overlap the top of the metric cards below them slightly (desktop only) */
+(function(){var OVER=8;
+function vis(fig){var s=fig.querySelector('svg');if(!s)return null;var g=null;
+  s.querySelectorAll('path,circle,ellipse,polygon,polyline,line').forEach(function(el){var r=el.getBoundingClientRect();if(!r.width&&!r.height)return;var o=1,n=el;while(n&&n!==fig){var cs=getComputedStyle(n);if(cs.display==='none'||cs.visibility==='hidden'){o=0;break}if(n!==s&&n.parentNode!==fig)o*=parseFloat(cs.opacity);n=n.parentNode}if(o<.05)return;
+    if(!g)g={t:r.top,b:r.bottom};else{g.t=Math.min(g.t,r.top);g.b=Math.max(g.b,r.bottom)}});return g}
+function fit(){if(innerWidth<=900)return;document.querySelectorAll('.hero.wrap:not(.home) .hero-grid>figure').forEach(function(fig){
+  var m=fig.closest('.hero').querySelector('.hero-facts .metrics');if(!m)return;var g=vis(fig);if(!g)return;
+  var cur=parseFloat(fig.dataset.dy||0),mt=m.getBoundingClientRect().top,dy=Math.round(cur+(mt+OVER)-g.b);
+  if(Math.abs(dy-cur)<4)return;fig.dataset.dy=dy;fig.style.translate='0 '+dy+'px'})}
+function go(){fig0();setTimeout(fit,1200);setTimeout(fit,4800);setTimeout(fit,8500);setTimeout(fit,16000);addEventListener('resize',function(){clearTimeout(go.t);go.t=setTimeout(fit,300)})}
+function fig0(){var st=document.createElement('style');st.textContent='@media(min-width:901px){.hero.wrap:not(.home) .hero-grid>figure{transition:translate .8s cubic-bezier(.2,.7,.2,1)}}@media(max-width:900px){.hero.wrap:not(.home) .hero-grid>figure{translate:none!important}}';document.head.appendChild(st)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();

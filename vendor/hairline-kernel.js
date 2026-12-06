@@ -538,7 +538,7 @@ var HL = (() => {
   }
   function tour(stage, stops, onStop) {
     let i = 0;
-    let wait = RESUME + STAGGER * (started++ % 4);
+    let wait = stage.closest && stage.closest(".hl-top") ? 0 : RESUME + STAGGER * (started++ % 4); /* header drawings start their pass right away */
     let t = -1;
     let at = null;
     let origin = [200, 320];

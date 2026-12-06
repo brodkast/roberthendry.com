@@ -28,15 +28,25 @@ const FIG = {
       box(66, 56, 112, 100, 0, 3, { r: 5 }), box(74, 62, 85, 94, 3, 5.5 + r, { r: 5, hi: 1 }), line([[93, 62, 3.1], [93, 94, 3.1]]), line([[101, 62, 3.1], [101, 84, 3.1]]),
       box(122, 58, 144, 100, 0, 3, { r: 5 }), box(127, 63, 135, 95, 3, 5.5 + r, { r: 4, hi: 1 }), line([[139.5, 64, 3.1], [139.5, 90, 3.1]]),
     ]; } },
-  bitgo: { label: 'A stack of coins on a plinth, guarded by four key posts linked in a square.',
-    cap: 'Custody, made visible: the asset in the middle, four keys around it.',
-    build(t) { const h = 9 + 18 * t, A = [16, 16], B = [74, 16], Cc = [74, 74], D = [16, 74]; return [
-      box(0, 0, 90, 90, -8, 0, { r: 14 }),
-      line([[...A, 0.2], [...B, 0.2], [...Cc, 0.2], [...D, 0.2], [...A, 0.2]], 'dash'),
-      cyl(A[0], A[1], 5, 0, h), cyl(45, 45, 27, 0, 3),
-      cyl(45, 45, 16, 3, 7), cyl(45, 45, 16, 8.5, 12.5), cyl(45, 45, 16, 14, 18, { hi: 1 }),
-      cyl(B[0], B[1], 5, 0, h), cyl(D[0], D[1], 5, 0, h), cyl(Cc[0], Cc[1], 5, 0, h),
-    ]; } },
+  /* "vault": the hairline library's vault door, laid flat: the door, dial and handle face up, and three bolts draw back as it opens */
+  bitgo: { label: 'A vault door lying flat on a plinth: its handle turns and its three bolts draw back.',
+    cap: 'Custody, made visible: a vault that opens only when its keys turn together.',
+    build(t) { const e = ease(t), C0 = 45, a0 = e * Math.PI * 2 / 3, at = (ang, r, z) => [C0 + Math.cos(ang) * r, C0 + Math.sin(ang) * r, z];
+      const bolts = [Math.PI / 2 + 0.35, Math.PI / 2 + 0.35 + 2 * Math.PI / 3, Math.PI / 2 + 0.35 + 4 * Math.PI / 3].map((ang) => ({ d: Math.cos(ang) + Math.sin(ang), part: rod(at(ang, 30.5, 4.6), at(ang, 40 - 9 * e, 4.6), 2.4) }));
+      const back = bolts.filter((b) => b.d <= 0), front = bolts.filter((b) => b.d > 0);
+      const spokes = [0, 1, 2].map((k) => { const ang = a0 + k * 2 * Math.PI / 3 + 0.4; return { d: Math.cos(ang) + Math.sin(ang), parts: [rod(at(ang, 3.5, 12), at(ang, 16, 12), 1.3), ball(...at(ang, 17.5, 12), 2.4, { hi: k === 0 })] }; }).sort((x, y) => x.d - y.d);
+      const ticks = []; for (let k = 0; k < 10; k++) { const ang = -a0 * 1.5 + k * Math.PI / 5, r0 = k ? 7.8 : 6.2; ticks.push(line([at(ang, r0, 9.6), at(ang, 9.6, 9.6)], k ? 'lo' : 'hi')); }
+      return [
+        box(0, 0, 90, 90, -10, 0, { r: 14 }),
+        cyl(C0, C0, 42, 0, 2.2),
+        ...back.map((b) => b.part),
+        cyl(C0, C0, 31, 2.2, 7.5),
+        ...front.map((b) => b.part),
+        cyl(C0, C0, 11, 7.5, 9.5, { hi: 1 }),
+        ...ticks,
+        cyl(C0, C0, 3.6, 9.5, 13.5),
+        ...[].concat(...spokes.map((s) => s.parts)),
+      ]; } },
   unify: { label: 'A platform that slides in and carries six product tiles, three of them grey, dropped onto it one by one.',
     cap: 'One front door, then every product behind it.',
     introDur: 2.6, ownIntro: true,
@@ -266,12 +276,14 @@ function mount(stage, fig, intro, pose) {
   const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, ID = intro && fig.introDur && !RM ? fig.introDur : 0;
   const ts = spring(ID ? 1 : 0), us = spring(ID ? 0.85 : uRest); let inside = false, played = !intro;
   let reps = ID ? 1 : 0; /* intro figures replay once, 2 s after the first run settles */
+  const SW = 2.4, sweep = (c) => 0.12 + 0.83 * ease(clamp(c / SW, 0, 1)); /* after load, the hover pose plays on its own: a pointer-like pass from left to right */
+  if (ID) clock = -0.5; /* start half a second after the page is ready */
   const loop = register(stage, (dt) => {
     clock += dt;
     if (inside) reps = 0;
-    if (reps && played && clock - ID > 1.6 + 2) { reps--; clock = 0; played = false; }
-    const e = ID ? clamp(clock / ID, 0, 1) : 1, c2 = clock - ID;
-    if (!inside) { const on = !played && (ID ? c2 < 1.6 : c2 > 0.5 && c2 < 2.1); ts.t = on ? 1 : 0; us.t = on ? 0.85 : uRest; if (c2 >= (ID ? 1.6 : 2.1)) played = true; }
+    if (reps && played && clock - ID > SW + 2) { reps--; clock = 0; played = false; }
+    const e = ID ? clamp(clock / ID, 0, 1) : 1, c2 = ID ? clock - ID : clock - 0.5;
+    if (!inside) { const on = !played && c2 < SW && (ID || c2 > 0); ts.t = on ? 1 : 0; us.t = on ? (c2 > 0 ? sweep(c2) : 0.12) : uRest; if (c2 >= SW) played = true; }
     const a = stepS(ts, dt), b = stepS(us, dt); draw(clamp(ts.x, 0, 1), clamp(us.x, 0, 1), e);
     return a || b || !played || e < 1 || reps > 0 || (fig.spin && !RM0 && !(fig.stopAt && clock > fig.stopAt));
   });

@@ -16,7 +16,7 @@
   function go(el) {
     if (!el._pre && window.OH_ISO && OH_ISO.pre) el._pre = OH_ISO.pre(el);
     if (busy()) { var mo = new MutationObserver(function () { if (!busy()) { mo.disconnect(); go(el); } }); mo.observe(DOC, { attributes: true, attributeFilter: ['class'] }); return; }
-    mount(el);
+    if (el.closest('.hl-top')) setTimeout(function () { mount(el); }, 500); else mount(el); /* header drawings start half a second after load */
   }
   var els = [].slice.call(document.querySelectorAll('[data-hl]'));
   if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); go(e.target); } }); }, { rootMargin: '200px' }); els.forEach(function (s) { io.observe(s); }); }
