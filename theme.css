@@ -399,3 +399,15 @@ html[data-theme="stark"] .hero.wrap:not(.home) .hero-grid>figure>figcaption{bord
 
 /* header drawings: 40% visible at rest on phones too */
 @media(max-width:900px){.hero.wrap:not(.home) .hero-grid>figure>:not(figcaption):not(.figi){opacity:.25!important}}
+
+/* Hero details: larger type, timeline under role, deliverables list in the middle column */
+.hero.wrap:not(.home) .hero-facts>.cols p,.hero.wrap:not(.home) .hero-facts>.cols li{font-size:14px!important;line-height:1.45!important}
+.hero.wrap:not(.home) .hero-facts>.cols h3{font-size:13px!important}
+.hero.wrap:not(.home) .hero-facts>.cols h3.hf2{margin-top:16px!important}
+.hero.wrap:not(.home) .hero-facts>.cols .hf-dl{list-style:none;margin:6px 0 0!important;padding:0!important}
+.hero.wrap:not(.home) .hero-facts>.cols .hf-dl li{position:relative;padding-left:12px;margin:0 0 4px;overflow-wrap:break-word}
+.hero.wrap:not(.home) .hero-facts>.cols .hf-dl li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--mag,#b53f8e)}
+.hero.wrap:not(.home) .hero-facts>.cols .hf-dl li{color:inherit;overflow-wrap:normal;hyphens:manual}
+.hero.wrap:not(.home) .hero-facts>.cols p{color:var(--mute,#6b6f76)}
+.hero.wrap:not(.home) .hero-facts>.cols .hf-dl{color:var(--mute,#6b6f76)}
+@media(max-width:700px){.hero.wrap:not(.home) .hero-facts>.cols{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px 18px!important}.hero.wrap:not(.home) .hero-facts>.cols>div:nth-child(2){order:3;grid-column:1/-1}}
