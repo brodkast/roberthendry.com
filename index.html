@@ -908,7 +908,7 @@ bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)
 var k0='top';try{k0=sessionStorage.getItem('wf')||'top'}catch(e){}
 if(!bar.querySelector('[data-k="'+k0+'"]'))k0='top';set(k0);
 })();</script><style id="contact-compact">
-/* contact, compact: a much smaller heading, form and links, over a faint turning "connections" drawing */
+/* contact, compact: a much smaller heading, form and links, over a faint turning "second brain" map */
 .contact{position:relative;isolation:isolate;padding-top:56px!important;padding-bottom:48px!important}
 .contact-bgwrap{position:absolute;top:0;bottom:0;left:0;right:calc(50% - 50vw);z-index:-1;overflow-x:clip;overflow-y:visible;pointer-events:none}
 .contact-anim{position:absolute!important;left:calc(100% - 300px);top:50%;transform:translate(-50%,-50%);width:min(840px,100vw);aspect-ratio:5/4;opacity:.18;
@@ -931,7 +931,7 @@ if(!bar.querySelector('[data-k="'+k0+'"]'))k0='top';set(k0);
 .dlink .dv,.dlink .arr{font-size:14px!important}
 @media(max-width:900px){.contact-grid{grid-template-columns:minmax(0,1fr)!important;gap:24px!important}.contact-anim{width:130vw;opacity:.14}}
 @media(prefers-reduced-motion:reduce){.contact-anim{opacity:.14}}
-</style><section class="block wrap contact" id="contact"><div class="contact-bgwrap" aria-hidden="true"><div class="contact-anim" data-iso="connect" data-pre="off"></div></div><p class="label rv">06 — Contact</p><h2 class="rv">Got an opportunity<br><em>that you think matches?</em></h2>
+</style><section class="block wrap contact" id="contact"><div class="contact-bgwrap" aria-hidden="true"><div class="contact-anim" data-hairline data-brain role="img" aria-label="A second brain: four plots on a plinth, work, AI and motion, scripts and tools, and life, wired to a center"></div></div><p class="label rv">06 — Contact</p><h2 class="rv">Got an opportunity<br><em>that you think matches?</em></h2>
 <div class="contact-grid">
 <form id="contactForm" class="cform rv" novalidate>
 <div class="field"><label for="cfName">Name</label><input id="cfName" name="cfName" type="text" autocomplete="name" required maxlength="120"></div>
@@ -1698,4 +1698,4 @@ if(cur===last)return;last=cur;set(cur);
 if(cur&&nav.scrollWidth>nav.clientWidth){const r=cur.a.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.left<n.left||r.right>n.right)nav.scrollBy({left:r.left-n.left-12,behavior:'smooth'})}};
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(spy)},{passive:true});addEventListener('resize',spy);spy();})();</script>
 </html>
-<script src="chat.js" defer></script><script src="mood.js" defer></script><script src="vendor/hairline-kernel.js" defer></script><script src="iso-figures.js" defer></script>
+<script src="chat.js" defer></script><script src="mood.js" defer></script><script src="vendor/hairline-kernel.js" defer></script><script src="iso-figures.js" defer></script><script src="fig-brain.js" defer></script>
