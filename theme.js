@@ -73,18 +73,31 @@ function placeAll(){document.querySelectorAll('.hero.wrap .hero-grid>figure').fo
 addEventListener('resize',placeAll);(function(){var n=0,iv=setInterval(function(){placeAll();if(++n>40)clearInterval(iv)},400)})();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
 
-/* Header drawings sit low enough to overlap the top of the metric cards below them slightly (desktop only) */
-(function(){var OVER=8;
-function vis(fig){var s=fig.querySelector('svg');if(!s)return null;var g=null;
-  s.querySelectorAll('path,circle,ellipse,polygon,polyline,line').forEach(function(el){var r=el.getBoundingClientRect();if(!r.width&&!r.height)return;var o=1,n=el;while(n&&n!==fig){var cs=getComputedStyle(n);if(cs.display==='none'||cs.visibility==='hidden'){o=0;break}if(n!==s&&n.parentNode!==fig)o*=parseFloat(cs.opacity);n=n.parentNode}if(o<.05)return;
-    if(!g)g={t:r.top,b:r.bottom};else{g.t=Math.min(g.t,r.top);g.b=Math.max(g.b,r.bottom)}});return g}
-function fit(){if(innerWidth<=900)return;document.querySelectorAll('.hero.wrap:not(.home) .hero-grid>figure').forEach(function(fig){
-  var m=fig.closest('.hero').querySelector('.hero-facts .metrics');if(!m)return;var g=vis(fig);if(!g)return;
-  var cur=parseFloat(fig.dataset.dy||0),mt=m.getBoundingClientRect().top,dy=Math.round(cur+(mt+OVER)-g.b);
-  if(Math.abs(dy-cur)<4)return;fig.dataset.dy=dy;fig.style.translate='0 '+dy+'px'})}
-function go(){fig0();setTimeout(fit,1200);setTimeout(fit,4800);setTimeout(fit,8500);setTimeout(fit,16000);addEventListener('resize',function(){clearTimeout(go.t);go.t=setTimeout(fit,300)})}
-function fig0(){var st=document.createElement('style');st.textContent='@media(min-width:901px){.hero.wrap:not(.home) .hero-grid>figure{transition:translate .8s cubic-bezier(.2,.7,.2,1)}}@media(max-width:900px){.hero.wrap:not(.home) .hero-grid>figure{translate:none!important}}';document.head.appendChild(st)}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
+/* Long titles: shrink the case-study H1 so a long headline takes about the same height as a short one */
+(function(){
+function fitH1(){document.querySelectorAll('.hero.wrap:not(.home)>h1').forEach(function(h){
+  h.style.removeProperty('font-size');var cs=getComputedStyle(h),base=parseFloat(cs.fontSize),lh=parseFloat(cs.lineHeight)||base*1.05,max=lh*2.15,fs=base;
+  while(h.getBoundingClientRect().height>max&&fs>base*.55){fs*=.94;h.style.setProperty('font-size',fs.toFixed(1)+'px','important')}})}
+window.__fitH1=fitH1;
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fitH1);else fitH1();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fitH1();window.__fitFig&&window.__fitFig()});
+addEventListener('resize',function(){clearTimeout(fitH1.t);fitH1.t=setTimeout(function(){fitH1();window.__fitFig&&window.__fitFig()},200)});
+})();
+
+/* Header drawings sit so their finished drawing just overlaps the top of the metric cards (desktop only).
+   The resting spot is worked out from the drawing's known final size, so it is set once, before it draws, and never moves. */
+(function(){var OVER=8,R={"aiva-assistant.html": 0.8918, "apollo-platform.html": 0.8546, "aiva-nav.html": 0.7333, "aiva.html": 0.8914, "ai-practice.html": 0.9061, "misdoc.html": 0.807, "salesforce-journey.html": 0.6423, "bitgo.html": 0.7702, "phoenix-accessibility.html": 0.8984, "salesforce.html": 0.8177, "ux-measurement.html": 0.8459, "salesforce-accessibility.html": 0.7791, "unify.html": 0.7676, "myinstall.html": 0.7647, "apollo.html": 0.7052, "radial.html": 0.906, "salesforce-chatbot.html": 0.8539};
+var page=location.pathname.split('/').pop()||'index.html',ratio=R[page];
+var st=document.createElement('style');st.textContent='@media(max-width:900px){.hero.wrap:not(.home) .hero-grid>figure{translate:none!important}}';document.head.appendChild(st);
+function fit(){if(!ratio)return;var fig=document.querySelector('.hero.wrap:not(.home) .hero-grid>figure');if(!fig)return;
+  if(innerWidth<=900){fig.style.translate='';return}
+  var m=fig.closest('.hero').querySelector('.hero-facts .metrics'),host=fig.querySelector('[data-iso],[data-hl]');if(!m||!host)return;
+  var cur=parseFloat(fig.dataset.dy||0),r=host.getBoundingClientRect(),bottom=r.top-cur+ratio*r.height,dy=Math.round(m.getBoundingClientRect().top+OVER-bottom);
+  fig.dataset.dy=dy;fig.style.translate='0 '+dy+'px'}
+window.__fitFig=fit;
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fit);else fit();
+addEventListener('load',fit);
+})();
 
 /* Case-study progress rail: one unlabeled dot per short-version section; when the longer case study
    is open, a dot per long section joins below (coloured by phase). Dots follow the scroll and jump on click. */
@@ -124,3 +137,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.longcs-btn'))setTimeout(upd,80)});
   setTimeout(upd,50);
 });
+
+/* Live site: the Work link always goes to the work section (the dropdown only exists in the Claude preview) */
+document.addEventListener('click',function(e){
+  if(document.documentElement.classList.contains('in-claude'))return;
+  var a=e.target.closest&&e.target.closest('.navdrop>a');if(a)e.stopPropagation();
+},true);

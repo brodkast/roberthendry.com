@@ -422,3 +422,6 @@ html[data-theme="stark"] .hero.wrap:not(.home) .hero-grid>figure>figcaption{bord
 .shortv .st-media figure:has(>[data-hl]){aspect-ratio:5/3.2;overflow:hidden;display:flex;align-items:center;justify-content:center;max-width:560px;margin:0 auto!important;width:100%}
 .shortv .st-media figure:has(>[data-hl])>[data-hl]{flex:none;width:100%!important;max-width:none!important;margin:0!important}
 .shortv .st-media figure#bgMic:has(>[data-hl]){aspect-ratio:5/4}
+
+/* The Work dropdown is a preview-only aid: on the live site, Work is a plain link to the work section */
+html:not(.in-claude) .navdrop .dropmenu{display:none!important}
