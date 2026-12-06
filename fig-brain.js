@@ -1,4 +1,4 @@
-/* Second brain: Oscar's map of work, tools and play as a hairline figure — a plinth in four plots
+/* Second brain: Oscar's map of work, tools and play as a hairline figure — four clusters floating in space
    (work, AI and motion, scripts and tools, life) round a center, wired like a circuit. It turns on its own
    and tours each plot, lighting a path back to the center. Mounted for <div data-brain> (contact background).
    Drawn on vendor/hairline-kernel.js. Interactive version: the Second Brain artifact. */
@@ -90,12 +90,12 @@ const W = 400, H = 320, S0 = 1.0;
 let board = null;
 const wake = () => board && board.wake();
 const SLOW = { k: 0.8, c: 1.8 }; /* a crawl: the camera takes about ten seconds to settle */
-const cam = { az: spring(45, SLOW), S: spring(S0, SLOW), cx: spring(0, SLOW), cy: spring(0, SLOW), cz: spring(16, SLOW) };
+const cam = { az: spring(45, SLOW), S: spring(S0 * 1.15, SLOW), cx: spring(0, SLOW), cy: spring(0, SLOW), cz: spring(34, SLOW) };
 const C = { az: 0, k: 0.5, S: S0, ox: 0, oy: 0 };
 let focusQ = null, hoverN = null, selN = null;
 const wrap = (d) => ((d + 540) % 360) - 180;
 function aim() {
-  const t = focusQ ? { cx: focusQ.cx * 0.72, cy: focusQ.cy * 0.72, cz: 24, S: S0 * 1.45 } : { cx: 0, cy: 0, cz: 16, S: S0 };
+  const t = focusQ ? { cx: focusQ.cx * 0.72, cy: focusQ.cy * 0.72, cz: 40, S: S0 * 1.45 } : { cx: 0, cy: 0, cz: 34, S: S0 * 1.15 };
   for (const k of ["cx", "cy", "cz", "S"]) cam[k].t = t[k];
   if (focusQ) { const want = (Math.atan2(focusQ.cx, focusQ.cy) * 180) / Math.PI + 28; cam.az.t = cam.az.x + wrap(want - cam.az.x); }
 }
@@ -115,9 +115,9 @@ function tourTick(now) {
 function place3(n, now) {
   const rise = tval(n.rise, now), bob = reducedMotion() ? 0 : Math.sin(now / 6000 + (n.i || 0) * 1.7 + (n.qi || 0)) * 1.2;
   const lift = n.lift.x;
-  if (n.kind === "core") return [0, 0, 34 * rise + lift + 4];
+  if (n.kind === "core") return [0, 0, 34 * rise + lift + 4 + bob * 0.6];
   const q = n.q, tileTop = 2.5 + q.raise.x * 3;
-  if (n.kind === "hub") return [q.cx, q.cy, tileTop + (30 - tileTop) * rise + lift];
+  if (n.kind === "hub") return [q.cx, q.cy, tileTop + (30 - tileTop) * rise + lift + bob * 0.8];
   const o = q.open.x, r = 38 + 9 * o;
   return [q.cx + Math.cos(n.a) * r, q.cy + Math.sin(n.a) * r, tileTop + (n.z0 + 14 * o) * rise + bob * rise + lift];
 }
@@ -159,11 +159,10 @@ function frame(dt, now) {
   const depth = (x, y) => x * sa + y * ca;
 
   // floor
-  put(plinth, prism(P, front, PL, PLin, -7, 0));
+  /* no plinth and no plots: everything floats */
   QUADS.forEach((q) => {
     const x0 = q.dir[0] < 0 ? -122 : 12, x1 = q.dir[0] < 0 ? -12 : 122, y0 = q.dir[1] < 0 ? -122 : 12, y1 = q.dir[1] < 0 ? -12 : 122;
     const [r, i] = rings(x0, y0, x1, y1, 12, 2.4);
-    put(q.tile, prism(P, front, r, i, 0, 2.5 + q.raise.x * 3));
     cls(q.tile.g, focusQ && focusQ !== q ? "dim" : "");
   });
   const tileOrder = QUADS.slice().sort((a, b) => depth(a.cx, a.cy) - depth(b.cx, b.cy));
@@ -176,13 +175,12 @@ function frame(dt, now) {
     const far = focusQ && n.q !== focusQ && !lit;
     if (n.kind === "core") {
       const [r, i] = [at(UNIT, 0, 0, 13), at(UNIT, 0, 0, 11.4)];
-      put(n.ped, prism(P, front, r, i, 0, Math.max(0.5, z - 14)));
       ball(n.ball, P, x, y, z, 11);
       cls(n.ball.sil, !active || active === n ? "hi" : "sil");
       cls(n.el.g, far ? "dim" : "");
     } else if (n.kind === "hub") {
       const q = n.q, tileTop = 2.5 + q.raise.x * 3;
-      put(n.el, prism(P, front, at(UNIT, x, y, h), at(UNIT, x, y, h - 1.3), tileTop, z));
+      put(n.el, prism(P, front, at(UNIT, x, y, h), at(UNIT, x, y, h - 1.3), z - 9, z));
       cls(n.el.sil, n === active ? "hi" : "sil");
       cls(n.el.g, far ? "dim" : "");
     } else {
@@ -193,10 +191,6 @@ function frame(dt, now) {
       cls(n.el.sil, n === active ? "hi" : "sil");
       cls(n.el.g, far ? "dim" : "");
       const tileTop = 2.5 + n.q.raise.x * 3, bottom = z - (n.shape === "slab" ? h * 0.45 : n.shape === "disc" ? h * 0.55 : h * 1.1);
-      dAttr(n.drop, seg(P(x, y, tileTop), P(x, y, Math.max(tileTop, bottom))));
-      cls(n.drop, far ? "nf dash lo dim" : lit ? "nf dash" : "nf dash lo");
-      const f = P(x, y, tileTop); n.foot.setAttribute("cx", r2(f[0])); n.foot.setAttribute("cy", r2(f[1]));
-      n.foot.setAttribute("rx", r2(1.6 * C.S)); n.foot.setAttribute("ry", r2(0.8 * C.S));
     }
   });
   const sorted = nodes.slice().sort((a, b) => a.d - b.d), key = sorted.map((n) => n.id).join();
