@@ -54,9 +54,8 @@
     bag.add(B.unregister);
     const set = (on) => { tset(lift, on ? 1 : 0, performance.now(), 0); B.wake(); };
     draw(0);
-    bag.add(pointer(stage, { move: () => set(true), leave: () => set(false) }));
     bag.add(() => svg.replaceChildren());
-    return { destroy: bag.dispose };
+    return { once: () => set(true), destroy: bag.dispose };
   }
 
   const LABEL = 'A single sticky note on an upright board; its loose edge lifts away from the board.';
@@ -65,8 +64,17 @@
     stage.setAttribute('data-hairline', 'sticky'); stage.setAttribute('role', 'img'); stage.setAttribute('aria-label', LABEL);
     const svg = mk('svg', { viewBox: '0 0 400 320', 'aria-hidden': 'true' }, stage);
     const fig = engine({ stage, svg });
-    const t = opts.play && tour ? tour(stage, [[200, 140], null]) : null;
-    return { destroy() { t && t.stop && t.stop(); fig.destroy(); svg.remove(); } };
+    /* plays once: the note lifts a moment after it appears, and stays lifted */
+    let tm = 0, mo = null;
+    const go = () => { tm = setTimeout(() => fig.once(), 700); };
+    const row = stage.closest && stage.closest('.svlock .st-row');
+    if (opts.play) {
+      if (row && matchMedia('(min-width:901px) and (prefers-reduced-motion:no-preference)').matches && !row.classList.contains('on')) {
+        mo = new MutationObserver(() => { if (row.classList.contains('on')) { mo.disconnect(); mo = null; go(); } });
+        mo.observe(row, { attributes: true, attributeFilter: ['class'] });
+      } else go();
+    }
+    return { destroy() { clearTimeout(tm); mo && mo.disconnect(); fig.destroy(); svg.remove(); } };
   }
   (window.OH_FIGS = window.OH_FIGS || {}).sticky = sticky;
 })();

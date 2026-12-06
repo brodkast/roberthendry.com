@@ -1,6 +1,5 @@
 /* Silos: five separate silos on a plate, then one larger silo rises among them and pipes join it to every one
-   (hairline figure, drawn on vendor/hairline-kernel.js). It plays on its own: apart, joined, hold, apart again.
-   Pointing at it joins them and holds. Mounted by hl-figures.js for <div data-hl="silos">. */
+   (hairline figure, drawn on vendor/hairline-kernel.js). It plays once: the outer silos grow, then the hub joins them. Mounted by hl-figures.js for <div data-hl="silos">. */
 (function () {
   if (!window.HL) return;
   const { Cam, fit, proj, facing, rrect, circ, prism, poly, ringAt, run, open, clamp, lerp, disposer, mk, solid, put, register, pointer, inject } = HL;
@@ -45,9 +44,20 @@
     });
     items.filter((it) => it.kind === 'silo').forEach((it) => silo(it.sl, SR, it.u, it.v, SH));
 
-    let t = 0, target = 0, held = false, clock = 0;
-    function draw() {
-      const rise = clamp(t / 0.55, 0, 1), reach = clamp((t - 0.5) / 0.5, 0, 1);
+    // plays once: the outer silos grow one by one, then the hub rises and the pipes reach out to join them
+    const NS = N, G0 = 0.25, GS = 0.22, GD = 0.7, J0 = G0 + GS * (NS - 1) + GD + 0.25, JD = 1.6;
+    const ease = (x) => 1 - Math.pow(1 - x, 3);
+    let clock = 0, started = false;
+    function draw(c) {
+      let k = 0;
+      items.forEach((it) => {
+        if (it.kind === 'silo') {
+          const g = ease(clamp((c - G0 - GS * it.i) / GD, 0, 1));
+          it.g.style.display = g < 0.02 ? 'none' : '';
+          if (g >= 0.02) silo(it.sl, SR, it.u, it.v, SH * g);
+        }
+      });
+      const t = clamp((c - J0) / JD, 0, 1), rise = ease(clamp(t / 0.55, 0, 1)), reach = ease(clamp((t - 0.5) / 0.5, 0, 1));
       items.forEach((it) => {
         if (it.kind === 'hub') {
           it.g.style.display = rise < 0.02 ? 'none' : '';
@@ -58,29 +68,27 @@
         }
       });
     }
-    draw();
-    // the story loops: apart (2.2 s) -> join -> hold (4.5 s) -> apart
+    const END = J0 + JD + 0.05;
+    draw(0);
     const B = register(stage, (dt) => {
-      clock += dt;
-      if (HL.reducedMotion && HL.reducedMotion()) { if (t !== 1) { t = 1; draw(); } return false; }
-      if (!held) { const cyc = clock % 9.4; target = cyc > 2.2 && cyc < 8.2 ? 1 : 0; }
-      const nt = t + clamp(target - t, -dt / 1.1, dt / 1.6);
-      if (nt !== t) { t = nt; draw(); }
-      return true;
+      if (HL.reducedMotion && HL.reducedMotion()) { draw(END); return false; }
+      if (!started) return false;
+      clock = Math.min(END, clock + dt); draw(clock);
+      return clock < END;
     });
     bag.add(B.unregister);
-    bag.add(pointer(stage, { move: () => { held = true; target = 1; B.wake(); }, leave: () => { held = false; clock = 2.3; B.wake(); } }));
     bag.add(() => svg.replaceChildren());
-    return { destroy: bag.dispose };
+    return { play: () => { started = true; B.wake(); }, destroy: bag.dispose };
   }
 
-  const LABEL = 'Five separate silos stand apart; then one larger silo rises among them and pipes join it to all five.';
+  const LABEL = 'Five separate silos grow one by one; then one larger silo rises among them and pipes join it to all five.';
   function silos(stage) {
     inject(document);
     stage.setAttribute('data-hairline', 'silos'); stage.setAttribute('role', 'img'); stage.setAttribute('aria-label', LABEL);
     const svg = mk('svg', { viewBox: '0 0 400 320', 'aria-hidden': 'true' }, stage);
     const fig = engine({ stage, svg });
-    return { destroy() { fig.destroy(); svg.remove(); } };
+    const tm = setTimeout(() => fig.play(), 400);
+    return { destroy() { clearTimeout(tm); fig.destroy(); svg.remove(); } };
   }
   (window.OH_FIGS = window.OH_FIGS || {}).silos = silos;
 })();
