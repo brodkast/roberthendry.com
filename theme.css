@@ -384,3 +384,7 @@ html[data-theme="stark"] .hero.wrap:not(.home) .hero-grid>figure>figcaption{bord
 /* tighter gap between the drawing and the facts below */
 .hero.wrap:not(.home) .hero-facts{margin-top:4px!important}
 .hero.wrap:not(.home) .hero-facts>.cols{margin-top:32px!important}
+
+/* Case-study titles: no paper band behind each line (it clipped the drawings); a soft paper halo hugs the letters instead */
+.hero.wrap:not(.home)>h1 .ln>span{background:none!important;padding:0!important;margin-right:0!important;
+ text-shadow:0 0 2px var(--paper,#fbfbfb),0 0 6px var(--paper,#fbfbfb),0 0 12px var(--paper,#fbfbfb),0 0 18px var(--paper,#fbfbfb)}

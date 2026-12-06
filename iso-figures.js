@@ -28,14 +28,14 @@ const FIG = {
       box(66, 56, 112, 100, 0, 3, { r: 5 }), box(74, 62, 85, 94, 3, 5.5 + r, { r: 5, hi: 1 }), line([[93, 62, 3.1], [93, 94, 3.1]]), line([[101, 62, 3.1], [101, 84, 3.1]]),
       box(122, 58, 144, 100, 0, 3, { r: 5 }), box(127, 63, 135, 95, 3, 5.5 + r, { r: 4, hi: 1 }), line([[139.5, 64, 3.1], [139.5, 90, 3.1]]),
     ]; } },
-  bitgo: { label: 'A stack of coins on a plinth, guarded by three key posts linked in a triangle.',
-    cap: 'Custody, made visible: the asset in the middle, three keys around it.',
-    build(t) { const h = 9 + 18 * t, A = [21, 21], B = [78, 36], Cc = [36, 78]; return [
+  bitgo: { label: 'A stack of coins on a plinth, guarded by four key posts linked in a square.',
+    cap: 'Custody, made visible: the asset in the middle, four keys around it.',
+    build(t) { const h = 9 + 18 * t, A = [16, 16], B = [74, 16], Cc = [74, 74], D = [16, 74]; return [
       box(0, 0, 90, 90, -8, 0, { r: 14 }),
-      line([[...A, 0.2], [...B, 0.2], [...Cc, 0.2], [...A, 0.2]], 'dash'),
+      line([[...A, 0.2], [...B, 0.2], [...Cc, 0.2], [...D, 0.2], [...A, 0.2]], 'dash'),
       cyl(A[0], A[1], 5, 0, h), cyl(45, 45, 27, 0, 3),
       cyl(45, 45, 16, 3, 7), cyl(45, 45, 16, 8.5, 12.5), cyl(45, 45, 16, 14, 18, { hi: 1 }),
-      cyl(B[0], B[1], 5, 0, h), cyl(Cc[0], Cc[1], 5, 0, h),
+      cyl(B[0], B[1], 5, 0, h), cyl(D[0], D[1], 5, 0, h), cyl(Cc[0], Cc[1], 5, 0, h),
     ]; } },
   unify: { label: 'A platform that slides in and carries six product tiles, three of them grey, dropped onto it one by one.',
     cap: 'One front door, then every product behind it.',
@@ -288,7 +288,8 @@ const preCss = () => { if (document.getElementById('hl-pre-css')) return; const 
     '.hl-pre-host>[data-hl],.hl-pre-host>[data-iso]:not(.hl-pre){transition:opacity .6s ease}.hl-pre-host.pre-on>[data-hl],.hl-pre-host.pre-on>[data-iso]:not(.hl-pre){opacity:0!important}';
   document.head.appendChild(st); };
 function pre(el) {
-  if (el.classList.contains('hl-chip') || el.dataset.iso === 'default' || el.dataset.pre === 'off' || !el.parentNode) return { done() {} };
+  /* every header now has its own drawing, so the default plane no longer plays first; opt back in with data-pre="on" */
+  if (el.dataset.pre !== 'on' || el.classList.contains('hl-chip') || el.dataset.iso === 'default' || !el.parentNode) return { done() {} };
   preCss(); const host = el.parentNode; host.classList.add('hl-pre-host', 'pre-on');
   const p = document.createElement('div'); p.className = 'hl-pre'; p.setAttribute('aria-hidden', 'true'); p.dataset.iso = 'default'; p.classList.add('hl-in'); host.insertBefore(p, el);
   let kill = null; try { kill = mount(p, FIG.default, false); } catch (e) {}

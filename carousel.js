@@ -99,7 +99,7 @@
     if (sec) {
       grid = sec.querySelector('.arch-grid');
       [].slice.call(grid.children).forEach(function (f) {
-        if (f.dataset.orig) { var n = slideFromRef(f.dataset.orig, f.dataset.alt); grid.replaceChild(n, f); slides.push(n); }
+        if (f.dataset.orig) { var n = slideFromRef(f.dataset.orig, f.dataset.alt); if (f.dataset.czo) n.dataset.czo = f.dataset.czo; grid.replaceChild(n, f); slides.push(n); }
         else if (slideFromImg(f)) slides.push(f);
       });
     } else {
@@ -121,12 +121,19 @@
           n = document.createElement('figure'); n.className = 'sitefig'; n.dataset.alt = sv.getAttribute('aria-label') || '';
           var m = document.createElement('div'); m.className = 'cz-m'; m.appendChild(sv); n.appendChild(m);
           var vb = sv.viewBox && sv.viewBox.baseVal; if (vb && vb.width) n.style.setProperty('--ar', (vb.width / vb.height).toFixed(3)); }
+        if (f.dataset.czo) n.dataset.czo = f.dataset.czo;
         grid.appendChild(n); slides.push(n);
       });
       var ft = document.querySelector('body > footer') || document.querySelector('footer');
       if (ft) ft.parentNode.insertBefore(sec, ft); else document.body.appendChild(sec);
     }
     if (!slides.length) return;
+    /* optional hand-set order: figures carrying data-czo="n" come first, in that order; the rest keep page order */
+    if (slides.some(function (s) { return s.dataset.czo; })) {
+      slides = slides.map(function (s, i) { return [s, i]; }).sort(function (a, b) {
+        var x = a[0].dataset.czo, y = b[0].dataset.czo; x = x ? +x : 1e6 + a[1]; y = y ? +y : 1e6 + b[1]; return x - y || a[1] - b[1]; }).map(function (p) { return p[0]; });
+      slides.forEach(function (s) { grid.appendChild(s); });
+    }
     var lbar = document.querySelector('.longcs-bar'); if (lbar) lbar.parentNode.insertBefore(sec, lbar);
     sec.classList.add('cz'); if (!sec.id) sec.id = 'more';
     var PER = Infinity, N = slides.length;
