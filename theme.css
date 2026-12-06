@@ -334,3 +334,6 @@ html:not(#_) main figure:not(.cz-grid > figure):not(#_),html:not(#_) .st-media f
 .hero.wrap:not(.home) .hero-facts>.metrics>div{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:baseline;gap:4px 16px}
 .hero.wrap:not(.home) .hero-facts>.metrics>div>span{max-width:30ch}
 @media(max-width:800px){.hero.wrap:not(.home) .hero-facts{grid-template-columns:minmax(0,1fr);gap:24px}}
+
+/* Short version: images sit straight on the page, no white card or shadow behind them */
+.shortv .st-media .vframe,.shortv .st-media .wbkey{background:transparent!important;box-shadow:none!important}
