@@ -47,3 +47,19 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
   addEventListener('storage',function(e){if(e.key===KEY)apply(e.newValue)});
 })();
+
+/* Header metrics count up from zero the first time they come into view (numbers only; text stays as is) */
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+function run(){document.querySelectorAll('.hero-facts .metrics b').forEach(function(b){
+  var m=/^(\D*?)(\d[\d,]*(?:\.\d+)?)(.*)$/.exec(b.textContent);if(!m)return;var raw=m[2].replace(/,/g,''),end=parseFloat(raw);if(!(end>0))return;
+  var dec=(raw.split('.')[1]||'').length,comma=m[2].indexOf(',')>-1,pre=m[1],post=m[3],done=false;
+  function fmt(v){var s=v.toFixed(dec);if(comma)s=s.replace(/\B(?=(\d{3})+(?!\d))/g,',');return pre+s+post}
+  b.style.minWidth=b.offsetWidth+'px';b.textContent=fmt(0);
+  new IntersectionObserver(function(e,o){if(!e[0].isIntersecting||done)return;done=true;o.disconnect();var t0=performance.now(),D=1400;
+    (function step(t){var k=Math.min(1,(t-t0)/D),q=1-Math.pow(1-k,3);b.textContent=k<1?fmt(end*q):fmt(end);if(k<1)requestAnimationFrame(step)})(t0)},{threshold:.6}).observe(b)})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();
+
+/* Header drawing caption tucks behind an (i) button */
+(function(){function go(){document.querySelectorAll('.hero.wrap .hero-grid>figure>figcaption').forEach(function(c,i){if(c.previousElementSibling&&c.previousElementSibling.classList.contains('figi'))return;
+  c.id=c.id||('figcap'+i);c.setAttribute('role','tooltip');var b=document.createElement('button');b.type='button';b.className='figi';b.textContent='i';b.setAttribute('aria-label','How this drawing works');b.setAttribute('aria-describedby',c.id);c.parentNode.insertBefore(b,c)})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();

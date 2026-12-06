@@ -337,3 +337,50 @@ html:not(#_) main figure:not(.cz-grid > figure):not(#_),html:not(#_) .st-media f
 
 /* Short version: images sit straight on the page, no white card or shadow behind them */
 .shortv .st-media .vframe,.shortv .st-media .wbkey{background:transparent!important;box-shadow:none!important}
+
+/* Header metrics: each stat in its own softly tinted, slowly shifting card (landing-page feel) */
+.hero.wrap:not(.home) .hero-facts>.metrics{border-top:0!important;padding-top:0!important;gap:12px!important}
+.hero.wrap:not(.home) .hero-facts>.metrics>div{--mc:181,63,142;--mc2:51,97,155;position:relative;isolation:isolate;overflow:hidden;padding:16px 20px!important;border-radius:16px;
+ border:1px solid rgba(var(--mc),.22);background:linear-gradient(115deg,rgba(var(--mc),.12),rgba(var(--mc2),.05) 55%,rgba(var(--mc),.09));background-size:220% 220%;
+ animation:mcShift 10s ease-in-out infinite alternate;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+.hero.wrap:not(.home) .hero-facts>.metrics>div:nth-child(3n+2){--mc:51,97,155;--mc2:127,176,105;animation-delay:-3s}
+.hero.wrap:not(.home) .hero-facts>.metrics>div:nth-child(3n+3){--mc:127,176,105;--mc2:181,63,142;animation-delay:-6s}
+.hero.wrap:not(.home) .hero-facts>.metrics>div::before{content:"";position:absolute;z-index:-1;width:140px;height:140px;right:-40px;top:-60px;border-radius:50%;
+ background:radial-gradient(circle,rgba(var(--mc),.22),rgba(var(--mc),0) 70%);animation:mcBlob 12s ease-in-out infinite alternate}
+.hero.wrap:not(.home) .hero-facts>.metrics>div:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(var(--mc),.55);border-color:rgba(var(--mc),.4)}
+.hero.wrap:not(.home) .hero-facts>.metrics b{color:rgb(var(--mc))!important;filter:saturate(.9) brightness(.85)}
+@keyframes mcShift{from{background-position:0% 40%}to{background-position:100% 60%}}
+@keyframes mcBlob{from{transform:translate(0,0)}to{transform:translate(-70px,50px)}}
+html[data-theme="stark"] .hero.wrap:not(.home) .hero-facts>.metrics>div{border-radius:0}
+html[data-theme="couture"] .hero.wrap:not(.home) .hero-facts>.metrics>div{border-radius:2px}
+@media(prefers-reduced-motion:reduce){.hero.wrap:not(.home) .hero-facts>.metrics>div,.hero.wrap:not(.home) .hero-facts>.metrics>div::before{animation:none}}
+/* Metric cards: two side by side, the third spanning both underneath */
+.hero.wrap:not(.home) .hero-facts>.metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.hero.wrap:not(.home) .hero-facts>.metrics>div{display:flex!important;flex-direction:column;justify-content:center;gap:6px!important}
+.hero.wrap:not(.home) .hero-facts>.metrics>div>span{max-width:none!important}
+.hero.wrap:not(.home) .hero-facts>.metrics>div:nth-child(3):last-child,.hero.wrap:not(.home) .hero-facts>.metrics>div:nth-child(odd):last-child{grid-column:1/-1;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:16px!important}
+.hero.wrap:not(.home) .hero-facts>.metrics b{white-space:nowrap}
+.hero.wrap:not(.home) .hero-facts>.metrics>div{justify-content:flex-start}
+
+/* Case-study header: the lede reads as a subheading; the "point at it" caption under the drawing shrinks out of the way */
+.hero.wrap:not(.home) .lede{font-family:var(--disp,var(--display,inherit))!important;font-size:clamp(20px,2.1vw,30px)!important;line-height:1.25!important;font-weight:500!important;letter-spacing:-.01em!important;color:var(--ink,#2b2e33)!important;max-width:28ch}
+html[data-theme="stark"] .hero.wrap:not(.home) .lede{font-weight:600!important;letter-spacing:-.02em!important}
+html[data-theme="couture"] .hero.wrap:not(.home) .lede{font-weight:400!important}
+.hero.wrap:not(.home) .hl-top figcaption,.hero.wrap:not(.home) .hero-grid>figure>figcaption{font-size:9px!important;line-height:1.35!important;letter-spacing:.02em!important;opacity:.55;max-width:34ch;margin-left:auto!important;margin-right:auto!important}
+/* Header drawings a touch quieter so the title and subheading lead */
+.hero.wrap:not(.home) .hero-grid>figure>:not(figcaption),.hero.wrap:not(.home)>figure>:not(figcaption){opacity:.5;filter:saturate(.55);max-height:min(40vh,400px)!important;transition:opacity .4s,filter .4s}
+.hero.wrap:not(.home) .hero-grid>figure:hover>:not(figcaption){opacity:.75;filter:none}
+
+/* Header drawing caption: hidden behind a small (i) in the drawing's bottom-right corner, shown on hover or focus */
+.hero.wrap:not(.home) .hero-grid>figure{position:relative}
+.hero.wrap:not(.home) .hero-grid>figure>figcaption{position:absolute!important;right:0;bottom:30px;z-index:5;width:max-content;max-width:min(260px,80%)!important;margin:0!important;padding:8px 10px;border-radius:8px;
+ background:var(--paper,#fbfbfb);box-shadow:0 8px 22px -10px rgba(0,0,0,.35);border:1px solid var(--line,rgba(43,46,51,.15));text-align:left!important;
+ font-size:11px!important;opacity:0!important;visibility:hidden;transform:translateY(4px);transition:opacity .2s,transform .2s,visibility .2s;pointer-events:none}
+.hero.wrap:not(.home) .hero-grid>figure>.figi{position:absolute;right:0;bottom:0;z-index:6;width:20px;height:20px;padding:0;border-radius:50%;cursor:help;
+ border:1px solid currentColor;background:transparent;color:var(--mute,#6b6f76);opacity:.55;font:italic 600 11px/18px Georgia,serif;text-align:center;transition:opacity .2s}
+.hero.wrap:not(.home) .hero-grid>figure>.figi:hover,.hero.wrap:not(.home) .hero-grid>figure>.figi:focus-visible{opacity:1}
+.hero.wrap:not(.home) .hero-grid>figure>.figi:hover+figcaption,.hero.wrap:not(.home) .hero-grid>figure>.figi:focus-visible+figcaption{opacity:1!important;visibility:visible;transform:none}
+html[data-theme="stark"] .hero.wrap:not(.home) .hero-grid>figure>figcaption{border-radius:0}
+/* tighter gap between the drawing and the facts below */
+.hero.wrap:not(.home) .hero-facts{margin-top:4px!important}
+.hero.wrap:not(.home) .hero-facts>.cols{margin-top:32px!important}
