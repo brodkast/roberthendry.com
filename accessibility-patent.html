@@ -28,12 +28,14 @@ html.gated #gate{display:flex;position:fixed;inset:0;z-index:2147483000;align-it
 /* Soft password for case studies. Not security: the password is in this file on purpose.
    Once entered, it is remembered on this device for every case study. */
 (function(){var K='rh-cases-unlocked';var ok=false;
+if(/[?&]lock\b/.test(location.search)){try{localStorage.removeItem(K)}catch(e){}document.cookie=K+'=; max-age=0; path=/';}
 try{ok=localStorage.getItem(K)==='1'}catch(e){}
 if(!ok&&document.cookie.indexOf(K+'=1')>-1)ok=true;
-if(!ok)document.documentElement.classList.add('gated');
-window.RH_UNLOCK=function(){try{localStorage.setItem(K,'1')}catch(e){}
+window.RH_OK=ok;
+window.RH_ASK=function(cb){window.RH_AFTER=cb;document.documentElement.classList.add('gated');setTimeout(function(){var i=document.getElementById('gate-i');if(i)i.focus()},50)};
+window.RH_UNLOCK=function(){window.RH_OK=true;try{localStorage.setItem(K,'1')}catch(e){}
 document.cookie=K+'=1; max-age=315360000; path=/; SameSite=Lax';
-document.documentElement.classList.remove('gated');};})();
+document.documentElement.classList.remove('gated');var c=window.RH_AFTER;window.RH_AFTER=null;if(c)c();};})();
 </script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Accessibility Patent</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -670,14 +672,14 @@ html.pg-loading,html.pg-loading body{overflow:hidden}
 .csCard:hover .hl-chip{transform:translateY(-3px) rotate(-1.5deg)}
 @media(prefers-reduced-motion:reduce){.hl-chip,.hl-top [data-iso]{transition:none}}
 </style><script src="carousel.js" defer></script><style id="dm-groups">header.site nav .dropmenu p.dm-h{margin:0;padding:12px 20px 4px;font-family:var(--util,var(--body));font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute,#6b6f76)}header.site nav .dropmenu p.dm-h:first-child{padding-top:4px}</style><style id="anim-once">/* every animation plays once */.scroll-cue::after,.berg.in .bergbob,.berg.in .w1,.berg.in .sea,.berg.in .w2,.berg.in .ripple,.crt-glass,.ef .spin,.wbs .wbs-spin{animation-iteration-count:1!important}</style><link rel="stylesheet" href="theme.css"><script src="theme.js"></script></head><body><div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h"><form id="gate-f" autocomplete="off">
-<p class="k">Case studies</p><h1 id="gate-h">Password, please.</h1>
+<p class="k">The longer case study</p><h1 id="gate-h">Password, please.</h1>
 <p>The work behind this door is shared with people I&rsquo;m talking to. If that&rsquo;s you, you have the password. If not, <a href="https://www.linkedin.com/in/robert-oscar-hendry" target="_blank" rel="noopener">ask nicely on LinkedIn</a>.</p>
 <label class="row"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Password</span><input id="gate-i" type="password" name="pw" autocomplete="current-password" required><button type="submit">Enter</button></label>
-<p class="err" id="gate-e" aria-live="polite"></p><a class="home" href="index.html">&larr; Back to the homepage</a></form></div>
+<p class="err" id="gate-e" aria-live="polite"></p><a class="home" href="#" onclick="document.documentElement.classList.remove('gated');window.RH_AFTER=null;return false">&larr; Not now</a></form></div>
 <script>(function(){var f=document.getElementById('gate-f'),i=document.getElementById('gate-i'),e=document.getElementById('gate-e');
 if(document.documentElement.classList.contains('gated'))setTimeout(function(){i.focus()},50);
 f.addEventListener('submit',function(ev){ev.preventDefault();
-if(i.value.trim().toLowerCase()==='hireme'){window.RH_UNLOCK();scrollTo(0,0);}else{(function(){var h=f.querySelector('h1'),k=f.querySelector('.k'),d=f.querySelector('.k~p:not(.err)'),b=f.querySelector('button[type=submit]');if(!f.dataset.o){f.dataset.o=1;f._o=[h.innerHTML,k.innerHTML,d.innerHTML,b.innerHTML]}f.classList.remove('na');void f.offsetWidth;f.classList.add('na');k.textContent='Unavailable';h.textContent='This content is unavailable.';d.innerHTML='That password doesn&rsquo;t open these case studies. If we&rsquo;re talking, check the one I sent you, or <a href="https://www.linkedin.com/in/robert-oscar-hendry" target="_blank" rel="noopener">ask me for it on LinkedIn</a>.';b.textContent='Try again';e.textContent='This content is unavailable. Try the password again.';i.select()})();}});})();</script>
+if(i.value.trim().toLowerCase()==='hireme'){window.RH_UNLOCK();}else{(function(){var h=f.querySelector('h1'),k=f.querySelector('.k'),d=f.querySelector('.k~p:not(.err)'),b=f.querySelector('button[type=submit]');if(!f.dataset.o){f.dataset.o=1;f._o=[h.innerHTML,k.innerHTML,d.innerHTML,b.innerHTML]}f.classList.remove('na');void f.offsetWidth;f.classList.add('na');k.textContent='Unavailable';h.textContent='This content is unavailable.';d.innerHTML='That password doesn&rsquo;t open these case studies. If we&rsquo;re talking, check the one I sent you, or <a href="https://www.linkedin.com/in/robert-oscar-hendry" target="_blank" rel="noopener">ask me for it on LinkedIn</a>.';b.textContent='Try again';e.textContent='This content is unavailable. Try the password again.';i.select()})();}});})();</script>
 <div class="progress" aria-hidden="true"></div>
 <div id="pgLoad" role="status" aria-live="polite" aria-label="Loading case study">
 <svg viewBox="0 0 260 70" width="260" height="70" aria-hidden="true">

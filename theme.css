@@ -325,3 +325,12 @@ html #ohc-btn#ohc-btn:hover,html #ohc-btn#ohc-btn:focus-visible{opacity:1;width:
 
 /* case studies: no frame around any image (short and long versions, every theme); collection thumbnails keep theirs */
 html:not(#_) main figure:not(.cz-grid > figure):not(#_),html:not(#_) .st-media figure:not(#_){border:0!important;outline:0!important}
+
+/* Case-study header: Role / Timeline / Team in the left column, the metrics in the right column */
+.hero.wrap:not(.home) .hero-facts{grid-column:1/-1;grid-row:5;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(28px,5vw,80px);margin-top:28px;align-items:start}
+.hero.wrap:not(.home) .hero-facts>.cols{grid-column:auto!important;grid-row:auto!important;margin:0!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0 18px!important;align-items:start}
+.hero.wrap:not(.home) .hero-facts>.cols p{font-size:8pt!important;line-height:1.35!important;margin-top:6px!important;overflow-wrap:break-word}
+.hero.wrap:not(.home) .hero-facts>.metrics{grid-column:auto!important;margin:0!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important;padding-top:18px;border-top:1px solid var(--line,rgba(43,46,51,.18))}
+.hero.wrap:not(.home) .hero-facts>.metrics>div{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:baseline;gap:4px 16px}
+.hero.wrap:not(.home) .hero-facts>.metrics>div>span{max-width:30ch}
+@media(max-width:800px){.hero.wrap:not(.home) .hero-facts{grid-template-columns:minmax(0,1fr);gap:24px}}

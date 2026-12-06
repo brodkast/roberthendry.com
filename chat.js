@@ -182,7 +182,7 @@ function answer(q){
   var pub=res.filter(function(x){return !x.c.g})[0];
   if(pub&&pub.s>=top.s*.5&&pub.hit>=Math.min(2,Math.ceil(r.terms/3))){
    return {t:bestSentences(pub.c.t,q,2),src:[label(pub.c),pub.c.u],links:[['Full story: '+c.p+' (password)',link]]}}
-  return {t:'That’s covered in the “'+c.p+'” case study. The case studies are behind a password, so here’s the door, and Oscar has the key.',links:[[c.p,link]].concat(others)}}
+  return {t:'That’s covered in the “'+c.p+'” case study. That part is in the longer case study, which is behind a password, so here’s the door, and Oscar has the key.',links:[[c.p,link]].concat(others)}}
  var txt=bestSentences(c.t,q,2);
  return {t:txt,src:[label(c),link],links:others.length?others.map(function(o){return ['Also: '+o[0],o[1]]}):null}}
 

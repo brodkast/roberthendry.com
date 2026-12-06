@@ -1631,14 +1631,14 @@ build();
 </script><script>(()=>{const v=document.getElementById('oscarVid');if(!v)return;const on=()=>v.classList.add('on');v.addEventListener('playing',on);if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.controls=true;on();return;}
 const R=()=>{v.defaultPlaybackRate=1.5;v.playbackRate=1.5};R();v.addEventListener('loadedmetadata',R);v.addEventListener('play',R);let scrolled=scrollY>0;const arm=()=>{scrolled=true;removeEventListener('scroll',arm);chk()};if(!scrolled)addEventListener('scroll',arm,{passive:true});let vis=false;const chk=()=>{if(v.ended)return;if(vis&&scrolled){R();const p=v.play();if(p&&p.catch)p.catch(()=>{v.controls=true;on();});}else if(!v.paused)v.pause();};const io=new IntersectionObserver(es=>es.forEach(e=>{vis=e.intersectionRatio>=.6;chk()}),{threshold:[0,.6,1]});io.observe(v);v.addEventListener('ended',()=>io.disconnect());})();</script><div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h" hidden><form id="gate-f" autocomplete="off">
 <button type="button" class="x" id="gate-x" aria-label="Close">&times;</button>
-<p class="k">Case studies</p><h1 id="gate-h">Password, please.</h1>
+<p class="k">The longer case study</p><h1 id="gate-h">Password, please.</h1>
 <p>The work behind this door is shared with people I&rsquo;m talking to. If that&rsquo;s you, you have the password. If not, <a href="https://www.linkedin.com/in/robert-oscar-hendry" target="_blank" rel="noopener">ask nicely on LinkedIn</a>.</p>
 <label class="row"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Password</span><input id="gate-i" type="password" name="pw" autocomplete="current-password" required><button type="submit">Enter</button></label>
 <p class="err" id="gate-e" aria-live="polite"></p></form></div>
 <script>
 /* Soft password for case studies, asked here before leaving the homepage. Not security: the password is in this file on purpose.
    Once entered it is remembered on this device, for every case study. */
-(function(){var K='rh-cases-unlocked',S=["radial", "bitgo", "unify", "unify-nav", "apollo", "apollo-platform", "salesforce", "salesforce-journey", "ai-practice", "aiva", "myinstall", "misdoc", "accessibility-patent"],g=document.getElementById('gate'),f=document.getElementById('gate-f'),i=document.getElementById('gate-i'),e=document.getElementById('gate-e'),target=null,opener=null;
+(function(){var K='rh-cases-unlocked',S=[] /* case studies open freely; only the longer versions ask for the password */,g=document.getElementById('gate'),f=document.getElementById('gate-f'),i=document.getElementById('gate-i'),e=document.getElementById('gate-e'),target=null,opener=null;
 function ok(){try{if(localStorage.getItem(K)==='1')return true}catch(x){}return document.cookie.indexOf(K+'=1')>-1}
 function unlock(){try{localStorage.setItem(K,'1')}catch(x){}document.cookie=K+'=1; max-age=315360000; path=/; SameSite=Lax'}
 function isCase(a){var h=(a.getAttribute('href')||'').split('#')[0].split('?')[0].replace(/^\.?\//,'');return S.indexOf(h.replace(/\.html$/,''))>-1&&/\.html$/.test(h)}
