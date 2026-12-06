@@ -46,11 +46,11 @@ const TOUR = { work: ["sys", "enable", "proto"], ai: ["three", "hose", "agents"]
 
 /* ---------- build ---------- */
 const nodes = [], byId = {}, links = [];
-const add = (n) => { n.rise = tween(0, 900); n.lift = spring(0, { k: 120, c: 20 }); nodes.push(n); byId[n.id] = n; return n; };
+const add = (n) => { n.rise = tween(0, 4000); n.lift = spring(0, { k: 4, c: 4 }); nodes.push(n); byId[n.id] = n; return n; };
 const core = add({ id: "core", kind: "core", name: "Oscar", note: "The center: one person, four territories, and the links between them.", q: null, h: 11 });
 QUADS.forEach((q, qi) => {
   q.cx = q.dir[0] * 70; q.cy = q.dir[1] * 70; q.qi = qi;
-  q.open = spring(0, { k: 40, c: 12.6 }); q.raise = spring(0, { k: 60, c: 15 });
+  q.open = spring(0, { k: 1.5, c: 2.45 }); q.raise = spring(0, { k: 1.5, c: 2.45 });
   q.hub = add({ id: q.id, kind: "hub", name: q.name, note: q.blurb, q, qi, h: 7.5 });
   links.push({ a: core, b: q.hub, kind: "trunk" });
   const n = q.leaves.length, base = Math.atan2(-q.dir[1], -q.dir[0]) + Math.PI / n;
@@ -89,7 +89,8 @@ const UNIT = circ(1, 40), DISC = circ(1, 32);
 const W = 400, H = 320, S0 = 1.0;
 let board = null;
 const wake = () => board && board.wake();
-const cam = { az: spring(45, { k: 16, c: 8 }), S: spring(S0, { k: 16, c: 8 }), cx: spring(0, { k: 16, c: 8 }), cy: spring(0, { k: 16, c: 8 }), cz: spring(16, { k: 16, c: 8 }) };
+const SLOW = { k: 0.8, c: 1.8 }; /* a crawl: the camera takes about ten seconds to settle */
+const cam = { az: spring(45, SLOW), S: spring(S0, SLOW), cx: spring(0, SLOW), cy: spring(0, SLOW), cz: spring(16, SLOW) };
 const C = { az: 0, k: 0.5, S: S0, ox: 0, oy: 0 };
 let focusQ = null, hoverN = null, selN = null;
 const wrap = (d) => ((d + 540) % 360) - 180;
@@ -101,8 +102,8 @@ function aim() {
 function focus(q) { focusQ = q; QUADS.forEach((o) => { o.open.t = o === q ? 1 : 0; o.raise.t = o === q ? 1 : 0; }); aim(); wake(); }
 
 /* ---------- the tour: overview, then each plot and three of its nodes ---------- */
-const steps = [["ov", null, 4200]];
-QUADS.forEach((q) => { steps.push(["q", q, 1800]); TOUR[q.id].forEach((k) => steps.push(["n", byId[q.id + "." + k], 1600])); });
+const steps = [["ov", null, 24000]];
+QUADS.forEach((q) => { steps.push(["q", q, 14000]); TOUR[q.id].forEach((k) => steps.push(["n", byId[q.id + "." + k], 9000])); });
 const tour = { i: 0, until: 0 };
 function tourTick(now) {
   if (now < tour.until) return;
@@ -112,7 +113,7 @@ function tourTick(now) {
 }
 
 function place3(n, now) {
-  const rise = tval(n.rise, now), bob = reducedMotion() ? 0 : Math.sin(now / 1250 + (n.i || 0) * 1.7 + (n.qi || 0)) * 1.2;
+  const rise = tval(n.rise, now), bob = reducedMotion() ? 0 : Math.sin(now / 6000 + (n.i || 0) * 1.7 + (n.qi || 0)) * 1.2;
   const lift = n.lift.x;
   if (n.kind === "core") return [0, 0, 34 * rise + lift + 4];
   const q = n.q, tileTop = 2.5 + q.raise.x * 3;
@@ -136,7 +137,7 @@ function ball(el, P, x, y, z, R) {
 function frame(dt, now) {
   const rm = reducedMotion();
   const idle = !focusQ && !rm;
-  if (idle) cam.az.t += dt * 5;
+  if (idle) cam.az.t += dt * 0.6;
   let moving = false;
   for (const k in cam) moving = stepS(cam[k], dt) || moving;
   QUADS.forEach((q) => { moving = stepS(q.open, dt) || moving; moving = stepS(q.raise, dt) || moving; });
@@ -212,9 +213,9 @@ function frame(dt, now) {
   // pulses: signals running outward along the tree
   if (!rm) {
     for (const p of pulses) {
-      if (!p.l && Math.random() < dt * 1.6) {
+      if (!p.l && Math.random() < dt * 0.12) {
         const pool = links.filter((l) => l.kind !== "cross" && (!focusQ || l.b.q === focusQ || Math.random() < 0.15));
-        p.l = pool[(Math.random() * pool.length) | 0]; p.t0 = now; p.dur = 800 + Math.random() * 600;
+        p.l = pool[(Math.random() * pool.length) | 0]; p.t0 = now; p.dur = 6000 + Math.random() * 3000;
       }
     }
   }
@@ -236,7 +237,7 @@ function frame(dt, now) {
 const t0 = performance.now() + 150;
 tset(core.rise, 1, t0, 0);
 QUADS.forEach((q) => { tset(q.hub.rise, 1, t0, 200 + q.qi * 110); q.kids.forEach((k) => tset(k.rise, 1, t0, 520 + q.qi * 140 + k.i * 70)); });
-tour.until = t0 + 3400;
+tour.until = t0 + 24000;
 board = register(stage, frame);
 return () => { board.unregister(); svg.remove(); };
 }
