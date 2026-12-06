@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Outfit:wght@300;500&family=JetBrains+Mono:wght@400;700&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: retro space-opera tactical display; analog, blocky, a little worn.
+   IDEA: a 1970s vector briefing screen showing one mind as a star chart, switchable between two rival consoles.
+   PICTURE: wireframe 3D vault graph inside a wireframe globe, scanlines, target-lock reticle on the selected node.
+   COLOUR and TYPE: Outpost = amber and orange on warm black; Command = cold white and alert red on black. Share Tech Mono, Chakra Petch heads.
+   LAYOUT: stat header with console switch, [01] graph panel, [02] pipeline strip, [03] stack cards; stacks under 760px. */
+:root{color-scheme:dark}
+body{--bg:#090400;--ink:#ffd9a0;--soft:#b07a2a;--line:#4a2c00;--vio:#ffb000;--tea:#ff7a1a;--pnk:#ff4d2e;--amb:#ffe08a;--pan:rgba(22,11,0,.7)}
+body[data-side=command]{--bg:#020304;--ink:#e8eef2;--soft:#7d8d97;--line:#2a343b;--vio:#e8eef2;--tea:#7fd4ff;--pnk:#ff2a2a;--amb:#93a3ad;--pan:rgba(10,13,16,.75)}
+body:is([data-side=lumen],[data-side=real]){--bg:#04080d;--ink:#eaf6ff;--soft:#7f9db1;--line:rgba(160,220,255,.16);--vio:#dff4ff;--tea:#7fe7ff;--pnk:#ff7a59;--amb:#9db4c4;--pan:rgba(140,200,255,.04);font:300 15px/1.6 Outfit,system-ui,sans-serif;text-transform:none;letter-spacing:.01em;background:radial-gradient(ellipse at 50% 0,#0b1c2a,#04080d 60%) fixed}
+body:is([data-side=lumen],[data-side=real]) h1,body:is([data-side=lumen],[data-side=real]) h2,body:is([data-side=lumen],[data-side=real]) .badge{font-family:Outfit,sans-serif;font-weight:500}
+body:is([data-side=lumen],[data-side=real]) .pn{border-radius:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+body:is([data-side=lumen],[data-side=real]) .pn::before,body:is([data-side=lumen],[data-side=real]) .pn::after,body:is([data-side=lumen],[data-side=real]) .deck::after{display:none}
+body:is([data-side=lumen],[data-side=real]) .gp{overflow:hidden}body:is([data-side=lumen],[data-side=real]) .deck{background:transparent}
+body:is([data-side=lumen],[data-side=real]) .badge{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:14px}
+body:is([data-side=lumen],[data-side=real]) .tag{border-radius:999px;padding:0 9px}
+body:is([data-side=lumen],[data-side=real]) .legend,body:is([data-side=lumen],[data-side=real]) .read{background:rgba(8,18,28,.45)}
+body:is([data-side=lumen],[data-side=real]) button,body:is([data-side=lumen],[data-side=real]) .read input{border-radius:999px;text-transform:none}
+body:is([data-side=lumen],[data-side=real]) #pList button{text-transform:none}
+body:is([data-side=lumen],[data-side=real]) i{border-radius:50%}
+body:is([data-side=lumen],[data-side=real]) #lock{background:none;border:1px solid var(--pnk);border-radius:50%;width:120px;height:120px}
+body:is([data-side=lumen],[data-side=real]) .doc{border-radius:8px}
+body[data-side=real]{--bg:#000;--ink:#f2f4f8;--soft:#8b93a3;--line:rgba(255,255,255,.14);--vio:#f2f4f8;--tea:#8ec5ff;--pnk:#ffb060;--amb:#cdb4ff;--pan:rgba(255,255,255,.03);background:#000}
+body[data-side=real] #lock{display:none}
+body[data-side=real] .legend,body[data-side=real] .read{background:rgba(6,8,12,.5)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Share Tech Mono",ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.04em;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px)}
+h1,h2,.badge{font-family:"Chakra Petch",sans-serif}h1,h2{margin:0;line-height:1.05;font-weight:700;text-wrap:balance}p{margin:.3em 0}
+.pn{position:relative;border:1px solid var(--line);background:var(--pan)}
+.pn::before,.pn::after{content:"";position:absolute;width:10px;height:10px;border:1px solid var(--vio);pointer-events:none}
+.pn::before{top:-1px;left:-1px;border-right:0;border-bottom:0}.pn::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.tag{display:inline-block;background:var(--vio);color:#000;font-weight:700;font-size:12px;padding:0 6px;margin-right:8px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding:12px 14px;border-bottom:1px solid var(--line);font-size:13px}
+.bar .r{color:var(--soft);font-size:12px}
+:focus-visible{outline:2px solid var(--tea);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-side="real">
+
+<style>
+.head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px 24px;align-items:center;padding-block:20px 16px}
+.badge{background:var(--vio);color:#000;padding:10px 16px;font-weight:700;font-size:clamp(20px,3vw,28px);line-height:1}
+.badge small{display:block;font-size:11px;font-weight:600;margin-top:4px}
+.head h1{font-size:15px;letter-spacing:.02em}.head p{color:var(--soft);font-size:12px}
+.stats{display:flex;gap:22px;flex-wrap:wrap}.stats div{text-align:right}.stats span{display:block;font-size:11px;color:var(--soft)}
+.stats b{font-size:22px;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.badge{justify-self:start}.stats{grid-column:1/-1;justify-content:space-between}.stats div{text-align:left}}
+</style>
+<header class="wrap head">
+  <div class="badge">EXPLORER<small>SOLAR VANGUARD · PICK A WORLD</small></div>
+  <div><h1>CHOOSE WHERE TO FIGHT</h1><p>select Earth, Mars, Jupiter, Saturn, Proxima b or TRAPPIST-1e, f, g · then pick air or ground</p>
+  <div class="jr"><button type="button" class="launch" id="journey">Start the journey from Earth</button><button type="button" class="launch gnd" id="journeyG">Ground battle demo on Earth</button></div>
+  <div class="sw" role="group" aria-label="Console style"><button type="button" data-side-btn="outpost" aria-pressed="false">Outpost console</button><button type="button" data-side-btn="command" aria-pressed="false">Command console</button><button type="button" data-side-btn="real" aria-pressed="false">Realistic</button><button type="button" data-side-btn="lumen" aria-pressed="false">Lumen</button></div></div>
+  <div class="stats"><div><span>OBJECTS</span><b id="sNotes" style="color:var(--vio)">0</b></div><div><span>LINKS</span><b id="sLinks" style="color:var(--pnk)">0</b></div><div><span>AREAS</span><b style="color:var(--tea)">4</b></div><div><span>FARTHEST</span><b style="color:var(--amb);white-space:nowrap">53M ly</b></div></div>
+</header>
+
+<style>
+.gp .bar{position:relative;z-index:3}
+.deck{position:relative;height:clamp(460px,70vh,720px);overflow:hidden;background:var(--bg)}
+.deck::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.6))}
+#lock{position:absolute;left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%);z-index:2;pointer-events:none;color:var(--pnk);
+  background:linear-gradient(currentColor,currentColor) 0 0/22px 2px,linear-gradient(currentColor,currentColor) 0 0/2px 22px,linear-gradient(currentColor,currentColor) 100% 0/22px 2px,linear-gradient(currentColor,currentColor) 100% 0/2px 22px,linear-gradient(currentColor,currentColor) 0 100%/22px 2px,linear-gradient(currentColor,currentColor) 0 100%/2px 22px,linear-gradient(currentColor,currentColor) 100% 100%/22px 2px,linear-gradient(currentColor,currentColor) 100% 100%/2px 22px;background-repeat:no-repeat;animation:lk .5s steps(4) 1}
+#lock[hidden]{display:none}#lock span{position:absolute;top:100%;left:0;right:0;margin-top:6px;text-align:center;font-size:11px;white-space:nowrap}
+@keyframes lk{from{width:320px;height:320px;opacity:.2}}
+.sw{display:flex;flex-wrap:wrap;gap:0;margin-top:8px}.sw button{font:inherit;font-size:12px;min-height:44px;padding:0 14px;border:1px solid var(--vio);background:transparent;color:var(--vio);cursor:pointer;border-radius:0;letter-spacing:.08em}
+.sw button[aria-pressed=true]{background:var(--vio);color:#000}
+#graph{position:absolute;inset:0}
+.legend,.read{position:absolute;z-index:3;background:rgba(0,0,0,.82);padding:12px;font-size:12px}
+.legend{left:14px;top:14px;width:230px}.legend h3,.read h3{margin:0 0 8px;font-size:11px;color:var(--soft);font-weight:600}
+#legend div{display:grid;grid-template-columns:110px minmax(0,1fr) 28px;align-items:center;gap:8px;margin:5px 0}
+.legend em{display:block;height:4px}.legend b{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft);font-weight:400}
+.read{right:14px;top:14px;width:290px;max-height:calc(100% - 28px);overflow:auto;display:grid;gap:10px}
+.read h2{font-size:16px}.launch{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;padding:0 14px;border-radius:999px;background:var(--pnk);color:#0a0a0a;font-weight:600;text-decoration:none;text-align:center}.launch[hidden]{display:none}.playall{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;margin-top:8px;border:1px solid var(--pnk);border-radius:999px;color:var(--pnk);text-decoration:none}.meta{color:var(--soft);font-size:12px}
+.read input{width:100%;font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);background:#000;color:var(--ink);text-transform:uppercase;padding:0 12px;border-radius:0}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.chips button,.row button,#pList button{font:inherit;font-size:12px;min-height:40px;border:1px solid var(--line);background:#000;color:var(--ink);cursor:pointer;text-transform:uppercase;display:flex;align-items:center;gap:8px;padding:0 10px;text-align:left;width:100%;border-radius:0}
+.chips button[aria-pressed=true]{border-color:var(--vio);box-shadow:inset 0 0 0 1px var(--vio)}
+i{width:8px;height:8px;flex:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:6px}.row button{justify-content:center;font-weight:600}.row .pri{background:var(--vio);color:#000;border-color:var(--vio)}
+#pList{list-style:none;margin:0;padding:0;display:grid;gap:3px}#pList button{min-height:34px;border-color:transparent;background:rgba(255,255,255,.03)}
+#pList .nn{color:var(--soft);font-size:12px;padding:2px 2px 4px}
+.hint{position:absolute;left:14px;bottom:10px;z-index:3;color:var(--soft);font-size:11px;pointer-events:none}
+@media(max-width:760px){.deck{height:auto;overflow:visible;display:flex;flex-direction:column}#graph{position:relative;height:56svh;min-height:360px}
+  .legend{position:relative;left:auto;top:auto;width:auto;margin:0;order:2}.read{position:relative;right:auto;top:auto;width:auto;max-height:none;order:3}.hint{display:none}}
+</style>
+<section class="wrap" style="margin-bottom:22px"><div class="pn gp">
+  <div class="bar"><span><span class="tag">01</span>STAR MAP · <span id="gNotes">0</span> named objects · Sun at the centre</span><span class="r">drag to orbit · scroll to zoom · click to fly</span></div>
+  <div class="deck">
+    <div id="tip" hidden></div>
+    <div id="graph" aria-label="Interactive 3D map from the Sun out to nearby galaxies"></div>
+    <div id="lock" hidden><span>TARGET LOCK · <b id="lockName"></b></span></div>
+    <div class="legend pn"><h3>OBJECTS BY AREA</h3><div id="legend"></div></div>
+    <aside class="read pn">
+      <div><h2 id="pTitle">Earth</h2><div class="meta" id="pMeta">loading map…</div><p id="pFact" style="font-size:13px;margin-top:8px"></p><div id="launchRow" hidden><button type="button" class="launch" id="airB">Air battle</button><button type="button" class="launch gnd" id="gndB">Ground battle</button></div></div>
+      <input id="find" type="search" placeholder="search, e.g. Titan" aria-label="Search objects" autocomplete="off">
+      <div class="chips" id="quads"></div>
+      <div class="row"><button type="button" class="pri" id="tour">Play Earth campaign</button><button type="button" id="reset">Overview</button></div>
+      <ul id="pList"></ul>
+    </aside>
+    <div class="hint">a map of connections · distances are not to scale</div>
+  </div>
+</div></section>
+
+<style>
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:22px 14px;align-items:center}
+.st{text-align:center;position:relative}.st:not(:last-child)::after{content:"";position:absolute;top:34px;left:calc(50% + 34px);right:calc(-50% + 34px);border-top:1px dashed var(--line)}
+.st span{display:block;font-size:11px;color:var(--soft);margin-bottom:6px}
+.doc{width:56px;height:68px;margin:0 auto;border:1px solid var(--line);background:linear-gradient(transparent 0 30%,var(--line) 30% 33%,transparent 33% 46%,var(--line) 46% 49%,transparent 49% 62%,var(--line) 62% 65%,transparent 65%);background-size:70% 100%;background-repeat:no-repeat;background-position:center}
+.st.on .doc{border-color:var(--tea);box-shadow:0 0 18px -4px var(--tea)}.st b{display:block;font-size:12px;margin-top:8px}
+@media(max-width:760px){.pipe{grid-template-columns:1fr 1fr 1fr;row-gap:22px}.st::after{display:none}}
+</style>
+<section class="wrap" style="margin-bottom:22px"><div class="pn">
+  <div class="bar"><span><span class="tag" style="background:var(--tea)">02</span>HOW FAR IS FAR · the time light takes to get there</span></div>
+  <div class="pipe">
+    <div class="st"><span>EARTH TO MOON</span><div class="big">1.3</div><b>light-seconds</b></div>
+    <div class="st"><span>SUN TO NEPTUNE</span><div class="big">4.2</div><b>light-hours</b></div>
+    <div class="st on"><span>NEAREST STAR</span><div class="big">4.2</div><b>light-years</b></div>
+    <div class="st"><span>GALAXY CENTRE</span><div class="big">26K</div><b>light-years</b></div>
+    <div class="st on"><span>ANDROMEDA</span><div class="big">2.5M</div><b>light-years</b></div>
+  </div>
+</div></section>
+<style>
+.big{font-size:clamp(26px,4vw,40px);line-height:1.1;color:var(--vio);font-variant-numeric:tabular-nums;white-space:nowrap}.st.on .big{color:var(--tea)}
+.st:not(:last-child)::after{top:44px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;padding:14px}
+.cards .pn{padding:14px}.cards b{display:block;font-size:13px;margin-bottom:6px}.cards p{color:var(--soft);font-size:13px}
+</style>
+<section class="wrap" style="margin-bottom:28px"><div class="pn">
+  <div class="bar"><span><span class="tag" style="background:var(--pnk)">03</span>READING THE MAP</span></div>
+  <div class="cards">
+    <div class="pn"><b>It shows connections, not distances</b><p>Real space is far too empty to draw to scale. Here, a link means "orbits" or "belongs to", and things further from the Sun sit further out.</p></div>
+    <div class="pn"><b>The first other solar systems</b><p>PSR B1257+12 gave us the first confirmed exoplanets in 1992. 51 Pegasi b followed in 1995, the first around a Sun-like star.</p></div>
+    <div class="pn"><b>Mission launcher</b><p>Earth, Mars, Jupiter, Saturn, Proxima b and TRAPPIST-1e, f and g are missions in Solar Vanguard. Select one and use the launch button to start the game at that planet.</p></div>
+    <div class="pn"><b>Real surface maps</b><p>In the Realistic look, most planets and large moons use NASA's surface maps. Mercury, Uranus, Earth's Moon and the exoplanets are still painted by code. NASA does not endorse this page.</p></div>
+    <div class="pn"><b>Figures are rounded</b><p>Distances are approximate and some are still being refined, especially for the galaxies. The small unlabelled dots around each galaxy are decoration.</p></div>
+  </div>
+</div></section>
+
+<style>section.wrap ~ section.wrap{display:none}.deck{height:calc(100vh - 215px);min-height:360px}.launch{border:0;font:inherit;font-weight:600;cursor:pointer;width:100%}.row{grid-template-columns:1fr!important}.row .pri{white-space:normal;padding:6px 12px;line-height:1.25}
+#tip{position:absolute;z-index:4;pointer-events:none;background:rgba(0,0,0,.8);border:1px solid var(--pnk);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:13px;white-space:nowrap}#tip[hidden]{display:none}
+.launch.gnd{background:transparent;border:1px solid var(--pnk);color:var(--pnk)}.jr{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.jr .launch{width:auto;margin-top:0}.head{padding-block:10px 8px}@media(max-width:760px){.deck{height:auto}}</style>
+<script src="explorer.bundle.js"></script>
+</body>
+</html>

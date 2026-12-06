@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solar Vanguard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: arcade space opera; fast, bright, confident.
+   IDEA: an arcade cabinet screen for an on-rails starfighter campaign across three star systems.
+   PICTURE: the live 3D game fills the first screen; a pearl ring-drive ship, lasers, a planet looming ahead.
+   COLOUR and TYPE: black space, pearl white ship, aqua #4fd0ff systems glow, mint #7dffb0 targeting, red for danger; Saira.
+   LAYOUT: full-width game deck with HUD corners and a centre overlay; controls row under it; briefing cards below. */
+:root{color-scheme:dark;--bg:#03040a;--ink:#eef3fa;--soft:#8d9ab0;--line:rgba(140,190,255,.22);--aq:#4fd0ff;--mint:#7dffb0;--red:#ff4a5a;--amb:#ffc46a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Saira,system-ui,sans-serif;overflow-x:clip}
+h1,h2{margin:0;line-height:1.05;text-wrap:balance}p{margin:.3em 0;max-width:68ch}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:rgba(10,16,30,.7);color:var(--ink);cursor:pointer}
+button:disabled{opacity:.6;cursor:progress}
+.looks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 14px}.looks button[aria-pressed=true]{background:var(--ink);color:#02121c;border-color:var(--ink)}
+body[data-look=outpost]{--aq:#ffb000;--mint:#ffd27a;--ink:#ffe2b0;--soft:#b98a3a;--line:rgba(255,176,0,.3)}body[data-look=command]{--aq:#e8eef2;--mint:#7fd4ff;--amb:#ff5a5a;--line:rgba(232,238,242,.3)}body[data-look=lumen]{--aq:#7fe7ff;--mint:#dff4ff;--amb:#ff7a59}
+button.pri{background:var(--aq);color:#02121c;border-color:var(--aq);font-size:18px;min-height:52px;padding:0 28px}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.deck{position:relative;height:min(100svh,820px);min-height:480px;overflow:hidden;background:#000;user-select:none;-webkit-user-select:none}
+#game{position:absolute;inset:0;touch-action:none;cursor:crosshair}#game canvas{display:block;width:100%;height:100%}
+.hud{position:absolute;z-index:3;pointer-events:none;text-shadow:0 0 3px #000,0 0 6px #000,0 1px 10px #000}
+.tl{left:16px;top:14px;width:min(240px,42vw)}.tr{right:16px;top:14px;text-align:right}.tc{left:50%;top:14px;transform:translateX(-50%);text-align:center;width:min(360px,46vw)}
+.lab{font-size:13px;color:var(--soft)}.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
+.bar{height:10px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:rgba(0,0,0,.5);margin-top:4px}.bar b{display:block;height:100%;background:var(--aq);transition:width .2s}
+#leg{background:var(--mint)}#bossB{background:var(--red)}
+#dots{display:flex;gap:6px;justify-content:center;margin-top:6px}#dots i{width:26px;height:5px;border-radius:3px;background:rgba(255,255,255,.2)}#dots .now{background:var(--amb)}#dots .done{background:var(--mint)}
+#way{margin-top:6px;font-size:14px;font-weight:600;color:var(--amb);white-space:normal}
+#sys{font-weight:700;font-size:18px}#ph{font-size:14px;color:var(--soft)}
+#boss{left:50%;bottom:74px;transform:translateX(-50%);width:min(420px,70vw);text-align:center}#boss[hidden],#paused[hidden],#cock[hidden],#overlay[hidden]{display:none}
+#banner{left:0;right:0;top:30%;text-align:center;opacity:0}#banner.on{animation:bn 3s ease-out 1}
+#bnA{font-size:clamp(26px,5vw,44px);font-weight:700}#bnB{color:var(--amb)}
+@keyframes bn{0%{opacity:0;transform:translateY(12px)}12%,75%{opacity:1;transform:none}100%{opacity:0}}
+#flash{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(255,40,60,.55));opacity:0}#flash.on{animation:fl .5s ease-out 1}@keyframes fl{0%{opacity:1}100%{opacity:0}}
+#glitch{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;mix-blend-mode:screen;background:repeating-linear-gradient(0deg,rgba(255,60,60,.35) 0 6px,transparent 6px 22px,rgba(60,220,255,.3) 22px 26px,transparent 26px 61px),repeating-linear-gradient(90deg,rgba(0,0,0,.55) 0 34px,transparent 34px 131px);background-size:100% 173px,197px 100%}#glitch.on{animation:gl .38s steps(5) 1}@keyframes gl{0%{opacity:.9;background-position:0 0,0 0}40%{opacity:.7;background-position:0 57px,83px 0}80%{opacity:.5;background-position:0 -31px,-47px 0}100%{opacity:0}}
+#heat{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 60%,transparent 30%,rgba(255,150,40,.55) 75%,rgba(255,70,20,.8))}#heat.on{animation:ht 3.4s ease-out 1}@keyframes ht{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+#cock{position:absolute;inset:0;z-index:2;pointer-events:none}
+#cock::before{content:"";position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border:2px solid var(--mint);border-radius:50%;box-shadow:0 0 12px var(--mint)}
+#cock::after{content:"";position:absolute;inset:0;border:26px solid rgba(8,12,20,.85);border-top-width:8px;border-bottom-width:70px;border-radius:0 0 46% 46%/0 0 22% 22%;box-shadow:inset 0 0 0 2px var(--line)}
+.ctl{position:absolute;z-index:4;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.ctl div{display:flex;gap:8px;flex-wrap:wrap}#rollB.cd,#novaB.cd,#burnB.cd{opacity:.45}#burnB{border-color:#ff8a3a;color:#ffb07a;touch-action:none}#novaB{border-color:var(--amb);color:var(--amb)}
+#overlay{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:radial-gradient(ellipse at center,rgba(2,6,16,.55),rgba(0,0,0,.88));padding:16px}
+.card{max-width:560px;text-align:center}.card h1{font-size:clamp(34px,7vw,52px);font-weight:700;letter-spacing:.02em}
+.card p{margin:10px auto;color:#cfd9e8}.keys{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;text-align:left;margin:16px auto;max-width:400px;font-size:15px}.keys b{color:var(--aq);white-space:nowrap}
+#map{position:absolute;right:16px;top:92px;z-index:3;width:150px;height:150px;border-radius:8px;pointer-events:none}#map[hidden],#huntB[hidden]{display:none}
+#explorer{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:7;background:#000}
+#paused{position:absolute;inset:0;z-index:4;display:grid;place-items:center;font-size:34px;font-weight:700;background:rgba(0,0,0,.5);pointer-events:none}
+@media(max-width:600px){.big{font-size:20px}.tc{top:62px;width:70vw}#sys{font-size:16px}button{padding:0 12px}}
+</style>
+<section class="deck">
+  <div id="game" aria-label="Solar Vanguard, a 3D space shooter"></div>
+  <div id="flash"></div><div id="glitch"></div><div id="heat"></div><div id="cock" hidden></div>
+  <div class="hud tl"><div class="lab">Shields <span id="shN">100</span> · Lives <span id="lv" style="color:#ff6a7a">♥♥♥</span></div><div class="bar"><b id="sh" style="width:100%"></b></div><div class="lab" id="nvL" style="margin-top:6px">Nova bomb charging</div><div class="bar" style="height:7px"><b id="nv" style="width:50%;background:var(--amb)"></b></div><div class="lab" style="margin-top:6px">Afterburner</div><div class="bar" style="height:7px"><b id="fu" style="width:100%;background:#ff8a3a"></b></div><div class="lab" id="pw" style="margin-top:6px;color:var(--mint)"></div><div class="lab" id="atm" style="margin-top:6px;color:var(--amb)"></div></div>
+  <div class="hud tc"><div id="sys">Sol system</div><div id="ph">Transit to Mars</div><div class="bar" style="height:6px"><b id="leg" style="width:0"></b></div><div id="dots"></div><div id="way"></div></div>
+  <div class="hud tr"><div class="lab">Score</div><div class="big" id="sc">0</div><div class="lab">Best <span id="bs">0</span></div></div>
+  <div class="hud" id="banner"><div id="bnA"></div><div id="bnB"></div></div>
+  <div class="hud" id="boss" hidden><div class="lab" id="bossL">Flagship hull</div><div class="bar"><b id="bossB" style="width:100%"></b></div></div>
+  <div id="paused" hidden>Paused</div><canvas id="map" width="150" height="150" hidden aria-label="Search zone map"></canvas>
+  <div class="ctl"><div><button type="button" id="novaB">Bomb</button><button type="button" id="rollB">Roll</button><button type="button" id="burnB">Burner</button><button type="button" id="viewB">Cockpit view</button></div><div><button type="button" id="expB">Explorer</button><button type="button" id="huntB" hidden>Hunt base</button><button type="button" id="muteB">Sound on</button><button type="button" id="pauseB">Pause</button></div></div>
+  <iframe id="explorer" src="explorer.html" title="World Explorer: choose a planet and a battle"></iframe>
+  <div id="overlay" hidden><div class="card">
+    <h1 id="ovT">Solar Vanguard</h1>
+    <p id="ovP">The outer worlds have turned their fleets on Earth. Launch from Earth, then fly planet to planet through three star systems, break each fleet, and jump to the next.</p>
+    <div class="keys"><b>Mouse or drag</b><span>Steer the ship (WASD and arrow keys also work)</span><b>Click, hold or Space</b><span>Fire lasers</span><b>Hold E or Burner</b><span>Afterburner: a burst of speed that gets you through transit and surface runs sooner</span><b>Shift or Roll</b><span>Barrel roll, any time. Its deflecting shield recharges in 1.6 seconds</span><b>F or right-click</b><span>Launch a bomb or collected missile; it flies out, then bursts</span><b>C</b><span>Switch chase view and cockpit view</span><b>T</b><span>Change the look: Realistic, Outpost, Command or Lumen</span><b>P</b><span>Pause</span></div>
+    <div class="looks" role="group" aria-label="Look"><button type="button" data-look-btn="real" aria-pressed="true">Realistic</button><button type="button" data-look-btn="outpost" aria-pressed="false">Outpost</button><button type="button" data-look-btn="command" aria-pressed="false">Command</button><button type="button" data-look-btn="lumen" aria-pressed="false">Lumen</button></div>
+    <div class="looks" role="group" aria-label="Pilot on foot"><button type="button" data-pilot="chicken" aria-pressed="true">Robot chicken</button><button type="button" data-pilot="robot" aria-pressed="false">Robot</button><button type="button" data-pilot="astro" aria-pressed="false">Astronaut</button></div>
+    <button type="button" class="pri" id="go">Launch</button>
+    <p style="margin-top:14px"><button type="button" id="huntGo">Ground hunt on Earth (open world)</button> <button type="button" id="expGo">World Explorer</button></p>
+  </div></div>
+</section>
+
+<style>
+.info{padding:clamp(28px,4vw,56px) 0}.info h2{font-size:32px;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:16px}
+.cards div{border:1px solid var(--line);border-radius:14px;padding:16px;background:linear-gradient(180deg,rgba(79,208,255,.06),transparent)}
+.cards b{display:block;font-size:18px;margin-bottom:4px}.cards p{color:var(--soft);font-size:15px}
+.route{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:16px}
+.route div{border-top:2px solid var(--aq);padding-top:8px}.route b{font-size:18px}.route span{display:block;color:var(--soft);font-size:15px}
+</style>
+<section class="wrap info">
+  <h2>How it opens</h2>
+  <p style="color:var(--soft)">The game opens on the World Explorer, a 3D star map centred on Earth. Select a planet, then choose an air battle or a ground battle there. The Explorer button brings you back to it at any time.</p>
+  <h2 style="margin-top:36px">The campaign</h2>
+  <div class="route">
+    <div><b>1 · Sol</b><span>Launch from Earth, then Mars, Jupiter, and Saturn, where you take on the Ring Guard mothership.</span></div>
+    <div><b>2 · Alpha Centauri</b><span>Proxima b, Kestris, then Vael and the Violet Court mothership.</span></div>
+    <div><b>3 · TRAPPIST-1</b><span>Planets e and f, then g and the last mothership.</span></div>
+  </div>
+  <p style="color:var(--soft);font-size:14px;margin-top:10px">Kestris and Vael are invented for the game, as are all the fleets. The other planets are real.</p>
+  <h2 style="margin-top:36px">The ten worlds</h2>
+  <div class="scroll" style="overflow-x:auto"><table class="stack" style="width:100%;border-collapse:collapse;font-size:15px">
+    <thead><tr><th style="text-align:left;padding:6px 10px 6px 0">World</th><th style="text-align:left;padding:6px 10px">Air level</th><th style="text-align:left;padding:6px 0 6px 10px">Ground level</th></tr></thead><tbody id="worlds"></tbody></table></div>
+  <script>{const W=[['Earth','Trees, buildings and rock; stalkers leap from the ground','Green hills, towns to hide among, a balanced force'],['Mars','Dust cuts visibility; tall rock spires','Deep canyons and many tanks'],['Jupiter','Storm towers, crosswinds and lightning strikes','Fought on its moon Europa: flat ice plains'],['Saturn','Ring debris in transit; storm towers and crosswinds','Fought on its moon Titan: orange haze and dark lakes'],['Proxima b','Fire vents erupt among the rocks; dim red light','Rock islands in a lava sea'],['Kestris (invented)','Low over open sea, rock stacks, more stalkers','An island chain; the base is on one island'],['Vael (invented)','The strongest crosswinds, with lightning','Fought on its moon Vael II: jagged ice'],['TRAPPIST-1e','Dense alien forest, the most stalkers','Forested hills'],['TRAPPIST-1f','Blizzard: snow and very poor visibility; ice spires','Low icy ground in fog'],['TRAPPIST-1g','Dark storms, wind and lightning; ends at the last mothership','Fought on its moon Ashfall: steep, dark, the heaviest defences']];document.getElementById('worlds').innerHTML=W.map(r=>'<tr style="border-top:1px solid var(--line)">'+r.map((c,i)=>'<td style="padding:8px '+(i<2?'10px':'0')+' 8px '+(i?'10px':'0')+';vertical-align:top'+(i?';color:var(--soft)':';font-weight:600;white-space:nowrap')+'">'+c+'</td>').join('')+'</tr>').join('')}</script>
+  <p style="color:var(--soft);font-size:14px;margin-top:8px">Gas giants have no ground, so their ground battles happen on a moon. Europa and Titan are real; Vael II and Ashfall are invented. Ground defences get heavier with each world.</p>
+  <h2 style="margin-top:36px">How each planet plays</h2>
+  <div class="cards">
+    <div><b>Transit</b><p>Between planets you fly through tumbling rock, drifting wreckage and green mutants that home in on you and spit. The planet grows ahead as you close in.</p></div>
+    <div><b>Orbit</b><p>A mothership holds far off in the distance and launches the planet's fleet at you in waves of fighters and armoured drones. It is out of range for now, so deal with what it sends. Every other wave rises from the planet below. Clear them all to free the planet and recharge 20 shields.</p></div>
+    <div><b>Surface run</b><p>Then you drop through the atmosphere and fly low over the surface, dodging rock spires, and on Earth, trees and buildings. About half are low enough to fly over; the rest tower above your ceiling, so you have to go around. Hold the top of the screen for a moment to climb out to space early. Gas giants have storm towers and the ice world has ice spires.</p></div>
+    <div><b>Mothership</b><p>The last planet of each system ends at the mothership itself. You fly up against its hull and fight it one section at a time: destroy every gun turret on the section in front of you and it breaks away. After the gun deck, the hangar and the command section, the core is exposed. Destroy that and you jump to the next system.</p></div>
+    <div><b>Nova bomb</b><p>Press F to launch it. It flies straight ahead and bursts the moment it touches something. If it misses everything, it bursts at the far end of the field. Damage is strongest at the centre and enemies outside the blast are untouched. It recharges in 14 seconds.</p></div>
+    <div><b>Weapons to collect</b><p>Glowing crates drop from every seventh kill and drift by in transit. Green gives three-way lasers, yellow gives rapid fire, orange gives three cluster bombs and pink gives four seeker missiles. Collected bombs and missiles fire with F before the Nova bomb.</p></div>
+    <div><b>Stalkers</b><p>Black, many-legged things with red eyes. On surface runs they wait on the ground and leap at low-flying ships. On foot they scuttle straight at you.</p></div>
+    <div><b>Unknown life forms</b><p>A long spined serpent that weaves across your path, and a dark phantom that blinks from place to place and fires in bursts. Hit any part of the serpent to hurt it.</p></div>
+    <div><b>Air slows your shots</b><p>In space, lasers fly at full speed. Inside an atmosphere, drag slows them, so you have to lead your targets. Mars barely changes anything; Jupiter slows shots heavily.</p></div>
+    <div><b>Ground hunt</b><p>Once you free a planet, a Hunt base button lets you go back down to it. This is open flight over a square search zone with no air enemies, only ground forces: gun turrets, tanks and radar dishes. The enemy base is marked by a tall red beam. Fly to it and destroy its command bunker. Your bomber cannot stop or hover, turns only so fast, and has a floor and a ceiling. Lasers aim at the ground ahead and F drops a bomb that falls. You can also try it on Earth from the start screen.</p></div>
+    <div><b>Shot down</b><p>If you are shot down in space, you lose a life. If it happens low over a planet, on a surface run, your pilot hits the ground running at full speed and keeps firing ahead. Barriers rise out of the ground: jump the low ones with Space or shoot them down. Tall ones can be shot down too, but they take about three times as many hits, so it is often quicker to run around. Survive 22 seconds and a rescue ship lands ahead. Reach it and you are flying again with 60 shields. Three hits on foot costs you a life. The robot chicken and the robot do not blow up: they power down and go to sleep.</p></div>
+    <div><b>Three lives</b><p>You have three lives. Losing one puts you back in the air with full shields at the stage you had reached: the same wave, the same mothership section, or the same spot over the search zone. Your score stays.</p></div>
+    <div><b>On foot in the open world</b><p>If you are shot down during a ground hunt, the fight carries on. You run freely across the same map: steer left and right, hold S to stop, hold E to sprint, Space to jump. Your rifle fires as you run and hits exactly as hard as the plane's lasers, and F throws a grenade that lands a few seconds' run ahead. You can finish the level this way by destroying the bunker on foot. After 40 seconds your plane lands nearby under a green light; reach it to fly again.</p></div>
+    <div><b>Finding the enemy</b><p>Nothing is hidden any more. A tall red beam marks the base from the moment you arrive, and every gun, tank and radar dish has its own beam of light. A line under the mission title tells you how far the base and the nearest target are, and whether each is ahead, left, right or behind. The map shows everything.</p></div>
+    <div><b>Tanks you can drive</b><p>Blue tanks under green beams are empty. On foot, run into one to climb in. A tank has six hits of armour, is faster than running, flattens trees, fires shells at whatever it locks on to, and F fires a heavy shell. If it is destroyed you are back on foot.</p></div>
+    <div><b>Auto-target</b><p>This is not an aiming game. Your shots bend toward the nearest enemy or obstacle close to your line of fire. In the air the lasers curve onto the target; over the ground the guns lock the nearest target near your nose and the reticle turns red; on foot the rifle does the same.</p></div>
+    <div><b>Everything breaks</b><p>Trees, buildings, rock spires, ice and storm towers can all be shot down or bombed, including the scenery off to the sides. Anything you have damaged shows a health bar above it that drains from green to red, starts to lean, and catches fire as it gets close to breaking. Enemy ships with more than one hit point show the bar too.</p></div>
+    <div><b>Battle damage</b><p>Your bomber shows its wounds. As shields fall, charred patches and glowing embers spread across the wing, the paint darkens, and it starts to trail smoke. Below 40 shields it is visibly on fire. Picking up shields repairs it.</p></div>
+    <div><b>Staying alive</b><p>Roll through enemy fire to deflect it for bonus points. Every twelfth kill drops a silver ring worth 20 shields. Every surface run always leaves a clear path through.</p></div>
+  </div>
+  <p style="color:var(--soft);font-size:14px;margin-top:22px">Built with three.js for rendering and cannon-es for the wreckage physics. The robot pilot is the RobotExpressive character by Tomás Laulhé of Quaternius (CC0), and the astronaut is from Kenney's Space Kit (CC0). Earth's lane trees are grown by ez-tree (Daniel Greenheck, MIT). Enemy ship, rock, wreckage, background tree and building models are from Kenney's Space Kit and City Builder kit (kenney.nl, CC0). The Earth, Mars, Jupiter and Saturn surface maps are from NASA's 3D Resources; NASA does not endorse this game. Factions and story are original.</p>
+</section>
+
+<script src="app.bundle.js"></script>
+</body>
+</html>
