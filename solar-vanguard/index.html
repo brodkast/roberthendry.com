@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: arcade space opera; fast, bright, confident.
-   IDEA: an arcade cabinet screen for an on-rails starfighter campaign across three star systems.
+   IDEA: an arcade cabinet screen for an on-rails starfighter campaign across fifty worlds.
    PICTURE: the live 3D game fills the first screen; a pearl ring-drive ship, lasers, a planet looming ahead.
    COLOUR and TYPE: black space, pearl white ship, aqua #4fd0ff systems glow, mint #7dffb0 targeting, red for danger; Saira.
    LAYOUT: full-width game deck with HUD corners and a centre overlay; controls row under it; briefing cards below. */
@@ -68,11 +68,14 @@ button.pri{background:var(--aq);color:#02121c;border-color:var(--aq);font-size:1
   <div class="hud" id="banner"><div id="bnA"></div><div id="bnB"></div></div>
   <div class="hud" id="boss" hidden><div class="lab" id="bossL">Flagship hull</div><div class="bar"><b id="bossB" style="width:100%"></b></div></div>
   <div id="paused" hidden>Paused</div><canvas id="map" width="150" height="150" hidden aria-label="Search zone map"></canvas>
-  <div class="ctl"><div><button type="button" id="novaB">Bomb</button><button type="button" id="rollB">Roll</button><button type="button" id="burnB">Burner</button><button type="button" id="viewB">Cockpit view</button></div><div><button type="button" id="expB">Explorer</button><button type="button" id="huntB" hidden>Hunt base</button><button type="button" id="muteB">Sound on</button><button type="button" id="pauseB">Pause</button></div></div>
+  <div id="tourCard" hidden style="position:absolute;left:50%;bottom:64px;transform:translateX(-50%);width:min(640px,calc(100% - 24px));background:rgba(8,12,20,.86);border:1px solid rgba(125,255,224,.45);border-radius:12px;padding:10px 14px;z-index:6;color:#eaf6ff;font-size:14px;line-height:1.4">
+    <b id="tourT" style="display:block;font-size:17px"></b><span id="tourD" style="display:block;margin:4px 0 6px;color:#c8d6e2"></span>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span id="tourN" style="flex:1;min-width:180px;color:#9fb4c4;font-size:13px"></span><button type="button" id="tourLook">Theme: Realistic</button><button type="button" id="tourNext">Next level</button><button type="button" id="tourEnd">End tour</button></div></div>
+  <div class="ctl"><div><button type="button" id="novaB">Bomb</button><button type="button" id="rollB">Roll</button><button type="button" id="burnB">Burner</button><button type="button" id="stopB" hidden>Stop</button><button type="button" id="viewB">Cockpit view</button></div><div><button type="button" id="tourB">Level tour</button><button type="button" id="expB">Explorer</button><button type="button" id="huntB" hidden>Hunt base</button><button type="button" id="muteB">Sound on</button><button type="button" id="pauseB">Pause</button></div></div>
   <iframe id="explorer" src="explorer.html" title="World Explorer: choose a planet and a battle"></iframe>
   <div id="overlay" hidden><div class="card">
     <h1 id="ovT">Solar Vanguard</h1>
-    <p id="ovP">The outer worlds have turned their fleets on Earth. Launch from Earth, then fly planet to planet through three star systems, break each fleet, and jump to the next.</p>
+    <p id="ovP">The outer worlds have turned their fleets on Earth. Launch from Earth, then fly world to world through seven regions, from the inner planets out to other galaxies. Break each fleet and jump to the next.</p>
     <div class="keys"><b>Mouse or drag</b><span>Steer the ship (WASD and arrow keys also work)</span><b>Click, hold or Space</b><span>Fire lasers</span><b>Hold E or Burner</b><span>Afterburner: a burst of speed that gets you through transit and surface runs sooner</span><b>Shift or Roll</b><span>Barrel roll, any time. Its deflecting shield recharges in 1.6 seconds</span><b>F or right-click</b><span>Launch a bomb or collected missile; it flies out, then bursts</span><b>C</b><span>Switch chase view and cockpit view</span><b>T</b><span>Change the look: Realistic, Outpost, Command or Lumen</span><b>P</b><span>Pause</span></div>
     <div class="looks" role="group" aria-label="Look"><button type="button" data-look-btn="real" aria-pressed="true">Realistic</button><button type="button" data-look-btn="outpost" aria-pressed="false">Outpost</button><button type="button" data-look-btn="command" aria-pressed="false">Command</button><button type="button" data-look-btn="lumen" aria-pressed="false">Lumen</button></div>
     <div class="looks" role="group" aria-label="Pilot on foot"><button type="button" data-pilot="chicken" aria-pressed="true">Robot chicken</button><button type="button" data-pilot="robot" aria-pressed="false">Robot</button><button type="button" data-pilot="astro" aria-pressed="false">Astronaut</button></div>
@@ -93,17 +96,12 @@ button.pri{background:var(--aq);color:#02121c;border-color:var(--aq);font-size:1
   <h2>How it opens</h2>
   <p style="color:var(--soft)">The game opens on the World Explorer, a 3D star map centred on Earth. Select a planet, then choose an air battle or a ground battle there. The Explorer button brings you back to it at any time.</p>
   <h2 style="margin-top:36px">The campaign</h2>
-  <div class="route">
-    <div><b>1 · Sol</b><span>Launch from Earth, then Mars, Jupiter, and Saturn, where you take on the Ring Guard mothership.</span></div>
-    <div><b>2 · Alpha Centauri</b><span>Proxima b, Kestris, then Vael and the Violet Court mothership.</span></div>
-    <div><b>3 · TRAPPIST-1</b><span>Planets e and f, then g and the last mothership.</span></div>
-  </div>
-  <p style="color:var(--soft);font-size:14px;margin-top:10px">Kestris and Vael are invented for the game, as are all the fleets. The other planets are real.</p>
-  <h2 style="margin-top:36px">The ten worlds</h2>
+  <div class="route" id="route"></div>
+  <p style="color:var(--soft);font-size:14px;margin-top:10px">Every object on the star map is a playable world. Kestris and Vael are invented for the game, as are all the fleets. Where little or nothing is known about a place, its level is a made-up storybook landscape, and the table says so.</p>
+  <h2 style="margin-top:36px">The fifty worlds</h2>
   <div class="scroll" style="overflow-x:auto"><table class="stack" style="width:100%;border-collapse:collapse;font-size:15px">
     <thead><tr><th style="text-align:left;padding:6px 10px 6px 0">World</th><th style="text-align:left;padding:6px 10px">Air level</th><th style="text-align:left;padding:6px 0 6px 10px">Ground level</th></tr></thead><tbody id="worlds"></tbody></table></div>
-  <script>{const W=[['Earth','Trees, buildings and rock; stalkers leap from the ground','Green hills, towns to hide among, a balanced force'],['Mars','Dust cuts visibility; tall rock spires','Deep canyons and many tanks'],['Jupiter','Storm towers, crosswinds and lightning strikes','Fought on its moon Europa: flat ice plains'],['Saturn','Ring debris in transit; storm towers and crosswinds','Fought on its moon Titan: orange haze and dark lakes'],['Proxima b','Fire vents erupt among the rocks; dim red light','Rock islands in a lava sea'],['Kestris (invented)','Low over open sea, rock stacks, more stalkers','An island chain; the base is on one island'],['Vael (invented)','The strongest crosswinds, with lightning','Fought on its moon Vael II: jagged ice'],['TRAPPIST-1e','Dense alien forest, the most stalkers','Forested hills'],['TRAPPIST-1f','Blizzard: snow and very poor visibility; ice spires','Low icy ground in fog'],['TRAPPIST-1g','Dark storms, wind and lightning; ends at the last mothership','Fought on its moon Ashfall: steep, dark, the heaviest defences']];document.getElementById('worlds').innerHTML=W.map(r=>'<tr style="border-top:1px solid var(--line)">'+r.map((c,i)=>'<td style="padding:8px '+(i<2?'10px':'0')+' 8px '+(i?'10px':'0')+';vertical-align:top'+(i?';color:var(--soft)':';font-weight:600;white-space:nowrap')+'">'+c+'</td>').join('')+'</tr>').join('')}</script>
-  <p style="color:var(--soft);font-size:14px;margin-top:8px">Gas giants have no ground, so their ground battles happen on a moon. Europa and Titan are real; Vael II and Ashfall are invented. Ground defences get heavier with each world.</p>
+  <p style="color:var(--soft);font-size:14px;margin-top:8px">Gas giants and stars have no ground, so their ground battles happen on a moon or a nearby world; the ones marked imagined are made up. Every level has clusters of tall structures to fly between: skyscrapers on Earth, and icebergs, crystal spires, rock towers, storm towers or columns of fire elsewhere.</p>
   <h2 style="margin-top:36px">How each planet plays</h2>
   <div class="cards">
     <div><b>Transit</b><p>Between planets you fly through tumbling rock, drifting wreckage and green mutants that home in on you and spit. The planet grows ahead as you close in.</p></div>
