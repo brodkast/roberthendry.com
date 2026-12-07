@@ -425,3 +425,6 @@ html[data-theme="stark"] .hero.wrap:not(.home) .hero-grid>figure>figcaption{bord
 
 /* The Work dropdown is a preview-only aid: on the live site, Work is a plain link to the work section */
 html:not(.in-claude) .navdrop .dropmenu{display:none!important}
+
+/* Whole case study behind the soft login: the page stays fully veiled until the password is in */
+html.gated-page.gated #gate{background:rgba(251,251,251,.9);-webkit-backdrop-filter:blur(22px) saturate(.6);backdrop-filter:blur(22px) saturate(.6)}

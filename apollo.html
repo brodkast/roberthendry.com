@@ -31,7 +31,7 @@ html.gated #gate{display:flex;position:fixed;inset:0;z-index:2147483000;align-it
 if(/[?&]lock\b/.test(location.search)){try{localStorage.removeItem(K)}catch(e){}document.cookie=K+'=; max-age=0; path=/';}
 try{ok=localStorage.getItem(K)==='1'}catch(e){}
 if(!ok&&document.cookie.indexOf(K+'=1')>-1)ok=true;
-window.RH_OK=ok;
+window.RH_OK=ok;if(!ok)document.documentElement.classList.add('gated','gated-page');
 window.RH_ASK=function(cb){window.RH_AFTER=cb;document.documentElement.classList.add('gated');setTimeout(function(){var i=document.getElementById('gate-i');if(i)i.focus()},50)};
 window.RH_UNLOCK=function(){window.RH_OK=true;try{localStorage.setItem(K,'1')}catch(e){}
 document.cookie=K+'=1; max-age=315360000; path=/; SameSite=Lax';
@@ -734,7 +734,7 @@ html.pg-loading,html.pg-loading body{overflow:hidden}
 <p class="k">The longer case study</p><h1 id="gate-h">Password, please.</h1>
 <p>The work behind this door is shared with people I&rsquo;m talking to. If that&rsquo;s you, you have the password. If not, <a href="https://www.linkedin.com/in/robert-oscar-hendry" target="_blank" rel="noopener">ask nicely on LinkedIn</a>.</p>
 <label class="row"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Password</span><input id="gate-i" type="password" name="pw" autocomplete="current-password" required><button type="submit">Enter</button></label>
-<p class="err" id="gate-e" aria-live="polite"></p><a class="home" href="#" onclick="document.documentElement.classList.remove('gated');window.RH_AFTER=null;return false">&larr; Not now</a></form></div>
+<p class="err" id="gate-e" aria-live="polite"></p><a class="home" href="#" onclick="if(document.documentElement.classList.contains('gated-page')){location.href='index.html';return false}document.documentElement.classList.remove('gated');window.RH_AFTER=null;return false">&larr; Not now</a></form></div>
 <script>(function(){var f=document.getElementById('gate-f'),i=document.getElementById('gate-i'),e=document.getElementById('gate-e');
 if(document.documentElement.classList.contains('gated'))setTimeout(function(){i.focus()},50);
 f.addEventListener('submit',function(ev){ev.preventDefault();

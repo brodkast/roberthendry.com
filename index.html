@@ -1639,7 +1639,7 @@ const R=()=>{v.defaultPlaybackRate=1.5;v.playbackRate=1.5};R();v.addEventListene
 <script>
 /* Soft password for case studies, asked here before leaving the homepage. Not security: the password is in this file on purpose.
    Once entered it is remembered on this device, for every case study. */
-(function(){var K='rh-cases-unlocked',S=[] /* case studies open freely; only the longer versions ask for the password */,g=document.getElementById('gate'),f=document.getElementById('gate-f'),i=document.getElementById('gate-i'),e=document.getElementById('gate-e'),target=null,opener=null;
+(function(){var K='rh-cases-unlocked',S=["accessibility-patent", "aiva-assistant", "aiva", "apollo", "myinstall", "radial", "salesforce-accessibility", "salesforce-journey", "ux-measurement", "ai-practice", "aiva-nav", "apollo-platform", "bitgo", "misdoc", "phoenix-accessibility", "salesforce-chatbot", "salesforce", "unify"] /* every case study asks for the password, from the homepage too */,g=document.getElementById('gate'),f=document.getElementById('gate-f'),i=document.getElementById('gate-i'),e=document.getElementById('gate-e'),target=null,opener=null;
 function ok(){try{if(localStorage.getItem(K)==='1')return true}catch(x){}return document.cookie.indexOf(K+'=1')>-1}
 function unlock(){try{localStorage.setItem(K,'1')}catch(x){}document.cookie=K+'=1; max-age=315360000; path=/; SameSite=Lax'}
 function isCase(a){var h=(a.getAttribute('href')||'').split('#')[0].split('?')[0].replace(/^\.?\//,'');return S.indexOf(h.replace(/\.html$/,''))>-1&&/\.html$/.test(h)}

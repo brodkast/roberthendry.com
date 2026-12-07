@@ -86,7 +86,7 @@ addEventListener('resize',function(){clearTimeout(fitH1.t);fitH1.t=setTimeout(fu
 
 /* Header drawings sit so their finished drawing just overlaps the top of the metric cards (desktop only).
    The resting spot is worked out from the drawing's known final size, so it is set once, before it draws, and never moves. */
-(function(){var OVER=8,R={"aiva-assistant.html": 0.8918, "apollo-platform.html": 0.8546, "aiva-nav.html": 0.7333, "aiva.html": 0.8914, "ai-practice.html": 0.9061, "misdoc.html": 0.807, "salesforce-journey.html": 0.6423, "bitgo.html": 0.7702, "phoenix-accessibility.html": 0.8984, "salesforce.html": 0.8177, "ux-measurement.html": 0.8459, "salesforce-accessibility.html": 0.7791, "unify.html": 0.7676, "myinstall.html": 0.7647, "apollo.html": 0.7052, "radial.html": 0.906, "salesforce-chatbot.html": 0.8539};
+(function(){var OVER=8,R={"aiva-assistant.html": 0.8805, "apollo-platform.html": 0.8546, "aiva-nav.html": 0.7333, "aiva.html": 0.8914, "ai-practice.html": 0.9061, "misdoc.html": 0.807, "salesforce-journey.html": 0.6423, "bitgo.html": 0.7702, "phoenix-accessibility.html": 0.8984, "salesforce.html": 0.8177, "ux-measurement.html": 0.8459, "salesforce-accessibility.html": 0.7791, "unify.html": 0.7676, "myinstall.html": 0.7647, "apollo.html": 0.7052, "radial.html": 0.906, "salesforce-chatbot.html": 0.8539};
 var page=location.pathname.split('/').pop()||'index.html',ratio=R[page];
 var st=document.createElement('style');st.textContent='@media(max-width:900px){.hero.wrap:not(.home) .hero-grid>figure{translate:none!important}}';document.head.appendChild(st);
 function fit(){if(!ratio)return;var fig=document.querySelector('.hero.wrap:not(.home) .hero-grid>figure');if(!fig)return;
@@ -143,3 +143,12 @@ document.addEventListener('click',function(e){
   if(document.documentElement.classList.contains('in-claude'))return;
   var a=e.target.closest&&e.target.closest('.navdrop>a');if(a)e.stopPropagation();
 },true);
+
+/* A case study opened without the password: the gate covers the whole page, worded for that */
+(function(run){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})(function(){
+  var h=document.documentElement;if(!h.classList.contains('gated-page'))return;
+  var g=document.getElementById('gate');if(!g)return;
+  var k=g.querySelector('.k'),b=g.querySelector('a.home');if(k)k.textContent='Case studies';if(b)b.innerHTML='&larr; Back to the homepage';
+  var i=document.getElementById('gate-i');if(i)setTimeout(function(){i.focus()},60);
+  var u=window.RH_UNLOCK;window.RH_UNLOCK=function(){h.classList.remove('gated-page');u&&u();scrollTo(0,0)};
+});
