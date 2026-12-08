@@ -34,10 +34,10 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .batt .bar::after{content:"";position:absolute;right:-7px;top:3px;width:4px;height:8px;background:var(--ink);border-radius:0 2px 2px 0}
 .batt #en{border-radius:1px;-webkit-mask:repeating-linear-gradient(90deg,#000 0 14px,transparent 14px 17px);mask:repeating-linear-gradient(90deg,#000 0 14px,transparent 14px 17px)}
 #toast{position:fixed;left:50%;top:22%;transform:translateX(-50%);max-width:86vw;text-align:center;padding:8px 16px;border-radius:20px;background:var(--scrim);opacity:0;transition:opacity .4s;pointer-events:none}
-#view{top:122px!important}#sw{top:174px!important}
+#view{top:122px!important}#sw{top:174px!important}#god{top:226px!important}
 #fire{position:fixed;right:max(4vw,12px);bottom:64px;width:72px;height:72px;border-radius:50%;border:0;background:var(--gold);color:#2b2418;font-weight:700;touch-action:none}
 #aim{position:fixed;left:50%;top:50%;width:18px;height:18px;margin:-9px;border:2px solid rgba(255,255,255,.85);border-radius:50%;pointer-events:none}
-#snd,#view,#sw{position:fixed;right:max(4vw,12px);top:70px;min-width:44px;min-height:44px;padding:0 14px;border-radius:22px;border:0;background:var(--scrim);font-size:14px}
+#snd,#view,#sw,#god{position:fixed;right:max(4vw,12px);top:70px;min-width:44px;min-height:44px;padding:0 14px;border-radius:22px;border:0;background:var(--scrim);font-size:14px}
 .panel{position:fixed;inset:0;display:grid;place-items:center;padding:20px;overflow:auto;background:linear-gradient(rgba(24,34,44,.25),rgba(24,34,44,.65))}
 .card{max-width:480px;text-align:center}
 h1{font:400 clamp(38px,9vw,52px)/1.05 "Young Serif",Georgia,serif;margin:0 0 8px;text-wrap:balance}
@@ -45,6 +45,7 @@ h1{font:400 clamp(38px,9vw,52px)/1.05 "Young Serif",Georgia,serif;margin:0 0 8px
 .card ul{list-style:none;margin:0 0 20px;padding:14px 18px;text-align:left;background:var(--scrim);border-radius:14px}
 .card li{padding:3px 0}
 #endlist li{display:flex;justify-content:space-between;gap:16px}#endlist b{white-space:nowrap}#endlist .tot{margin-top:6px;padding-top:8px;border-top:1px solid rgba(255,255,255,.4);font-size:19px}
+.ft{display:inline-flex;gap:10px;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:var(--scrim);cursor:pointer}.ft input{width:20px;height:20px;accent-color:var(--gold)}
 .picks{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:18px}
 .map{display:block;width:min(100%,340px);height:auto;margin:0 auto 14px}.map text{font:700 11px "Nunito Sans",sans-serif;fill:#fdfaf2;paint-order:stroke;stroke:rgba(24,34,44,.7);stroke-width:3px}
 .panel{align-items:start}
@@ -66,6 +67,7 @@ h1{font:400 clamp(38px,9vw,52px)/1.05 "Young Serif",Georgia,serif;margin:0 0 8px
 <button id="snd" hidden>Sound on</button>
 <button id="view" hidden>View: chase</button>
 <button id="sw" hidden>Switch to drone</button>
+<button id="god" hidden>Fly-through: off</button>
 <button id="fire" hidden>Fire</button>
 <div id="aim" hidden></div>
 <div id="warn"><i class="wa"></i><i class="wa"></i><i class="wa"></i><i class="wa"></i></div>
@@ -73,6 +75,7 @@ h1{font:400 clamp(38px,9vw,52px)/1.05 "Young Serif",Georgia,serif;margin:0 0 8px
   <h1>Southbound</h1>
   <p>Lead your flock from Manitoba, Canada, down the freight line to San Juan Capistrano. What do you want to fly?</p>
   <svg class="map" data-r="184,90,145,118,134,158" viewBox="0 0 300 238" role="img" aria-label="Map of North America with a dotted route from Manitoba, Canada to San Juan Capistrano, California"><path d="M5 30 L20 52 L13 74 L31 64 L46 56 L61 50 L77 53 L90 62 L100 74 L108 88 L116 99 L118 120 L117 131 L122 142 L126 154 L135 162 L140 174 L148 192 L154 200 L152 192 L146 178 L142 166 L147 176 L155 190 L165 208 L175 222 L189 229 L199 234 L210 228 L212 207 L204 208 L202 218 L193 219 L187 210 L186 190 L187 180 L195 174 L205 175 L207 171 L218 173 L223 176 L225 186 L228 191 L230 186 L227 170 L233 159 L241 151 L241 142 L246 132 L256 125 L255 119 L264 113 L270 114 L279 108 L270 103 L266 96 L282 91 L292 85 L278 66 L270 51 L256 48 L236 43 L238 64 L232 74 L230 87 L225 72 L210 65 L197 57 L193 48 L205 36 L215 26 L225 14 L205 16 L189 18 L166 18 L141 16 L115 12 L90 16 L74 13 L46 8 L33 7 L18 14 L10 19 L20 26Z" fill="rgba(253,250,242,.2)" stroke="#fdfaf2" stroke-width="1.3" stroke-linejoin="round"/><path d="M184 90 Q145 118 134 158" fill="none" stroke="#ffd24a" stroke-width="2.4" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="184" cy="90" r="4" fill="#ffd24a"/><circle cx="134" cy="158" r="4" fill="#ffd24a"/><text x="192" y="85">Manitoba, Canada</text><text x="143" y="163">San Juan Capistrano</text></svg>
+  <p><label class="ft"><input type="checkbox" id="godc"> Fly-through mode: nothing can hurt you</label></p>
   <p id="padmsg" hidden>Controller connected. Press A for the goose or X for the drone.</p>
   <div class="picks"><button class="go" id="pickG">Fly the goose</button><button class="go" id="pickD">Fly the drone</button></div>
   <ul>
@@ -87,6 +90,7 @@ h1{font:400 clamp(38px,9vw,52px)/1.05 "Young Serif",Georgia,serif;margin:0 0 8px
     <li>Four cities stand along the line. In each one the rings zigzag through the gaps between the towers, and a big station sits on the tracks: platforms under canopies, bright screens, and a concourse bridging the line that you fly under or over.</li>
     <li><b>Follow the green rings</b> and the green line south. Each ring scores 25. Blue ring trails are side quests: a harder detour through beams and pylons that you fly under, between and around, which rejoins the course further south. The pink ring at the end pays 250 points and a new goose. An elevated commuter line runs beside each side quest: its train sets off when you take the first blue ring, and reaching the pink ring before it finishes pays 150 more. Crash into anything and you shake it off and carry on.</li>
     <li><b>Traffic:</b> cars, vans, trucks and buses drive the streets, with cross traffic on some. Down at street level you dodge them; a close call scores 10. A chevron at the edge of the screen points at danger: amber for a vehicle coming at you, red for a drone on your tail.</li>
+    <li><b>Fly-through:</b> tick the box above, or press <b>I</b> or the Fly-through button in flight, and nothing can hurt or tangle you. Rings chime as you pass through, with a different sound for each colour.</li>
     <li><b>Lives:</b> you start with three. Every power-up is an extra life, up to nine: seed piles, dragonflies, grubs for the goose and batteries for the drone. Every crash or hit costs one, and when the last one goes the game is over. Gold updrafts lift you; blue downdrafts push you down.</li>
     <li>As the goose, ram crows and drones head-on. Land any time to rest and let lost geese catch up. On the ground you walk freely with the same controls: the goose picks up grubs and seeds. The drone stays where it lands, and picks up a battery if it lands on one. Leave it alone and the goose wanders and pecks by itself. Space takes off.</li>
     <li><b>Points:</b> drone 100, wild goose 80, crow 50, side quest 250, neighbor buzzed 60, ring 25, seed pile 20, dragonfly 15, balloon 10, plus 100 for each goose that arrives with you.</li>
@@ -334,11 +338,14 @@ let toastT=0;const say=m=>{if(state==='done')return;$('toast').textContent=m;$('
 let ac=null,wind=null,soundOn=true;
 function audio(){try{if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   const s=ac.createBufferSource();s.buffer=b;s.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=420;wind=ac.createGain();wind.gain.value=.04;s.connect(f);f.connect(wind);wind.connect(ac.destination);s.start();$('snd').hidden=false}catch(e){}}
+const NOTES=[[[880,1318.5],'sine',.16],[[523.25,659.25],'triangle',.2],[[523.25,659.25,783.99,1046.5],'triangle',.32],[[1568,2093],'sine',.1]];
+function chime(k){if(!ac||!soundOn)return;try{const n=NOTES[k],t0=ac.currentTime;n[0].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=t0+i*(k===2?.11:.07);o.type=n[1];o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+n[2]+.25);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+n[2]+.3)})}catch(e){}}
 $('snd').addEventListener('click',()=>{soundOn=!soundOn;$('snd').textContent=soundOn?'Sound on':'Sound off';try{soundOn?ac.resume():ac.suspend()}catch(e){}});
 const slow=()=>{P.set=Math.max(P.kind?0:10,P.set-6)};
 function flap(free){if(!free&&P.energy<=0&&!P.land&&!P.stuck)return;P.auto=0;if(P.stuck){P.stuck.t-=.3;P.ft=0;return}if(P.land){if(P.energy<20&&!free&&!P.land.ride){say(P.kind?'Still recharging.':'Still resting. Let the flock forage a little longer.');return}P.land=null;P.ft=0;P.y+=.65;P.vy=7;P.inv=Math.max(P.inv,.6);return}if(P.ft<.6)return;P.ft=0;if(free)P.vy=Math.min(P.vy+8,12);}
-function begin(kind){state='play';setKind(kind);cnt.fill(0);pts.fill(0);nRace=0;QS.forEach(q=>{q.s=76;q.st=0});nNear=0;nmSet.clear();lives=3;nBeat=ptBeat=nGnd=nRing=nMain=nQ1=nQuest=0;maxM=6;CR.forEach(c=>{c.got=0;c.pa=undefined});nBuzz=0;nbTold=false;score=nCrow=nDrone=nBug=0;seeds=0;mates=6;sinceMate=0;knocked=0;popped=0;warned=false;$('view').hidden=$('sw').hidden=false;Object.assign(P,{daze:0,cruise:0,fullT:0,boost:0,boostCd:0,tr:{},tb:{},th:0,flip:null,set:0,spd:0,auto:0,x:42,z:0,h:0,turn:0,energy:100,inv:2,stuck:null,land:null,treeT:0});cH=0;sync(true);$('menu').hidden=true;$('end').hidden=true;audio();say(kind?'Up arrow flies forward. Space up, Control down. F fires.':'Up arrow flies forward. Space up, Control down.')}
-$('pickG').addEventListener('click',()=>begin(0));$('pickD').addEventListener('click',()=>begin(1));$('again').addEventListener('click',()=>{state='menu';$('view').hidden=$('sw').hidden=true;$('end').hidden=true;$('menu').hidden=false});
+function begin(kind){state='play';setKind(kind);cnt.fill(0);pts.fill(0);nRace=0;QS.forEach(q=>{q.s=76;q.st=0});nNear=0;nmSet.clear();lives=3;nBeat=ptBeat=nGnd=nRing=nMain=nQ1=nQuest=0;maxM=6;CR.forEach(c=>{c.got=0;c.pa=undefined});nBuzz=0;nbTold=false;score=nCrow=nDrone=nBug=0;seeds=0;mates=6;sinceMate=0;knocked=0;popped=0;warned=false;$('view').hidden=$('sw').hidden=$('god').hidden=false;Object.assign(P,{daze:0,cruise:0,fullT:0,boost:0,boostCd:0,tr:{},tb:{},th:0,flip:null,set:0,spd:0,auto:0,x:42,z:0,h:0,turn:0,energy:100,inv:2,stuck:null,land:null,treeT:0});cH=0;sync(true);$('menu').hidden=true;$('end').hidden=true;audio();say(kind?'Up arrow flies forward. Space up, Control down. F fires.':'Up arrow flies forward. Space up, Control down.')}
+$('pickG').addEventListener('click',()=>begin(0));$('pickD').addEventListener('click',()=>begin(1));$('again').addEventListener('click',()=>{state='menu';$('view').hidden=$('sw').hidden=$('god').hidden=true;$('end').hidden=true;$('menu').hidden=false});
+let god=false;function setGod(v){god=v;$('godc').checked=v;$('god').textContent='Fly-through: '+(v?'on':'off')}$('god').addEventListener('click',()=>{setGod(!god);say(god?'Fly-through on. Nothing can hurt you.':'Fly-through off.')});$('godc').addEventListener('change',e=>setGod(e.target.checked));
 function toggleView(){fp=!fp;$('view').textContent=fp?'View: first person':'View: chase'}$('view').addEventListener('click',toggleView);$('sw').addEventListener('click',()=>{if(state==='play'){setKind(1-P.kind);say(P.kind?'You are the drone. Hunt everything that flies.':'You are the goose again.')}});
 {const fb=$('fire'),off=()=>{P.fireHold=false};fb.addEventListener('pointerdown',e=>{e.preventDefault();P.fireHold=true});fb.addEventListener('pointerup',off);fb.addEventListener('pointerleave',off);fb.addEventListener('pointercancel',off)}
 let pid=null,sx=0,sy=0;
@@ -346,7 +353,7 @@ cv.addEventListener('pointerdown',e=>{if(state!=='play')return;pid=e.pointerId;s
 cv.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;P.ptr=clamp((e.clientX-sx)/70,-1,1);P.dive=e.clientY-sy>60;P.deep=e.clientY-sy>150;P.thrUp=sy-e.clientY>60});
 const rel=e=>{if(e.pointerId!==pid)return;pid=null;P.go=false;P.ptr=0;P.dive=false;P.deep=false;P.thrUp=false};cv.addEventListener('pointerup',rel);cv.addEventListener('pointercancel',rel);
 {const dz=v=>Math.abs(v)<.15?0:clamp(v-Math.sign(v)*.15,-1,1);addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){P.mx=dz((e.clientX/innerWidth-.5)*2.6);P.my=dz((e.clientY/innerHeight-.5)*2.6)}});document.addEventListener('pointerleave',()=>{P.mx=P.my=0})}
-const keys={};addEventListener('keydown',e=>{if(state!=='play')return;const k=e.code;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(k))e.preventDefault();if(e.ctrlKey&&['KeyA','KeyD','KeyS','KeyE','KeyQ','KeyF','KeyG','KeyV'].includes(k))e.preventDefault();if(keys[k])return;keys[k]=1;if(k==='KeyV')toggleView();if(k==='KeyZ')power();if(k==='KeyG'){setKind(1-P.kind);say(P.kind?'You are the drone. Hunt everything that flies.':'You are the goose again.')}if(k==='Space'){P.hold=true;P.holdT=0;flap()}});
+const keys={};addEventListener('keydown',e=>{if(state!=='play')return;const k=e.code;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(k))e.preventDefault();if(e.ctrlKey&&['KeyA','KeyD','KeyS','KeyE','KeyQ','KeyF','KeyG','KeyV'].includes(k))e.preventDefault();if(keys[k])return;keys[k]=1;if(k==='KeyV')toggleView();if(k==='KeyI'){setGod(!god);say(god?'Fly-through on. Nothing can hurt you.':'Fly-through off.')}if(k==='KeyZ')power();if(k==='KeyG'){setKind(1-P.kind);say(P.kind?'You are the drone. Hunt everything that flies.':'You are the goose again.')}if(k==='Space'){P.hold=true;P.holdT=0;flap()}});
 addEventListener('keyup',e=>{keys[e.code]=0;if(e.code==='Space')P.hold=false});
 function fit(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?74:60;cam.updateProjectionMatrix()}addEventListener('resize',fit);fit();
 
@@ -377,7 +384,7 @@ const life=()=>{if(lives<9){lives++;return' +1 life'}return''};
 // ---------- loop ----------
 function hurt(n){P.inv=1.6;P.daze=1.1;P.spd=0;P.boost=0;lives--;if(lives<=0){endGame(0);return}burst(P.x,P.y,P.z,0xcfc1a8,6,5);if(mates>0&&!P.kind){mates--;say('Bonk! That was '+n+'. Shaking it off. One goose fell behind.')}else say('Bonk! That was '+n+'. Shaking it off.')}
 const turnTo=(cur,to,k)=>cur+((((to-cur+Math.PI)%6.2832)+6.2832)%6.2832-Math.PI)*k;
-function step(dt){time+=dt;P.energy=100;warns.length=0;pad();const play=state==='play',st=P.stuck,ld=P.land;
+function step(dt){time+=dt;P.energy=100;if(god)P.inv=Math.max(P.inv,.5);warns.length=0;pad();const play=state==='play',st=P.stuck,ld=P.land;
   const ks=clamp((keys.ArrowLeft?1:0)-(keys.ArrowRight?1:0)-G.rx,-1,1),kt=(keys.KeyA?1:0)-(keys.KeyD?1:0);P.kd=!!(keys.ControlLeft||keys.ControlRight||keys.KeyQ);
   const down=play&&!st&&!ld&&(P.dive||P.kd);P.diveT=down?P.diveT+dt:0;const up=play&&!st&&!ld&&!!(keys.KeyE||P.thrUp),gf=play&&!st&&!ld?Math.max(keys.ArrowUp||P.go||P.cruise||P.boost>0?1:0,clamp(-G.ry*1.25)):0,go=gf>0;P.boost=Math.max(0,P.boost-dt);P.boostCd=Math.max(0,P.boostCd-dt);P.upT=up?P.upT+dt:0;if((up||G.ly<-.3)&&P.energy>0)P.auto=0;
   const cut=play&&!st&&!ld&&!!(keys.ShiftLeft||keys.ShiftRight||P.deep||G.b[1]),dive=cut&&!P.kind,stoop=dive;if(cut&&P.kind)P.auto=1;
@@ -426,7 +433,7 @@ function step(dt){time+=dt;P.energy=100;warns.length=0;pad();const play=state===
   for(const t of tiles){const near=Math.abs(t.ix-px)<=1&&Math.abs(t.iz-pz)<=1;
     for(const it of t.items){if(it.got)continue;let ix=it.x,iy=it.y,iz=it.z;
       if(it.gnd){it.g.geometry=P.kind?battGeo:beetleGeo;if(play&&near&&P.y<2.2&&Math.hypot(P.x-ix,P.z-iz)<1.7){it.got=1;scene.remove(it.m);nGnd++;score+=10;P.energy=Math.min(100,P.energy+10);burst(ix,.4,iz,P.kind?0x35c060:0x8a9a3a,4,2);say((P.kind?'Battery.':'Grub.')+life())}continue}
-      if(it.ring){const a=it.ns?P.z-it.z:P.x-it.x,b=it.ns?P.x-it.x:P.z-it.z;if(play&&it.pa!==undefined&&a*it.pa<0&&Math.hypot(b,P.y-it.y)<2.6){it.got=1;scene.remove(it.m);nRing++;score+=25;burst(it.x,it.y,it.z,0xffc83a,10,6);say('Through the ring. +25')}it.pa=a;it.m.rotation.z+=dt;continue}
+      if(it.ring){const a=it.ns?P.z-it.z:P.x-it.x,b=it.ns?P.x-it.x:P.z-it.z;if(play&&it.pa!==undefined&&a*it.pa<0&&Math.hypot(b,P.y-it.y)<2.6){it.got=1;chime(3);scene.remove(it.m);nRing++;score+=25;burst(it.x,it.y,it.z,0xffc83a,10,6);say('Through the ring. +25')}it.pa=a;it.m.rotation.z+=dt;continue}
       if(it.bug){const a=time*1.4+it.ph;ix+=Math.cos(a)*3;iz+=Math.sin(a)*3;iy+=Math.sin(time*2.3+it.ph)*.6;it.m.position.set(ix,iy,iz);it.m.rotation.y=-a;it.w.scale.y=Math.sin(time*38+it.ph)}
       if(play&&near&&Math.abs(P.x-ix)<3.3&&Math.abs(P.z-iz)<3.3&&Math.abs(P.y-iy)<(it.bug?3:4)){it.got=1;scene.remove(it.m);P.energy=Math.min(100,P.energy+(it.bug?8:12));
         if(it.bug){burst(ix,iy,iz,0x3fae7a,4,3);nBug++;score+=15;say('Caught a dragonfly.'+life())}else{seeds++;score+=20;sinceMate++;say('Seeds.'+life());burst(ix,1,iz,0xe6d9b4,5,3);if(sinceMate>=3&&mates<maxM&&!P.kind){mates++;sinceMate=0;say('A goose caught up with the flock.')}}}}
@@ -460,12 +467,12 @@ function step(dt){time+=dt;P.energy=100;warns.length=0;pad();const play=state===
     if(!play||!near)continue;
     {const c=t.cur;if(c&&!ld&&!st&&P.y<66&&Math.hypot(P.x-c.x,P.z-c.z)<c.r){if(c.up)P.vy=Math.min(10,P.vy+16*dt);else P.vy=Math.max(-11,P.vy-14*dt);const bit=c.up?1:2;if(!(curTold&bit)){curTold|=bit;say(c.up?'Updraft. Ride it up for free.':'Downdraft. Steer out of it.')}}}
     for(const o of t.obs){const dx=P.x-o.x,dz=P.z-o.z;
-      if(o.k===2){if(!P.stuck&&P.treeT<=0&&dx*dx+dz*dz+(P.y-o.y)*(P.y-o.y)<(o.r+.7)*(o.r+.7)){P.stuck={t:2.4,o};P.energy=Math.max(0,P.energy-3);burst(o.x,o.y,o.z,0x5f8f45,10,6);say('Tangled in the branches. The flock circles while you wriggle free.')}}
+      if(o.k===2){if(!god&&!P.stuck&&P.treeT<=0&&dx*dx+dz*dz+(P.y-o.y)*(P.y-o.y)<(o.r+.7)*(o.r+.7)){P.stuck={t:2.4,o};P.energy=Math.max(0,P.energy-3);burst(o.x,o.y,o.z,0x5f8f45,10,6);say('Tangled in the branches. The flock circles while you wriggle free.')}}
       else if(ld){if(!ld.ride&&(o.bot||0)<2&&Math.abs(dx)<o.rx+1.2&&Math.abs(dz)<o.rz+1.2){if(ld.mode===4){P.x-=fx*.5;P.z-=fz*.5}else{P.h+=Math.PI;P.x+=fx*-1.5;P.z+=fz*-1.5;ld.at=1.5;ld.mode=0}}}
       else if(P.inv<=0&&!P.stuck&&Math.abs(dx)<o.rx+.8&&Math.abs(dz)<o.rz+.8&&P.y<o.top+.5&&P.y>(o.bot||0)-.6){if(o.k===4){P.vy=P.y>(o.top+o.bot)/2?6:-3;P.x-=fx*3;P.z-=fz*3;hurt(o.n)}else if(o.k===1&&P.y<o.top-2.5){P.x-=fx*4;P.z-=fz*4;P.cruise=0;hurt('a tower')}else{P.vy=8;hurt('a rooftop')}}}}
   let shown=0,nextR=null,goal=null;
   for(const c of CR){if(c.got)continue;const dx=c.x-P.x,dz=c.z-P.z,d2=dx*dx+dz*dz;if(!c.ty&&!nextR&&c.z<P.z+15)nextR=c;if(d2>44100){c.pa=undefined;continue}if(c.ty===2&&!goal)goal=c;
-    if(play&&!(ld&&ld.ride)){const a=dx*c.nx+dz*c.nz,dy=c.y-P.y;if(c.pa!==undefined&&a*c.pa<0&&d2+dy*dy<14){c.got=1;burst(c.x,c.y,c.z,RCOL[c.ty],10,6);
+    if(play&&!(ld&&ld.ride)){const a=dx*c.nx+dz*c.nz,dy=c.y-P.y;if(c.pa!==undefined&&a*c.pa<0&&d2+dy*dy<14){c.got=1;chime(c.ty);burst(c.x,c.y,c.z,RCOL[c.ty],10,6);
         if(!c.ty){nMain++;score+=25;P.energy=Math.min(100,P.energy+5)}else if(c.ty===1){const q=QS[c.qi];if(q&&!q.st){q.st=1;say('Side quest. The commuter train is off. Race it to the pink ring.')}nQ1++;score+=15;P.energy=Math.min(100,P.energy+4)}
         else{const q=QS[c.qi];let rb='';if(q&&q.st===1){q.st=3;nRace++;score+=150;rb=' Beat the commuter train. +150.'}nQuest++;score+=250;P.energy=Math.min(100,P.energy+40);if(maxM<10){maxM++;mates++}say((P.kind?'Side quest done. +250.':'Side quest done. A lost goose joins your flock. +250.')+rb+life())}continue}c.pa=a}
     if(shown<32){const m=ringPool[shown++],k=(c===nextR?1+.12*Math.sin(time*6):1)*(c.ty===2?1.25:1);m.visible=true;m.material=ringMats[c.ty];m.position.set(c.x,c.y,c.z);m.rotation.y=Math.atan2(c.nx,c.nz);m.scale.setScalar(k)}}
@@ -496,7 +503,7 @@ function step(dt){time+=dt;P.energy=100;warns.length=0;pad();const play=state===
   sky.position.copy(cam.position);
   precip(dt,gust,pvx,pvz);if(wind&&soundOn)wind.gain.value=.04+.1*Math.max(W.rain,W.sleet);
   $('dot').style.left=(prog*100).toFixed(1)+'%';$('wx').textContent=W.label+' · '+Math.round((1-prog)*MILES).toLocaleString()+' mi to go · speed '+Math.round(P.spd);
-  $('en').style.width=(lives/9*100).toFixed(0)+'%';$('en').style.background=lives>3?'#4ade80':lives>1?'#fbbf24':'#f87171';$('meter').className='meter batt';$('enl').textContent='Lives '+lives;$('tally').textContent=score.toLocaleString()+' pts · '+(P.kind?'':(mates===1?'1 goose':mates+' geese')+' · ')+knocked+' knocked down';
+  $('en').style.width=(lives/9*100).toFixed(0)+'%';$('en').style.background=lives>3?'#4ade80':lives>1?'#fbbf24':'#f87171';$('meter').className='meter batt';$('enl').textContent=god?'Fly-through':'Lives '+lives;$('tally').textContent=score.toLocaleString()+' pts · '+(P.kind?'':(mates===1?'1 goose':mates+' geese')+' · ')+knocked+' knocked down';
   {const els=$('warn').children,R=Math.min(innerWidth,innerHeight)*.36,cx=Math.cos(cH),sx=Math.sin(cH);warns.sort((a,b)=>a[3]-b[3]);
     for(let i=0;i<4;i++){const w=play?warns[i]:null,e=els[i];if(!w){e.style.display='none';continue}const f=-w[0]*sx-w[1]*cx,rt=w[0]*cx-w[1]*sx,a=Math.atan2(rt,f);
       e.style.display='block';e.style.borderBottomColor=w[2]?'#ff4a3a':'#ffb020';e.style.opacity=(.65+.35*Math.sin(time*12)).toFixed(2);e.style.transform='translate('+(Math.sin(a)*R).toFixed(0)+'px,'+(-Math.cos(a)*R).toFixed(0)+'px) rotate('+a.toFixed(2)+'rad)'}}
