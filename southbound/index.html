@@ -67,7 +67,7 @@ h1{font:400 clamp(38px,9vw,52px)/1.05 "Young Serif",Georgia,serif;margin:0 0 8px
 <button id="snd" hidden>Sound on</button>
 <button id="view" hidden>View: chase</button>
 <button id="sw" hidden>Switch to drone</button>
-<button id="god" hidden>Fly-through: off</button>
+<button id="god" hidden>Demo flight: off</button>
 <button id="fire" hidden>Fire</button>
 <div id="aim" hidden></div>
 <div id="warn"><i class="wa"></i><i class="wa"></i><i class="wa"></i><i class="wa"></i></div>
@@ -75,23 +75,24 @@ h1{font:400 clamp(38px,9vw,52px)/1.05 "Young Serif",Georgia,serif;margin:0 0 8px
   <h1>Southbound</h1>
   <p>Lead your flock from Manitoba, Canada, down the freight line to San Juan Capistrano. What do you want to fly?</p>
   <svg class="map" data-r="184,90,145,118,134,158" viewBox="0 0 300 238" role="img" aria-label="Map of North America with a dotted route from Manitoba, Canada to San Juan Capistrano, California"><path d="M5 30 L20 52 L13 74 L31 64 L46 56 L61 50 L77 53 L90 62 L100 74 L108 88 L116 99 L118 120 L117 131 L122 142 L126 154 L135 162 L140 174 L148 192 L154 200 L152 192 L146 178 L142 166 L147 176 L155 190 L165 208 L175 222 L189 229 L199 234 L210 228 L212 207 L204 208 L202 218 L193 219 L187 210 L186 190 L187 180 L195 174 L205 175 L207 171 L218 173 L223 176 L225 186 L228 191 L230 186 L227 170 L233 159 L241 151 L241 142 L246 132 L256 125 L255 119 L264 113 L270 114 L279 108 L270 103 L266 96 L282 91 L292 85 L278 66 L270 51 L256 48 L236 43 L238 64 L232 74 L230 87 L225 72 L210 65 L197 57 L193 48 L205 36 L215 26 L225 14 L205 16 L189 18 L166 18 L141 16 L115 12 L90 16 L74 13 L46 8 L33 7 L18 14 L10 19 L20 26Z" fill="rgba(253,250,242,.2)" stroke="#fdfaf2" stroke-width="1.3" stroke-linejoin="round"/><path d="M184 90 Q145 118 134 158" fill="none" stroke="#ffd24a" stroke-width="2.4" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="184" cy="90" r="4" fill="#ffd24a"/><circle cx="134" cy="158" r="4" fill="#ffd24a"/><text x="192" y="85">Manitoba, Canada</text><text x="143" y="163">San Juan Capistrano</text></svg>
-  <p><label class="ft"><input type="checkbox" id="godc"> Fly-through mode: nothing can hurt you</label></p>
+  <p><label class="ft"><input type="checkbox" id="godc"> Demo flight: the game flies the perfect route for you</label></p>
   <p id="padmsg" hidden>Controller connected. Press A for the goose or X for the drone.</p>
   <div class="picks"><button class="go" id="pickG">Fly the goose</button><button class="go" id="pickD">Fly the drone</button></div>
   <ul>
-    <li><b>You hover by default.</b> Hold the <b>up arrow</b>, or hold the mouse button or your finger down, to accelerate the way you are facing. Let go and you coast to a stop. Hold full speed for two seconds and it locks in as your cruising speed until you brake. The <b>down arrow</b> brakes.</li>
+    <li><b>You hover by default.</b> Hold the <b>up arrow</b>, or hold the mouse button or your finger down, to accelerate the way you are facing. Let go and you glide: you keep moving forward and sink gently, levelling out into a hover near the ground. Hold full speed for two seconds and it locks in as your cruising speed until you brake. The <b>down arrow</b> brakes to a hover.</li>
     <li><b>Power flap:</b> press <b>A</b> on the controller, or <b>Z</b>, for a short burst that outruns the train. Pass the locomotive's nose for 200 points, plus 25 for each goose with you.</li>
     <li><b>Left and right arrows</b> slide you sideways at any height, without changing where you face. Hold one for a barrel roll. Down inside a street you are held between its edges. To turn, use <b>A and D</b>, drag, or move the mouse off-centre, then press forward to go that way.</li>
-    <li><b>Space</b> (or E) raises you, <b>Control</b> (or Q) lowers you, and descending while you fly forward adds speed. <b>Shift</b> cuts power: the goose drops claws-first and clutches what it lands on; the drone lands.</li>
+    <li><b>Space</b> (or E) raises you, <b>Control</b> (or Q) drops you quickly. Hold it while flying forward and you dive: nose down, wings swept back, much faster. <b>Shift</b> cuts power: the goose drops claws-first and clutches what it lands on; the drone lands.</li>
     <li><b>Xbox controller</b>, laid out like a drone: left stick up and down sets height, left and right turns. Right stick forward flies forward; back brakes the goose and flies the drone backwards; left and right slides. RT fires, A takes off, hold B to cut power, X swaps craft, Y changes view, LB and RB barrel roll.</li>
     <li><b>V</b> switches chase and first-person views. <b>G</b> swaps goose and drone at any time. As the drone, <b>F</b> fires its pellet gun and everything that flies is a target.</li>
     <li><b>Follow the freight line south.</b> The freight is long, with three engines up front and a caboose at the back, and runs a little faster than the goose. Drop onto its roof to ride it through the towns: nothing can hit you there, but there are no power-ups to collect either. Space lifts off.</li>
     <li>The land changes as you go: snowy Manitoba farmland, Montana pine country, the Rockies, desert, and finally the ocean at San Juan Capistrano.</li>
     <li>Four cities stand along the line. In each one the rings zigzag through the gaps between the towers, and a big station sits on the tracks: platforms under canopies, bright screens, and a concourse bridging the line that you fly under or over.</li>
-    <li><b>Follow the green rings</b> and the green line south. Each ring scores 25. Blue ring trails are side quests: a harder detour through beams and pylons that you fly under, between and around, which rejoins the course further south. The pink ring at the end pays 250 points and a new goose. An elevated commuter line runs beside each side quest: its train sets off when you take the first blue ring, and reaching the pink ring before it finishes pays 150 more. Crash into anything and you shake it off and carry on.</li>
+    <li><b>Follow the green rings</b> and the green line south. Each ring scores 25. Blue ring trails are side quests: a harder detour through beams and pylons that you fly under, between and around, which rejoins the course further south. The pink ring at the end pays 250 points and a new goose. An elevated commuter line runs beside each side quest: its train sets off when you take the first blue ring, and reaching the pink ring before it finishes pays 150 more. Crash into anything and you drop to the ground, see stars and shake it off, then you are ready to take off again. If you only clip the edge of something, you bounce off and keep flying with no life lost. While you are grounded, lost geese come back to you. Stay down more than ten seconds as a goose and a cat comes stalking: take off before it pounces, or it costs a life.</li>
     <li><b>Traffic:</b> cars, vans, trucks and buses drive the streets, with cross traffic on some. Down at street level you dodge them; a close call scores 10. A chevron at the edge of the screen points at danger: amber for a vehicle coming at you, red for a drone on your tail.</li>
-    <li><b>Fly-through:</b> tick the box above, or press <b>I</b> or the Fly-through button in flight, and nothing can hurt or tangle you. Rings chime as you pass through, with a different sound for each colour.</li>
-    <li><b>Lives:</b> you start with three. Every power-up is an extra life, up to nine: seed piles, dragonflies, grubs for the goose and batteries for the drone. Every crash or hit costs one, and when the last one goes the game is over. Gold updrafts lift you; blue downdrafts push you down.</li>
+    <li><b>Demo flight:</b> tick the box above, or press <b>I</b> or the Demo flight button, and the game flies the perfect route for you, through every green ring, and nothing can hurt you. Turn it off to take over from wherever you are. Rings chime as you pass, with a different sound for each colour.</li>
+    <li><b>Keep moving.</b> Hover for four seconds and a drone is sent after you; ten seconds and a hawk joins it. If the two meet and you fly off, they fight each other and leave you alone.</li>
+    <li><b>Lives:</b> you start with three. Every power-up is an extra life, up to nine: seed piles, dragonflies, grubs for the goose and batteries for the drone. Every crash or hit costs one, and when the last one goes the game is over. Gold updrafts lift you hard, so point down to hold your height; blue downdrafts push you down just as hard. Pointing down while flying forward always adds speed.</li>
     <li>As the goose, ram crows and drones head-on. Land any time to rest and let lost geese catch up. On the ground you walk freely with the same controls: the goose picks up grubs and seeds. The drone stays where it lands, and picks up a battery if it lands on one. Leave it alone and the goose wanders and pecks by itself. Space takes off.</li>
     <li><b>Points:</b> drone 100, wild goose 80, crow 50, side quest 250, neighbor buzzed 60, ring 25, seed pile 20, dragonfly 15, balloon 10, plus 100 for each goose that arrives with you.</li>
   </ul>
@@ -148,6 +149,7 @@ const pose=(ws,a,l)=>{for(const k of ws){k.w.rotation.z=a;k.o.rotation.z=l}};
 function fold(g,to,dt){const u=g.userData;u.fold+=(to-u.fold)*Math.min(1,dt*5);for(const k of u.wings){k.w.scale.x=1-.5*u.fold;k.o.scale.setScalar(1-.94*u.fold)}u.legs.visible=u.fold>.3;return u.fold}
 const crowGeo=batch().add(geo.lo,0x141517,0,0,0,.32,.28,.8).add(geo.cone,0x33302a,0,0,-.95,.16,.4,.16,0,-Math.PI/2).add(geo.lo,0x141517,0,.02,.9,.25,.06,.4).geo();
 function makeBird(body,wm,px,ws,sc){const g=new T.Group(),w2=[];g.add(new T.Mesh(body,VC));for(const d of[1,-1]){const mir=new T.Group();mir.position.set(d*px,.1,-.1);mir.scale.set(d*ws,ws,ws);const w=new T.Mesh(geo.wCrow,wm);mir.add(w);g.add(mir);w2.push(w)}g.scale.setScalar(sc);g.userData.ws=w2;return g}
+const hawkGeo=batch().add(geo.lo,0x7a5230,0,0,0,.36,.32,.85).add(geo.lo,0xd9c9a8,0,-.08,-.1,.3,.24,.6).add(geo.lo,0xe6dcc6,0,.06,-.82,.2,.19,.22).add(geo.cone,0xe8b530,0,.02,-1.05,.12,.24,.12,0,-Math.PI/2).add(geo.lo,0x5a3a20,0,.02,.98,.3,.06,.5).geo();GM.hawk=PM(0x6a4a2c,{side:T.DoubleSide});
 const makeCrow=()=>makeBird(crowGeo,GM.crow,.2,1,.9),makeWild=()=>makeBird(gooseGeo,GM.wIn,.4,1.5,.6);
 const droneGeo=(()=>{const b=batch().add(geo.box,0x34373c,0,0,0,1.3,.4,1.3).add(geo.sph,0xff4a3a,0,-.1,-.7,.16,.16,.16).add(geo.box,0x22252a,0,-.35,0,.5,.3,.5);for(const a of[-1,1])for(const c of[-1,1])b.add(geo.box,0x34373c,a*.7,0,c*.7,1,.14,.2,a*c*.785).add(geo.cyl,0xaab0b6,a*1.15,.2,c*1.15,1.5,.05,1.5);return b.geo()})();
 const balloonGeo=batch().add(geo.sph,0xffffff,0,0,0,1.4,1.7,1.4).add(geo.cone,0xffffff,0,-1.8,0,.5,.4,.5).add(geo.cyl,0xdddddd,0,-3.4,0,.08,3,.08).geo();
@@ -181,21 +183,21 @@ function rng(s){return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Ma
 function build(t,ix,iz){const OB2=(x,z,h)=>t.obs.push({k:4,x,z,rx:2.2,rz:2.2,bot:0,top:h,n:'a silo'});for(const it of t.items)scene.remove(it.m);for(const o of t.air)scene.remove(o.m);if(t.nb)scene.remove(t.nb.m);t.nb=null;if(t.cur)scene.remove(t.cur.m);t.cur=null;
   t.ix=ix;t.iz=iz;t.obs=[];t.items=[];t.air=[];
   const r=rng((ix*73856093^iz*19349663)>>>0),U=(a,b)=>a+r()*(b-a),pk=a=>a[Math.floor(r()*a.length)],cx=ix*TS,cz=iz*TS,pr=clamp(-cz/LEN),s=batch(),f=batch();r();
-  const mx=((ix%4)+4)%4,main=mx===0,mainW=mx===3,rail=mx===1,core=((iz%3)+3)%3!==2,rx0=cx-55.5,city=ix>=-2&&ix<=0&&CITIES.some(c=>iz<=c[0]&&iz>=c[1]),station=ix===1&&CITIES.some(c=>iz===c[0]-1),bi=BIO(cz);
+  const mx=((ix%4)+4)%4,main=mx===0,mainW=mx===3,rail=mx===1,core=((iz%3)+3)%3!==2,rx0=cx-55.5,city=ix>=-2&&ix<=0&&CITIES.some(c=>iz<=c[0]&&iz>=c[1]),station=ix===1&&CITIES.some(c=>iz===c[0]-1),bi=BIO(cz),rs=CR.filter(c=>Math.abs(c.x-cx)<80&&Math.abs(c.z-cz)<80),clr=(x,z,rx,rz)=>rs.some(c=>Math.abs(c.x-x)<rx+4.8&&Math.abs(c.z-z)<rz+4.8),rb=rs.filter(c=>!c.ty);for(let i=1;i<PP.length;i++){const a=PP[i-1],b=PP[i];if(Math.min(Math.abs(a[0]-cx),Math.abs(b[0]-cx))>150||Math.min(Math.abs(a[2]-cz),Math.abs(b[2]-cz))>150)continue;const n=Math.ceil(Math.hypot(b[0]-a[0],b[2]-a[2])/8);for(let j=1;j<n;j++)rb.push({x:a[0]+(b[0]-a[0])*j/n,z:a[2]+(b[2]-a[2])*j/n})}const clrB=(x,z,rx,rz)=>rb.some(c=>Math.abs(c.x-x)<rx+9&&Math.abs(c.z-z)<rz+9);
   if(bi===4&&ix>=3){f.add(geo.plane,0x3f8fb8,cx,.1,cz,TS,1,TS);s.add(geo.box,0x3f8fb8,cx,-2,cz,1,1,1);for(let i=0;i<2;i++)if(r()<.5){const x=cx+U(-45,45),z=cz+U(-45,45);s.add(geo.box,0xf2f0ea,x,.5,z,1.6,.8,5).add(geo.cone,0xf8f8f4,x,3.4,z,.3,5,3.4)}
     t.solid.geometry.dispose();t.solid.geometry=s.geo();t.flat.geometry.dispose();t.flat.geometry=f.geo(true);return}
   f.add(geo.plane,0x77777a,cx,.045,cz-55.5,TS,1,16).add(geo.plane,rail?0xa39d90:city?0x8d8f92:pk(LAWN[bi]),cx+4.5,.02,cz+4.5,TS-10,1,TS-10);
   if(rail){f.add(geo.plane,0x8a8378,rx0,.05,cz,7,1,TS);for(const o of[0]){s.add(geo.box,0x3a3a3d,rx0+o-.75,.22,cz,.16,.16,TS).add(geo.box,0x3a3a3d,rx0+o+.75,.22,cz,.16,.16,TS);for(let k=0;k<40;k++)s.add(geo.box,0x5a4a3a,rx0+o,.1,cz-58.5+k*3,2.8,.12,.5)}}
   else{f.add(geo.plane,main?0x6a6a6e:0x77777a,rx0,.04,cz,main?18:16,1,TS);if(main)f.add(geo.plane,0xe8c84a,rx0,.055,cz,.3,1,TS).add(geo.plane,0xcfcac0,rx0-10.3,.05,cz,2.6,1,TS).add(geo.plane,0xcfcac0,rx0+10.3,.05,cz,2.6,1,TS)}
-  for(const q of SLOTS){if(rail||city)break;const x=cx+q[0]+U(-1,1),z=cz+q[1]+U(-1,1),k=r(),qi=SLOTS.indexOf(q);
+  for(const q of SLOTS){if(rail||city)break;const x=cx+q[0]+U(-1,1),z=cz+q[1]+U(-1,1),k=r(),qi=SLOTS.indexOf(q);if(clrB(x,z,6.5,10.5))continue;
     if(core&&((main&&qi<4)||(mainW&&qi>6&&qi<10))){const st=3+Math.floor(r()*3),h=st*3.3,w=U(9,12),d=U(17,21),sd=main?-1:1;s.add(geo.box,pk([0xb0624a,0xd9c9a8,0x8fa3a8,0xc9a27a,0xa8554a]),x,h/2,z,w,h,d).add(geo.box,0x6e665c,x,h+.25,z,w+.6,.5,d+.6).add(geo.box,pk([0xc0392b,0x2e7d5b,0x2c5f8a,0xe0a030]),x+sd*(w/2+.8),3.1,z,1.6,.25,d-3);
       for(let fl=0;fl<st;fl++)s.add(geo.box,fl?0x3d4a55:0x2a3238,x,fl*3.3+(fl?1.9:1.5),z,w+.15,fl?1.3:2.2,d-1.6);t.obs.push({k:1,x,z,rx:w/2,rz:d/2,top:h});continue}
     if(k<(bi?.1:.72))continue;
     if(k<.17+pr*.06){const h=U(16,28);s.add(geo.box,0xcfc7ba,x,h/2,z,12,h,12).add(geo.box,0x9c9488,x,h+.3,z,12.8,.6,12.8);t.obs.push({k:1,x,z,rx:6,rz:6,top:h})}
     else{const w=U(9,12),d=U(9,12),h=U(4.5,6),rh=U(2.5,3.5);s.add(geo.box,pk(PAL.wall),x,h/2,z,w,h,d).add(geo.roof,pk(bi?PAL.roof:ROOF0),x,h+rh/2,z,w,rh,d);t.obs.push({k:0,x,z,rx:w/2,rz:d/2,top:h+rh*.6})}}
-  if(!bi&&!rail&&!city){for(let i=0;i<5;i++)f.add(geo.plane,i%2?0xdde3e7:0xf6f8f9,cx+4.5,.03,cz-40+i*22,TS-12,1,11);if(r()<.6){const x=cx+U(-8,22),z=cz+U(-10,22);s.add(geo.box,0xa8382c,x,3,z,10,6,14).add(geo.roof,0xf2f4f6,x,7.2,z,10,2.6,14).add(geo.cyl,0xb9bec4,x+8,5.5,z-3,4.4,11,4.4).add(geo.lo,0xd9dde0,x+8,11,z-3,2.2,1.2,2.2);t.obs.push({k:0,x,z,rx:5,rz:7,top:8.2});OB2(x+8,z-3,11)}}
+  if(!bi&&!rail&&!city){for(let i=0;i<5;i++)f.add(geo.plane,i%2?0xdde3e7:0xf6f8f9,cx+4.5,.03,cz-40+i*22,TS-12,1,11);if(r()<.6){const x=cx+U(-8,22),z=cz+U(-10,22);if(!clrB(x+3,z,10,8)){s.add(geo.box,0xa8382c,x,3,z,10,6,14).add(geo.roof,0xf2f4f6,x,7.2,z,10,2.6,14).add(geo.cyl,0xb9bec4,x+8,5.5,z-3,4.4,11,4.4).add(geo.lo,0xd9dde0,x+8,11,z-3,2.2,1.2,2.2);t.obs.push({k:0,x,z,rx:5,rz:7,top:8.2});OB2(x+8,z-3,11)}}}
   if(bi!==3&&!rail&&!city&&r()<.4){const w=U(7,11);f.add(geo.disc,bi?0x6ab4d4:0xcfe6f2,cx+U(-12,22),.06,cz+U(-12,22),w,1,w*1.3)}
-  for(let i=0,n=rail||city?0:[3,11,8,5,6][bi];i<n;i++){const x=cx+U(-24,34),z=cz+U(-24,34);
+  for(let i=0,n=rail||city?0:[3,11,8,5,6][bi];i<n;i++){const x=cx+U(-24,34),z=cz+U(-24,34);if(clr(x,z,3.4,3.4))continue;
     if(bi<3){const h=U(8,13)*(bi?1:.7),sn=!bi||(bi===2&&r()<.5);s.add(geo.cyl,0x5a4634,x,h*.15,z,.7,h*.3,.7).add(geo.cone,0x2f5a3a,x,h*.5,z,5.4,h*.55,5.4).add(geo.cone,sn?0xf2f4f6:0x3a6b45,x,h*.8,z,3.6,h*.42,3.6);t.obs.push({k:2,x,y:h*.6,z,r:2.2})}
     else if(bi===3){const h=U(5,8);s.add(geo.cyl,0x5f8a4a,x,h/2,z,1.1,h,1.1).add(geo.box,0x5f8a4a,x+1,h*.55,z,1.6,.6,.6).add(geo.cyl,0x5f8a4a,x+1.6,h*.72,z,.7,h*.35,.7).add(geo.box,0x5f8a4a,x-.8,h*.46,z,1.2,.5,.5).add(geo.cyl,0x5f8a4a,x-1.3,h*.6,z,.7,h*.3,.7);t.obs.push({k:4,x,z,rx:.9,rz:.6,bot:0,top:h,n:'a cactus'})}
       else if(r()<.75){const h=U(11,16);s.add(geo.cyl,0x8a6f52,x,h/2,z,.5,h,.5).add(geo.cone,0x5a8a48,x,h+.2,z,6.4,2,6.4).add(geo.cone,0x79a556,x,h+.9,z,3.6,1.6,3.6);t.obs.push({k:2,x,y:h+.3,z,r:2.4})}
@@ -204,12 +206,13 @@ function build(t,ix,iz){const OB2=(x,z,h)=>t.obs.push({k:4,x,z,rx:2.2,rz:2.2,bot
   const rings=[],OB=(x,z,rx,rz,bot,top,n)=>t.obs.push({k:4,x,z,rx,rz,bot,top,n});
   for(let rd=rail?1:0;rd<2;rd++)for(let i=0;i<5;i++){const a=-38+i*21+U(-4,4),k=r(),ns=rd===0,px=ns?cx-55.5:cx+a,pz=ns?cz+a:cz-55.5,
       bar=(y,h,w,col,n)=>{s.add(geo.box,col,px,y,pz,ns?w:.3,h,ns?.3:w);OB(px,pz,ns?w/2:.3,ns?.3:w/2,y-h/2,y+h/2,n)},post=(off,h,col)=>{const x=ns?px+off:px,z=ns?pz:pz+off;s.add(geo.cyl,col,x,h/2,z,.5,h,.5);OB(x,z,.3,.3,0,h,'a pole')};
+    if(clr(px,pz,9.6,9.6))continue;
     if(k<.24){post(-8.7,9.5,0x6e5740);post(8.7,9.5,0x6e5740);bar(8.6,.25,17.4,0x222222,'a power line')}
     else if(k<.44){post(-8.3,6.4,0xdddddd);post(8.3,6.4,0xdddddd);bar(5.2,1.9,16.6,pk([0xd9483b,0x3f7fc2,0xe8b530]),'a banner')}
     else if(k<.62){const o=r()<.5?6.6:-6.6,x=ns?px+o:px,z=ns?pz:pz+o;s.add(geo.box,0xe9e6df,x,2.1,z,ns?2.6:7,3.4,ns?7:2.6).add(geo.box,pk(PAL.car),x+(ns?0:-4.4),1.3,z+(ns?-4.4:0),ns?2.5:1.8,2.2,ns?1.8:2.5);OB(x,z,ns?1.3:3.5,ns?3.5:1.3,0,3.8,'a truck')}
     else if(k<.8){post(-8.3,7.5,0x8a9096);const x=ns?px-6.3:px,z=ns?pz:pz-6.3;s.add(geo.box,0x8a9096,x,7.4,z,ns?4:.25,.25,ns?.25:4).add(geo.lo,0xfff2c0,ns?px-4.5:px,7.15,ns?pz:pz-4.5,.5,.2,.5);OB(x,z,ns?2:.3,ns?.3:2,7.1,7.7,'a street lamp')}
     else rings.push([px,U(3.5,7),pz,ns])}
-  s.add(geo.box,0x2a2a2a,cx-55.5,7.3,cz-55.5,.9,2,.9).add(geo.lo,0xff3a2a,cx-55.5,7.9,cz-55,.25,.25,.25).add(geo.lo,0x35d04a,cx-55.5,6.7,cz-55,.25,.25,.25).add(geo.box,0x222222,cx-55.5,8.5,cz-55.5,18,.12,.12);OB(cx-55.5,cz-55.5,.6,.6,6.2,8.6,'a traffic light');
+  if(!clr(cx-55.5,cz-55.5,9.5,2)){s.add(geo.box,0x2a2a2a,cx-55.5,7.3,cz-55.5,.9,2,.9).add(geo.lo,0xff3a2a,cx-55.5,7.9,cz-55,.25,.25,.25).add(geo.lo,0x35d04a,cx-55.5,6.7,cz-55,.25,.25,.25).add(geo.box,0x222222,cx-55.5,8.5,cz-55.5,18,.12,.12);OB(cx-55.5,cz-55.5,.6,.6,6.2,8.6,'a traffic light');}
   if(station){const bx=rx0+29;for(const q of[[-3.5,3],[3.5,3]]){s.add(geo.box,0xb9b4a8,rx0+q[0],.55,cz,q[1],1.1,110).add(geo.box,0xe8c84a,rx0+q[0],1.12,cz,q[1]-.4,.04,110).add(geo.box,0x3f5566,rx0+q[0],5.6,cz,q[1]+.4,.3,100);
       for(let k=-2;k<=2;k++)s.add(geo.cyl,0x6a7078,rx0+q[0],3.3,cz+k*22,.3,4.5,.3);OB(rx0+q[0],cz,q[1]/2+.2,50,5.4,5.8,'a platform canopy')}
     s.add(geo.box,0x8fb0c4,bx,8,cz,32,16,84).add(geo.box,0x3a4046,bx,16.4,cz,33,.8,85).add(geo.box,0xf2f0ea,bx-15,18.6,cz,1,3,34).add(geo.box,0xc0392b,bx-15.6,18.6,cz,.3,2,30);for(let y=3;y<15;y+=4)s.add(geo.box,0x243342,bx,y,cz,32.2,1.6,84.2);
@@ -217,11 +220,11 @@ function build(t,ix,iz){const OB2=(x,z,h)=>t.obs.push({k:4,x,z,rx:2.2,rz:2.2,bot
     s.add(geo.box,0x9fb8c8,rx0,11,cz,26,6,14).add(geo.box,0x243342,rx0,11.6,cz,26.2,2,14.2).add(geo.box,0x3a4046,rx0,14.2,cz,27,.5,15).add(geo.cyl,0x8a9096,rx0-11.5,4,cz,1.6,8,1.6);OB(rx0,cz,13,7,8,14.4,'the station concourse');OB(rx0-11.5,cz,.8,.8,0,8,'a pillar');
     s.add(geo.box,0xd9d4c8,bx+10,17,cz-50,6,34,6).add(geo.box,0xf2f0ea,bx+10,29,cz-50,6.3,4,6.3).add(geo.box,0x3a4046,bx+10,34.5,cz-50,7,1,7);t.obs.push({k:1,x:bx+10,z:cz-50,rx:3,rz:3,top:35});
     f.add(geo.plane,0xcfcac0,bx,.055,cz+48,34,1,10);for(const zx of[rx0+18,rx0+42])for(let zz=-7;zz<=7;zz+=2)f.add(geo.plane,0xf2f2ee,zx,.06,cz-55.5+zz,4,1,1)}
-  if(rail&&!station)for(const wx of[-22,26])for(const wz of[-34,2,38]){const x=cx+wx+U(-2,2),z=cz+wz+U(-2,2),w=U(30,38),d=U(22,28),h=U(7,10);
+  if(rail&&!station)for(const wx of[-22,26])for(const wz of[-34,2,38]){const x=cx+wx+U(-2,2),z=cz+wz+U(-2,2),w=U(30,38),d=U(22,28),h=U(7,10);if(clrB(x,z,w/2+3,d/2+3))continue;
     s.add(geo.box,pk([0x9aa3a8,0x7d8c99,0xa8644a,0xcfc8b8,0x6f7f6a]),x,h/2,z,w,h,d).add(geo.roof,0x5f6468,x,h+.9,z,w,1.8,d).add(geo.box,0x3a3f45,x-w/2-.05,2,z,.2,3.6,6).add(geo.box,0x3a3f45,x-w/2-.05,2,z+8,.2,3.6,4);t.obs.push({k:0,x,z,rx:w/2,rz:d/2,top:h+1.2});
     if(r()<.45){const sx=x+U(-8,8),sz=z+d/2+2.4,sh=U(15,20);s.add(geo.cyl,0x8a5a4a,sx,sh/2,sz,1.6,sh,1.6).add(geo.cyl,0x3a3a3a,sx,sh+.2,sz,1.8,.5,1.8);OB(sx,sz,.8,.8,0,sh,'a smokestack')}
     else if(r()<.5){const sx=x+U(-8,8),sz=z+d/2+3.2;s.add(geo.cyl,0xd8d8d4,sx,2.6,sz,5,5.2,5);OB(sx,sz,2.5,2.5,0,5.4,'a storage tank')}}
-  if(city)for(const tx of[-28,6,40])for(const tz of[-28,6,40]){const x=cx+tx,z=cz+tz,w=U(17,20),d=U(17,20),h=r()<.2?U(18,26):U(34,74);
+  if(city)for(const tx of[-28,6,40])for(const tz of[-28,6,40]){const x=cx+tx,z=cz+tz,w=U(15,18),d=U(15,18),h=r()<.2?U(18,26):U(34,74);
     s.add(geo.box,pk([0x6f8ea3,0x8aa0ad,0x4f6475,0xa9b4bb,0x54707a,0x9a8f84]),x,h/2,z,w,h,d).add(geo.box,0x3a4046,x,h+.4,z,w+.5,.8,d+.5);for(let y=4;y<h-1;y+=5)s.add(geo.box,0x243342,x,y,z,w+.2,1.7,d+.2);
     if(h>50&&r()<.6){const ah=U(6,12);s.add(geo.cyl,0x9aa0a6,x,h+ah/2,z,.4,ah,.4)}t.obs.push({k:1,x,z,rx:w/2,rz:d/2,top:h})}
   for(const q of rings){const m=new T.Mesh(geo.ring,ringM);m.position.set(q[0],q[1],q[2]);if(!q[3])m.rotation.y=1.5708;scene.add(m);t.items.push({ring:1,x:q[0],y:q[1],z:q[2],ns:q[3],m})}
@@ -282,11 +285,12 @@ function traffic(play,ld,st,pvx,pvz){let n=0;const ixr=Math.round((P.x+55.5)/120
 // ---------- ring course ----------
 function ribbon(pts,w,col,op){const v=[];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],dx=b[0]-a[0],dz=b[2]-a[2],l=Math.hypot(dx,dz)||1,px=-dz/l*w,pz=dx/l*w;v.push(a[0]-px,a[1],a[2]-pz,a[0]+px,a[1],a[2]+pz,b[0]+px,b[1],b[2]+pz,a[0]-px,a[1],a[2]-pz,b[0]+px,b[1],b[2]+pz,b[0]-px,b[1],b[2]-pz)}
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));const m=new T.Mesh(g,new T.MeshBasicMaterial({color:col,transparent:true,opacity:op,side:T.DoubleSide,depthWrite:false}));m.frustumCulled=false;scene.add(m)}
-const CR=[],QO=[];{const cx=z=>64.5+34*Math.sin(z/200)+12*Math.sin(z/83),cy=z=>13+7*Math.sin(z/140),path=[];let qn=0,k=0,ni=0,pz=-70;
+const CR=[],QO=[];let PP=[],PD=[0],PL=0;{const cx=z=>64.5+34*Math.sin(z/200)+12*Math.sin(z/83),cy=z=>14.5+6*Math.sin(z/140),path=[];let qn=0,k=0,ni=0,pz=-70;
   for(const c of CITIES){const zc0=c[0]*120+60,zc1=c[1]*120-60;for(;pz>zc0+25;pz-=55)path.push([cx(pz),cy(pz),pz,1]);
     for(let iz=c[0];iz>=c[1];iz--){const o=iz*120;for(const q of[[23,60],[23,41],[23,23],[6,23],[-11,23],[-11,6],[-11,-11],[6,-11],[23,-11],[23,-35]])path.push([q[0],21+12*Math.sin(k++*.9),o+q[1],0])}
     path.push([23,20,zc1,0]);pz=zc1-55}
   for(;pz>-LEN+20;pz-=55)path.push([cx(pz),cy(pz),pz,1]);
+  PP=path;for(let i=1;i<path.length;i++)PD.push(PD[i-1]+Math.hypot(path[i][0]-path[i-1][0],path[i][2]-path[i-1][2]));PL=PD[PD.length-1];
   ribbon(path,.3,0x3dffb0,.6);ribbon(path.map(p=>[p[0],.16,p[2]]),1.5,0x3dffb0,.55);
   path.forEach((p,i)=>{const a=path[Math.max(0,i-1)],b=path[Math.min(path.length-1,i+1)],dx=b[0]-a[0],dz=b[2]-a[2],l=Math.hypot(dx,dz)||1,x=p[0],z=p[2];CR.push({x,y:p[1],z,nx:dx/l,nz:dz/l,ty:0});
     const e=path[i+4];if(p[3]&&ni++%11===6&&CITIES.every(c=>z-235>c[0]*120+60||z<c[1]*120-130)&&e&&e[3]){const d=qn++%2?1:-1,x1=x+d*125,zE=e[2],bt=batch(),pts=[[x,p[1],z]];
@@ -307,7 +311,7 @@ const RCOL=[0x3dffb0,0x4aa8ff,0xff6ad5],ringMats=RCOL.map(c=>new T.MeshBasicMate
 for(let i=0;i<32;i++){const m=new T.Mesh(ringGeoL,ringMats[0]);m.visible=false;scene.add(m);ringPool.push(m)}
 const questGoose=makeWild();questGoose.visible=false;scene.add(questGoose);
 // ---------- player and flock ----------
-const P={x:0,y:20,z:0,h:0,turn:0,vy:0,ft:1,energy:100,inv:0,kind:0,daze:0,cruise:0,fullT:0,boost:0,boostCd:0,tr:{},tb:{},bk:0,go:false,upT:0,deep:false,mx:0,my:0,th:0,flip:null,set:26,spd:26,auto:0,thrUp:false,treeT:0,diveT:0,stuck:null,land:null,ptr:0,dive:false,kd:false,hold:false,holdT:0,a:.14,l:-.12};
+const P={x:0,y:20,z:0,h:0,turn:0,vy:0,ft:1,energy:100,inv:0,kind:0,fall:0,bump:0,lift:0,hov:0,hd:null,hk:null,sentD:0,sentH:0,daze:0,cruise:0,fullT:0,boost:0,boostCd:0,tr:{},tb:{},bk:0,go:false,upT:0,deep:false,mx:0,my:0,th:0,flip:null,set:26,spd:26,auto:0,thrUp:false,treeT:0,diveT:0,stuck:null,land:null,ptr:0,dive:false,kd:false,hold:false,holdT:0,a:.14,l:-.12};
 const goose=makeGoose();goose.scale.setScalar(.6);scene.add(goose);
 const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new T.CanvasTexture(c)})();
 const pdrone=new T.Group();pdrone.rotation.order='YXZ';pdrone.userData.props=[];{const b=new T.Mesh(pdGeo,VC);b.castShadow=true;pdrone.add(b);for(const a of[-1,1])for(const c of[-1,1]){const p=new T.Mesh(propGeo,VC);p.position.set(a*1.15,.3,c*1.15);pdrone.add(p);pdrone.userData.props.push(p)}}pdrone.userData.lights=[[0xff2a2a,-1.15,-1.15],[0x2aff5a,1.15,-1.15],[0x3a7bff,0,.85]].map(q=>{const m=new T.Mesh(geo.lo,new T.MeshBasicMaterial({color:q[0]}));m.position.set(q[1],-.12,q[2]);m.scale.setScalar(.22);const gl=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:q[0],blending:T.AdditiveBlending,transparent:true,depthWrite:false}));gl.scale.setScalar(13);m.add(gl);pdrone.add(m);return m});pdrone.scale.setScalar(.6);pdrone.visible=false;scene.add(pdrone);let craft=goose,fp=false;
@@ -342,22 +346,24 @@ const NOTES=[[[880,1318.5],'sine',.16],[[523.25,659.25],'triangle',.2],[[523.25,
 function chime(k){if(!ac||!soundOn)return;try{const n=NOTES[k],t0=ac.currentTime;n[0].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=t0+i*(k===2?.11:.07);o.type=n[1];o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+n[2]+.25);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+n[2]+.3)})}catch(e){}}
 $('snd').addEventListener('click',()=>{soundOn=!soundOn;$('snd').textContent=soundOn?'Sound on':'Sound off';try{soundOn?ac.resume():ac.suspend()}catch(e){}});
 const slow=()=>{P.set=Math.max(P.kind?0:10,P.set-6)};
-function flap(free){if(!free&&P.energy<=0&&!P.land&&!P.stuck)return;P.auto=0;if(P.stuck){P.stuck.t-=.3;P.ft=0;return}if(P.land){if(P.energy<20&&!free&&!P.land.ride){say(P.kind?'Still recharging.':'Still resting. Let the flock forage a little longer.');return}P.land=null;P.ft=0;P.y+=.65;P.vy=7;P.inv=Math.max(P.inv,.6);return}if(P.ft<.6)return;P.ft=0;if(free)P.vy=Math.min(P.vy+8,12);}
-function begin(kind){state='play';setKind(kind);cnt.fill(0);pts.fill(0);nRace=0;QS.forEach(q=>{q.s=76;q.st=0});nNear=0;nmSet.clear();lives=3;nBeat=ptBeat=nGnd=nRing=nMain=nQ1=nQuest=0;maxM=6;CR.forEach(c=>{c.got=0;c.pa=undefined});nBuzz=0;nbTold=false;score=nCrow=nDrone=nBug=0;seeds=0;mates=6;sinceMate=0;knocked=0;popped=0;warned=false;$('view').hidden=$('sw').hidden=$('god').hidden=false;Object.assign(P,{daze:0,cruise:0,fullT:0,boost:0,boostCd:0,tr:{},tb:{},th:0,flip:null,set:0,spd:0,auto:0,x:42,z:0,h:0,turn:0,energy:100,inv:2,stuck:null,land:null,treeT:0});cH=0;sync(true);$('menu').hidden=true;$('end').hidden=true;audio();say(kind?'Up arrow flies forward. Space up, Control down. F fires.':'Up arrow flies forward. Space up, Control down.')}
-$('pickG').addEventListener('click',()=>begin(0));$('pickD').addEventListener('click',()=>begin(1));$('again').addEventListener('click',()=>{state='menu';$('view').hidden=$('sw').hidden=$('god').hidden=true;$('end').hidden=true;$('menu').hidden=false});
-let god=false;function setGod(v){god=v;$('godc').checked=v;$('god').textContent='Fly-through: '+(v?'on':'off')}$('god').addEventListener('click',()=>{setGod(!god);say(god?'Fly-through on. Nothing can hurt you.':'Fly-through off.')});$('godc').addEventListener('change',e=>setGod(e.target.checked));
+function flap(free){if(P.fall||(P.land&&P.land.dizzy>0))return;if(!free&&P.energy<=0&&!P.land&&!P.stuck)return;P.auto=0;if(P.stuck){P.stuck.t-=.3;P.ft=0;return}if(P.land){if(P.energy<20&&!free&&!P.land.ride){say(P.kind?'Still recharging.':'Still resting. Let the flock forage a little longer.');return}P.land=null;P.ft=0;P.y+=.65;P.vy=7;P.inv=Math.max(P.inv,.6);return}if(P.ft<.6)return;P.ft=0;if(free)P.vy=Math.min(P.vy+8,12);}
+function begin(kind){state='play';cat.on=0;cat.m.visible=false;nCat=0;raceT=0;nBounce=0;setKind(kind);cnt.fill(0);pts.fill(0);nRace=0;QS.forEach(q=>{q.s=76;q.st=0});nNear=0;nmSet.clear();lives=3;nBeat=ptBeat=nGnd=nRing=nMain=nQ1=nQuest=0;maxM=6;CR.forEach(c=>{c.got=0;c.pa=undefined});nBuzz=0;nbTold=false;score=nCrow=nDrone=nBug=0;seeds=0;mates=6;sinceMate=0;knocked=0;popped=0;warned=false;$('view').hidden=$('sw').hidden=$('god').hidden=false;AP.s=-40;AP.i=0;AP.b=0;M0.x=M0.lx;M0.y=M0.ly;Object.assign(P,{fall:0,hov:0,hd:null,hk:null,sentD:0,sentH:0,mx:0,my:0,y:22,vy:0,daze:0,cruise:0,fullT:0,boost:0,boostCd:0,tr:{},tb:{},th:0,flip:null,set:0,spd:0,auto:0,x:42,z:0,h:0,turn:0,energy:100,inv:5,stuck:null,land:null,treeT:0});cH=0;sync(true);$('menu').hidden=true;$('end').hidden=true;audio();say(kind?'Up arrow flies forward. Space up, Control down. F fires.':'Up arrow flies forward. Space up, Control down.')}
+$('pickG').addEventListener('click',()=>begin(0));$('pickD').addEventListener('click',()=>begin(1));$('again').addEventListener('click',()=>{state='menu';setKind(0);AP.s=-40;AP.i=0;AP.b=0;AP.u=560;lives=3;CR.forEach(c=>{c.got=0;c.pa=undefined});$('view').hidden=$('sw').hidden=$('god').hidden=true;$('end').hidden=true;$('menu').hidden=false});
+let god=false;function setGod(v){god=v;$('godc').checked=v;$('god').textContent='Demo flight: '+(v?'on':'off');if(v){let bi=0,bd=1e18;PP.forEach((p,i)=>{const d=(p[0]-P.x)**2+(p[2]-P.z)**2;if(d<bd){bd=d;bi=i}});AP.s=PD[bi];AP.i=0;AP.b=0;P.land=null;P.stuck=null}}$('god').addEventListener('click',()=>{setGod(!god);say(god?'Demo flight on. Sit back.':'Demo flight off. You have the controls.')});$('godc').addEventListener('change',e=>setGod(e.target.checked));
 function toggleView(){fp=!fp;$('view').textContent=fp?'View: first person':'View: chase'}$('view').addEventListener('click',toggleView);$('sw').addEventListener('click',()=>{if(state==='play'){setKind(1-P.kind);say(P.kind?'You are the drone. Hunt everything that flies.':'You are the goose again.')}});
 {const fb=$('fire'),off=()=>{P.fireHold=false};fb.addEventListener('pointerdown',e=>{e.preventDefault();P.fireHold=true});fb.addEventListener('pointerup',off);fb.addEventListener('pointerleave',off);fb.addEventListener('pointercancel',off)}
 let pid=null,sx=0,sy=0;
 cv.addEventListener('pointerdown',e=>{if(state!=='play')return;pid=e.pointerId;sx=e.clientX;sy=e.clientY;P.go=true;try{cv.setPointerCapture(pid)}catch(err){}});
 cv.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;P.ptr=clamp((e.clientX-sx)/70,-1,1);P.dive=e.clientY-sy>60;P.deep=e.clientY-sy>150;P.thrUp=sy-e.clientY>60});
 const rel=e=>{if(e.pointerId!==pid)return;pid=null;P.go=false;P.ptr=0;P.dive=false;P.deep=false;P.thrUp=false};cv.addEventListener('pointerup',rel);cv.addEventListener('pointercancel',rel);
-{const dz=v=>Math.abs(v)<.15?0:clamp(v-Math.sign(v)*.15,-1,1);addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){P.mx=dz((e.clientX/innerWidth-.5)*2.6);P.my=dz((e.clientY/innerHeight-.5)*2.6)}});document.addEventListener('pointerleave',()=>{P.mx=P.my=0})}
-const keys={};addEventListener('keydown',e=>{if(state!=='play')return;const k=e.code;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(k))e.preventDefault();if(e.ctrlKey&&['KeyA','KeyD','KeyS','KeyE','KeyQ','KeyF','KeyG','KeyV'].includes(k))e.preventDefault();if(keys[k])return;keys[k]=1;if(k==='KeyV')toggleView();if(k==='KeyI'){setGod(!god);say(god?'Fly-through on. Nothing can hurt you.':'Fly-through off.')}if(k==='KeyZ')power();if(k==='KeyG'){setKind(1-P.kind);say(P.kind?'You are the drone. Hunt everything that flies.':'You are the goose again.')}if(k==='Space'){P.hold=true;P.holdT=0;flap()}});
+const M0={x:0,y:0,lx:0,ly:0};{const dz=v=>Math.abs(v)<.22?0:clamp(v-Math.sign(v)*.22,-1,1);addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){M0.lx=e.clientX;M0.ly=e.clientY;P.mx=dz((e.clientX-M0.x)/innerWidth*2.6);P.my=dz((e.clientY-M0.y)/innerHeight*2.6)}});document.addEventListener('pointerleave',()=>{P.mx=P.my=0})}
+const keys={};addEventListener('keydown',e=>{if(state!=='play')return;const k=e.code;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(k))e.preventDefault();if(e.ctrlKey&&['KeyA','KeyD','KeyS','KeyE','KeyQ','KeyF','KeyG','KeyV'].includes(k))e.preventDefault();if(keys[k])return;keys[k]=1;if(k==='KeyV')toggleView();if(k==='KeyI'){setGod(!god);say(god?'Demo flight on. Sit back.':'Demo flight off. You have the controls.')}if(k==='KeyZ')power();if(k==='KeyG'){setKind(1-P.kind);say(P.kind?'You are the drone. Hunt everything that flies.':'You are the goose again.')}if(k==='Space'){P.hold=true;P.holdT=0;flap()}});
 addEventListener('keyup',e=>{keys[e.code]=0;if(e.code==='Space')P.hold=false});
 function fit(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?74:60;cam.updateProjectionMatrix()}addEventListener('resize',fit);fit();
 
-const PTS=[50,100,10,80],NM=['a crow','a drone','a balloon','a goose'],cnt=[0,0,0,0],pts=[0,0,0,0];
+const PTS=[50,100,10,80,120],NM=['a crow','a drone','a balloon','a goose','a hawk'],cnt=[0,0,0,0,0],pts=[0,0,0,0,0];
+function hunter(k){const t=tiles.find(t=>t.ix===Math.round(P.x/TS)&&t.iz===Math.round(P.z/TS));if(!t)return null;const a=P.h+(k===1?0:2.2),o={k,x:P.x+Math.sin(a)*65,z:P.z+Math.cos(a)*65,y:P.y+8,ph:rnd(0,6),vx:0,vz:0,vy:0,cool:0,hunt:1,fight:0,r:k===1?2:1.9,n:NM[k]};o.hx=o.x;o.hy=o.y;o.hz=o.z;
+  if(k===1){o.m=new T.Mesh(droneGeo,VC);o.m.castShadow=true;o.m.scale.setScalar(1.3)}else o.m=makeBird(hawkGeo,GM.hawk,.25,1.25,1.25);o.m.position.set(o.x,o.y,o.z);scene.add(o.m);t.air.push(o);return o}
 function takeDown(o,t,j,fx,fz,mult,verb){const p=Math.round(PTS[o.k]*mult);cnt[o.k]++;pts[o.k]+=p;score+=p;
   if(o.k===2){burst(o.x,o.y,o.z,BALL[o.ci],14,9);scene.remove(o.m);t.air.splice(j,1);P.energy=Math.min(100,P.energy+2);say('Pop! +'+p);return}
   o.dead=1;o.vy=5;o.vx=fx*14;o.vz=fz*14;if(o.k===1){o.fire=1;o.sp=0;o.vy=3}knocked++;burst(o.x,o.y,o.z,o.k===1?0xffc24a:o.k?0xcfc1a8:0x1a1a1a,10,7);say(o.k===1?(verb==='Shot down'?'Shot a drone down in flames. +':verb==='Dropped on and clutched'?'Clutched a drone. +':'Drone down in flames. +')+p:verb+' '+NM[o.k]+'. +'+p)}
@@ -375,61 +381,101 @@ function pad(){let g=null;try{const a=navigator.getGamepads?navigator.getGamepad
   else{if(e(0)){if(P.land)flap();else power()}if(e(2)){setKind(1-P.kind);say(P.kind?'You are the drone. Hunt everything that flies.':'You are the goose again.')}if(e(3))toggleView();if(e(4)&&!P.flip)P.flip={t:0,d:1};if(e(5)&&!P.flip)P.flip={t:0,d:-1}}
   G.b=b}
 function endGame(win){let far='';state='done';$('toast').style.opacity=0;toastT=0;$('fire').hidden=$('aim').hidden=true;if(!win)P.auto=1;
-  const rows=[['Drones taken down',cnt[1],pts[1]],['Crows sent tumbling',cnt[0],pts[0]],['Wild geese chased down',cnt[3],pts[3]],['Balloons popped',cnt[2],pts[2]],['Locomotives beaten',nBeat,ptBeat],['Course rings',nMain,nMain*25],['Side quests completed',nQuest,nQuest*250],['Commuter trains beaten',nRace,nRace*150],['Side-quest rings',nQ1,nQ1*15],['Street rings',nRing,nRing*25],['Seed piles eaten',seeds,seeds*20],['Dragonflies caught',nBug,nBug*15],['Grubs and batteries',nGnd,nGnd*10],['Close calls with traffic',nNear,nNear*10],['Neighbors buzzed',nBuzz,nBuzz*60]].filter(q=>q[1]>0);if(!P.kind&&win)rows.push(['Geese still with you',mates,mates*100]);const total=rows.reduce((a,q)=>a+q[2],0);
+  const rows=[['Drones taken down',cnt[1],pts[1]],['Crows sent tumbling',cnt[0],pts[0]],['Hawks seen off',cnt[4],pts[4]],['Wild geese chased down',cnt[3],pts[3]],['Balloons popped',cnt[2],pts[2]],['Locomotives beaten',nBeat,ptBeat],['Course rings',nMain,nMain*25],['Side quests completed',nQuest,nQuest*250],['Commuter trains beaten',nRace,nRace*150],['Side-quest rings',nQ1,nQ1*15],['Street rings',nRing,nRing*25],['Seed piles eaten',seeds,seeds*20],['Dragonflies caught',nBug,nBug*15],['Grubs and batteries',nGnd,nGnd*10],['Close calls with traffic',nNear,nNear*10],['Neighbors buzzed',nBuzz,nBuzz*60]].filter(q=>q[1]>0);if(!P.kind&&win)rows.push(['Geese still with you',mates,mates*100]);const total=rows.reduce((a,q)=>a+q[2],0);
   {const fr=win?1:clamp(-P.z/LEN),src=document.querySelector('#menu .map'),r=src.dataset.r.split(',').map(Number),u=1-fr,mx=u*u*r[0]+2*u*fr*r[2]+fr*fr*r[4],my=u*u*r[1]+2*u*fr*r[3]+fr*fr*r[5];
     $('endmap').innerHTML=src.outerHTML.replace('</svg>','<circle cx="'+mx.toFixed(1)+'" cy="'+my.toFixed(1)+'" r="6" fill="#ff6ad5" stroke="#fdfaf2" stroke-width="2"/><text x="'+(mx-10).toFixed(0)+'" y="'+(my+4).toFixed(0)+'" text-anchor="end">You: '+Math.round(fr*100)+'%</text></svg>');far=Math.round(fr*MILES).toLocaleString()+' of '+MILES.toLocaleString()+' miles'}
   $('endh').textContent=win?'San Juan Capistrano':'Out of lives';$('endmsg').textContent=win?'You made it south, all '+far+'. The swallows will have to share.':'One crash too many. You got '+far+'.';
-  $('endlist').innerHTML=rows.map(q=>'<li><span>'+q[0]+' × '+q[1]+'</span><b>'+q[2].toLocaleString()+'</b></li>').join('')+'<li class="tot"><span>Total</span><b>'+total.toLocaleString()+'</b></li>';$('end').hidden=false}
+  {let best=0,nb=0;const key='southbound-best-'+P.kind;try{best=+localStorage.getItem(key)||0}catch(e){}if(win&&!god&&(!best||raceT<best)){nb=1;best=raceT;try{localStorage.setItem(key,String(raceT))}catch(e){}}
+    $('endmsg').textContent+=' Time '+clock(raceT)+(nb?', a new best.':best?'. Best finish '+clock(best)+'.':'.')}
+  if(nCat)rows.push(['Cats dodged',nCat,nCat*40]);
+  $('endlist').innerHTML='<li><span>Time</span><b>'+clock(raceT)+'</b></li>'+(nBounce?'<li><span>Glancing bounces × '+nBounce+'</span><b>0</b></li>':'')+rows.map(q=>'<li><span>'+q[0]+' × '+q[1]+'</span><b>'+q[2].toLocaleString()+'</b></li>').join('')+'<li class="tot"><span>Total</span><b>'+total.toLocaleString()+'</b></li>';$('end').hidden=false}
 const life=()=>{if(lives<9){lives++;return' +1 life'}return''};
+const stars=(()=>{const sh=new T.Shape();for(let i=0;i<10;i++){const a=i/10*6.283+1.5708,r=i%2?.45:1;i?sh.lineTo(Math.cos(a)*r,Math.sin(a)*r):sh.moveTo(Math.cos(a)*r,Math.sin(a)*r)}const g=new T.ShapeGeometry(sh),m=new T.MeshBasicMaterial({color:0xffe14a,side:T.DoubleSide});return[0,1,2,3,4].map(()=>{const q=new T.Mesh(g,m);q.scale.setScalar(.22);q.visible=false;scene.add(q);return q})})();
+const cat=(()=>{const g=new T.Group(),m=new T.MeshPhongMaterial({color:0xd9822b,flatShading:true}),w=new T.MeshPhongMaterial({color:0xf4ead8,flatShading:true}),k=new T.MeshBasicMaterial({color:0x1c1c1c}),add=(ge,ma,x,y,z,a,b,c)=>{const q=new T.Mesh(ge,ma);q.position.set(x,y,z);q.scale.set(a,b,c);q.castShadow=true;g.add(q);return q};
+  add(geo.box,m,0,.55,0,.5,.45,1.2);add(geo.box,w,0,.4,.3,.42,.2,.5);add(geo.box,m,0,.85,.75,.5,.45,.45);add(geo.cone,m,-.16,1.17,.75,.18,.24,.18);add(geo.cone,m,.16,1.17,.75,.18,.24,.18);add(geo.box,k,-.13,.9,.98,.08,.08,.02);add(geo.box,k,.13,.9,.98,.08,.08,.02);
+  const legs=[[-.17,.45],[.17,.45],[-.17,-.45],[.17,-.45]].map(p=>add(geo.box,m,p[0],.17,p[1],.13,.34,.13)),tail=add(geo.box,m,0,.85,-.75,.1,.1,.7);g.visible=false;g.scale.setScalar(1.25);scene.add(g);return{m:g,legs,tail,on:0,t:0,x:0,z:0,h:0,v:0}})();
+const AP={s:-40,i:0,b:0,v:0,vx:0,vz:0,u:560};
+function pathAt(d){let i=AP.i;if(d<PD[i])i=0;while(i<PP.length-2&&PD[i+1]<d)i++;AP.i=i;const a=PP[i],b=PP[i+1],k=(d-PD[i])/((PD[i+1]-PD[i])||1);return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k,a[3]&&b[3]]}
+function autoFly(dt){const menu=state==='menu',p0=pathAt(AP.s),open=!!p0[3]&&AP.s>0,u=((AP.s%600)+600)%600,lu=AP.u,cross=x=>lu<x&&u>=x&&u-lu<60,ss=x=>{x=clamp(x);return x*x*(3-2*x)},ox=P.x,oy=P.y,oz=P.z;AP.u=u;
+  let v=p0[3]?36:menu?24:20;if(menu){if(open&&((u>260&&u<340)||u>480)){v=58;P.boost=.25}if(P.daze>0)v=0;
+    if(open&&cross(180)){P.daze=1.2;lives=Math.max(1,lives-1);burst(P.x,P.y,P.z,0xcfc1a8,8,5)}if(cross(60))lives=Math.min(3,lives+1);if(open&&(cross(230)||cross(345)))P.flip={t:0,d:u<300?1:-1}}
+  AP.v=v;AP.s+=v*dt;let k;
+  if(AP.s>PL&&menu){AP.s=-40;AP.i=0;AP.u=560;CR.forEach(c=>{c.got=0;c.pa=undefined});k=1}else{AP.b=Math.min(1,AP.b+dt*.7);k=AP.b>=1?1:Math.min(1,dt*(1+AP.b*8))}
+  const p=pathAt(AP.s),q=pathAt(AP.s+5),oh=P.h;
+  if(menu){const dx=q[0]-p[0],dz=q[2]-p[2],l=Math.hypot(dx,dz)||1,d=AP.s;let off,yo;
+    if(open){off=Math.sin(d/70)*2.9+Math.sin(d/31)*.9+9*ss((u-150)/25)*(1-ss((u-195)/25));const L=Math.min(0,12-p[1]),H=28;yo=u<40?L*(1-ss(u/40)):u<360?Math.sin(d/55)*1.1:u<420?H*ss((u-360)/60):u<480?H:u<530?H+(L-H)*ss((u-480)/50):L}
+    else{off=Math.sin(d/40)*1.1;yo=p0[3]?0:(5.5-p[1])*ss(Math.sin(d/75)*2+.5)}
+    p[0]+=-dz/l*off;p[2]+=dx/l*off;p[1]+=yo}
+  if(k===1){const kk=menu?Math.min(1,dt*5):1;P.x+=(p[0]-P.x)*kk;P.y+=(p[1]-P.y)*kk;P.z+=(p[2]-P.z)*kk}else{P.x+=(p[0]-P.x)*k;P.y+=(p[1]-P.y)*k;P.z+=(p[2]-P.z)*k}
+  P.h=turnTo(P.h,Math.atan2(p[0]-q[0],p[2]-q[2]),Math.min(1,dt*(menu?3:6)));P.turn=clamp((P.h-oh)/dt/5,-1,1);P.vy=menu?clamp((P.y-oy)/dt,-34,18):0;
+  if(AP.s<-30&&Math.hypot(P.x-ox,P.z-oz)>200){P.x=p[0];P.y=p[1];P.z=p[2];AP.vx=AP.vz=0;cH=P.h}else{AP.vx=(P.x-ox)/dt;AP.vz=(P.z-oz)/dt}
+  if(!P.kind&&P.ft>=1&&(P.boost>0||Math.sin(time*2.4)>.92))P.ft=0}
+const SAFE={x:42,y:22,z:0,h:0};let raceT=0,nBounce=0,nCat=0;const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')+'.'+Math.floor(t*10%10);
 // ---------- loop ----------
-function hurt(n){P.inv=1.6;P.daze=1.1;P.spd=0;P.boost=0;lives--;if(lives<=0){endGame(0);return}burst(P.x,P.y,P.z,0xcfc1a8,6,5);if(mates>0&&!P.kind){mates--;say('Bonk! That was '+n+'. Shaking it off. One goose fell behind.')}else say('Bonk! That was '+n+'. Shaking it off.')}
+function glance(o,n,vx,vz){const dx=P.x-o.x,dz=P.z-o.z,bot=o.bot||0,ex=o.rx+.8-Math.abs(dx),ez=o.rz+.8-Math.abs(dz),et=o.top+.5-P.y,eb=bot>0?P.y-(bot-.6):99,sp=Math.hypot(vx,vz,P.vy)||1,m=Math.min(ex,ez,et,eb),sx=dx<0?-1:1,sz=dz<0?-1:1;let nvx=vx,nvz=vz;
+  if(m===et||m===eb){if(!(Math.abs(P.vy)/sp<.5||Math.min(ex,ez)<1.1))return false;if(m===et){P.y=o.top+.8;P.vy=Math.max(P.vy,7)}else{P.y=bot-.9;P.vy=Math.min(P.vy,-5)}}
+  else{const xw=m===ex,into=Math.abs(xw?vx:vz)/sp,es=xw?ez:ez===m?ex:ez,ev=Math.min(et,eb);if(!(into<.5||es<1.1||ev<1.1))return false;
+    if(into<.5){if(xw){P.x=o.x+sx*(o.rx+1.3);nvx=-vx*.6}else{P.z=o.z+sz*(o.rz+1.3);nvz=-vz*.6}}
+    else if(es<1.1){if(xw){P.z=o.z+sz*(o.rz+1.4);nvz+=sz*sp*.5}else{P.x=o.x+sx*(o.rx+1.4);nvx+=sx*sp*.5}}
+    else if(et<=eb){P.y=o.top+.8;P.vy=Math.max(P.vy,8)}else{P.y=bot-.9;P.vy=Math.min(P.vy,-5)}
+    if(Math.hypot(nvx,nvz)>2)P.h=Math.atan2(-nvx,-nvz)}
+  P.spd*=.6;P.boost=0;P.bump=.6;nBounce++;burst(P.x,P.y,P.z,0xcfc1a8,4,4);say('Glanced off '+n+'. No harm done.');return true}
+function hurt(n){P.inv=5;P.fall=1;P.cruise=0;P.auto=0;P.spd=0;P.boost=0;lives--;if(lives<=0){endGame(0);return}burst(P.x,P.y,P.z,0xcfc1a8,6,5);if(mates>0&&!P.kind){mates--;say('Bonk! That was '+n+'. One goose fell behind.')}else say('Bonk! That was '+n+'.')}
 const turnTo=(cur,to,k)=>cur+((((to-cur+Math.PI)%6.2832)+6.2832)%6.2832-Math.PI)*k;
-function step(dt){time+=dt;P.energy=100;if(god)P.inv=Math.max(P.inv,.5);warns.length=0;pad();const play=state==='play',st=P.stuck,ld=P.land;
+function step(dt){if(!(dt>0))return;if(!isFinite(P.x+P.y+P.z+P.h+P.vy+P.turn)){Object.assign(P,SAFE);P.vy=0;P.turn=0;P.spd=0;cam.position.set(P.x,P.y+8,P.z+17)}else{SAFE.x=P.x;SAFE.y=P.y;SAFE.z=P.z;SAFE.h=P.h}time+=dt;P.energy=100;if(god)P.inv=Math.max(P.inv,.5);warns.length=0;pad();const play=state==='play',st=P.stuck,ld=P.land,auto=!st&&!ld&&(state==='menu'||(play&&god));if(auto)P.spd=0;
   const ks=clamp((keys.ArrowLeft?1:0)-(keys.ArrowRight?1:0)-G.rx,-1,1),kt=(keys.KeyA?1:0)-(keys.KeyD?1:0);P.kd=!!(keys.ControlLeft||keys.ControlRight||keys.KeyQ);
-  const down=play&&!st&&!ld&&(P.dive||P.kd);P.diveT=down?P.diveT+dt:0;const up=play&&!st&&!ld&&!!(keys.KeyE||P.thrUp),gf=play&&!st&&!ld?Math.max(keys.ArrowUp||P.go||P.cruise||P.boost>0?1:0,clamp(-G.ry*1.25)):0,go=gf>0;P.boost=Math.max(0,P.boost-dt);P.boostCd=Math.max(0,P.boostCd-dt);P.upT=up?P.upT+dt:0;if((up||G.ly<-.3)&&P.energy>0)P.auto=0;
+  const down=play&&!st&&!ld&&(P.dive||P.kd);P.diveT=down?P.diveT+dt:0;const up=play&&!st&&!ld&&!!(keys.KeyE||P.thrUp),gf=play&&!st&&!ld?Math.max(keys.ArrowUp||P.go||P.cruise||P.boost>0?1:0,clamp(-G.ry*1.25)):0,go=gf>0,glide=play&&!st&&!ld&&!go&&!auto&&!P.fall&&P.y>6&&P.spd>8&&!keys.ArrowDown&&!(G.ry>.3);P.boost=Math.max(0,P.boost-dt);P.boostCd=Math.max(0,P.boostCd-dt);P.upT=up?P.upT+dt:0;if((up||G.ly<-.3)&&P.energy>0)P.auto=0;
   const cut=play&&!st&&!ld&&!!(keys.ShiftLeft||keys.ShiftRight||P.deep||G.b[1]),dive=cut&&!P.kind,stoop=dive;if(cut&&P.kind)P.auto=1;
   if(!play||st||ld||cut||keys.ArrowDown||G.ry>.3){P.cruise=0;P.fullT=0}else if(P.spd>.85*(P.kind?62:44)&&(keys.ArrowUp||P.go||G.ry<-.9)){P.fullT+=dt;if(P.fullT>1.5&&!P.cruise){P.cruise=1;say('Cruising at full speed. Brake to release.')}}else if(!P.cruise)P.fullT=0;
   if(play&&!P.kind&&!ld&&!st&&!dive&&(P.spd<10||P.boost>0)&&P.ft>=1)P.ft=0;
-  const raw=play?(st?0:clamp(kt-P.ptr-P.mx-G.lx,-1,1)):state==='menu'?.25:0;let tin=raw;
+  const raw=play?(st?0:clamp(kt-P.ptr-P.mx-G.lx,-1,1)):0;let tin=raw;
   if(P.kind&&play){hist.push([time,raw]);while(hist.length>1&&hist[1][0]<=time-.09)hist.shift();tin=hist[0][1]}else hist.length=0;
   let stm=0;if(play&&!ld&&!st&&P.y<6){const ixr=Math.round((P.x+55.5)/120),rxc=ixr*120-55.5,rzc=Math.round((P.z+55.5)/120)*120-55.5,inNS=Math.abs(P.x-rxc)<8&&((ixr%4)+4)%4!==1,inEW=Math.abs(P.z-rzc)<8;
-    if(inNS!==inEW){const base=inNS?0:Math.PI/2,th=base+Math.round((P.h-base)/Math.PI)*Math.PI;if(Math.abs(P.h-th)<.9){stm=1;P.h+=(th-P.h)*Math.min(1,dt*6);const lat=-ks*16*dt,nx=P.x+Math.cos(th)*lat,nz=P.z-Math.sin(th)*lat;
+    if(inNS!==inEW){const base=inNS?0:Math.PI/2,th=base+Math.round((P.h-base)/Math.PI)*Math.PI;if(Math.abs(P.h-th)<.9){stm=1;P.h+=(th-P.h)*Math.min(1,dt*6);const lat=-ks*24*dt,nx=P.x+Math.cos(th)*lat,nz=P.z-Math.sin(th)*lat;
         if(inNS)P.x=clamp(nx,rxc-6.6,rxc+6.6);else P.z=clamp(nz,rzc-6.6,rzc+6.6);if(!smTold){smTold=true;say('Street level: you are held inside the street. Climb to leave it.')}}}}
-  if(!stm&&ks&&play&&!ld&&!st){P.x-=Math.cos(P.h)*ks*16*dt;P.z+=Math.sin(P.h)*ks*16*dt}
+  if(!stm&&ks&&play&&!ld&&!st){P.x-=Math.cos(P.h)*ks*24*dt;P.z+=Math.sin(P.h)*ks*24*dt}
   if(play&&!ld&&!st&&!stm&&Math.abs(ks)>.95&&!G.rx){P.th+=dt;if(P.th>.7&&!P.flip){P.flip={t:0,d:Math.sign(ks)};P.th=-.5}}else P.th=0;
   if(P.flip){P.flip.t+=dt/.6;if(P.flip.t>=1)P.flip=null}
-  P.turn+=((stm?0:tin)-P.turn)*Math.min(1,dt*20);if(!stm)P.h+=P.turn*(P.kind?4.6:3.4)*dt;P.bk+=(ks*.7-P.bk)*Math.min(1,dt*10);
-  const fx=-Math.sin(P.h),fz=-Math.cos(P.h),tgt=!play?26:st||P.daze>0?0:ld?(ld.mode===4?(P.kind?8:5):ld.mode?0:2.4):P.auto?(P.kind?0:8):dive?6:go?(P.kind?62:44)*gf*(P.boost>0?1.35:1)+5*pan+Math.max(0,-P.vy)*1.3:P.kind&&play&&!ld&&G.ry>.15?-62*Math.min(1,G.ry*1.25):0,spd=P.spd+=(tgt-P.spd)*Math.min(1,dt*(st||ld?20:P.boost>0?4:go?1.6:keys.ArrowDown||G.ry>.3?(P.kind&&G.ry>.3?1.8:4):.9));
-  if(play&&(P.hold||up)&&!dive&&!down){P.holdT+=dt;if(P.holdT>.35){P.holdT=0;flap()}}if(!play&&P.y<20)flap(true);
-  const prog=state==='menu'?0:clamp(-P.z/LEN);weather(prog);
-  {const bm=bioMix(state==='menu'?0:P.z),a=bm[0],b=bm[1],k=bm[2],lf=LF[a]+(LF[b]-LF[a])*k,rf=RF[a]+(RF[b]-RF[a])*k,cf=CF[a]+(CF[b]-CF[a])*k;ground.material.color.setHex(GC[a]).lerp(cB.setHex(GC[b]),k);
+  P.turn+=((stm?0:tin)-P.turn)*Math.min(1,dt*20);if(!stm)P.h+=P.turn*(P.kind?6:5)*dt;P.bk+=(ks*.7-P.bk)*Math.min(1,dt*10);
+  const fx=-Math.sin(P.h),fz=-Math.cos(P.h),tgt=auto||P.fall?0:!play?26:st||P.daze>0?0:ld?(ld.mode===4?(P.kind?8:5):ld.mode?0:2.4):P.auto?(P.kind?0:8):dive?6:go?(P.kind?62:44)*gf*(P.boost>0?1.35:1)+5*pan+Math.max(down||G.ly>.3||P.my>.2?14:0,Math.min(18,Math.max(0,-P.vy)*1.3)):P.kind&&play&&!ld&&G.ry>.15?-62*Math.min(1,G.ry*1.25):glide?22:0,spd=P.spd+=(tgt-P.spd)*Math.min(1,dt*(st||ld?20:P.boost>0?4:go?1.6:keys.ArrowDown||G.ry>.3?(P.kind&&G.ry>.3?1.8:4):.9));
+  if(play&&(P.hold||up)&&!dive&&!down){P.holdT+=dt;if(P.holdT>.35){P.holdT=0;flap()}}if(!play&&!auto&&P.y<20)flap(true);
+  const prog=clamp(-P.z/LEN);weather(prog);
+  {const bm=bioMix(P.z),a=bm[0],b=bm[1],k=bm[2],lf=LF[a]+(LF[b]-LF[a])*k,rf=RF[a]+(RF[b]-RF[a])*k,cf=CF[a]+(CF[b]-CF[a])*k;ground.material.color.setHex(GC[a]).lerp(cB.setHex(GC[b]),k);
     hm.color.setHex(HC[a]).lerp(cB.setHex(HC[b]),k).lerp(scene.fog.color,.45);rm.color.setHex(RC[a]).lerp(cB.setHex(RC[b]),k).lerp(scene.fog.color,.5);capM.color.setHex(0xf4f6f8).lerp(scene.fog.color,.3);
     for(const m of hills.children){const u=m.userData;if(!u.t)m.scale.y=u.h*lf;else if(u.t===1){m.scale.y=u.h*rf+.01;m.position.y=m.scale.y/2}else{m.visible=cf>.25;m.scale.y=u.h*rf*.37+.01;m.position.y=u.h*rf*(1-.185)+.8}}}
   if(W.gust>.6&&!calm&&Math.random()<dt*.12)flash=1;flash=Math.max(0,flash-dt*2.5);
-  const gust=st||ld?0:W.gust*(Math.sin(time*.7)+Math.sin(time*1.9)*.5)*8,pvx=fx*spd+gust,pvz=fz*spd;
-  if(ld){const lgo=!!(keys.ArrowUp||P.go||G.ry<-.2);if(!P.kind&&!ld.ride&&(lgo||raw||ks)){ld.mode=lgo?4:5;ld.at=1.5}if(P.thrUp||keys.KeyE||G.ly<-.5)flap();
+  let gust=auto||st||ld?0:W.gust*(Math.sin(time*.7)+Math.sin(time*1.9)*.5)*8,pvx=fx*spd+gust,pvz=fz*spd;
+  if(ld){if(ld.dizzy>0){ld.dizzy-=dt;ld.mode=5;ld.at=.3;if(ld.dizzy<=0)say(P.kind?'Shaken off. Space takes off.':'Shaken off. Space takes off, and lost geese will find you here.')}
+    const lgo=!!(keys.ArrowUp||P.go||G.ry<-.2);if(!P.kind&&!ld.ride&&!(ld.dizzy>0)&&(lgo||raw||ks)){ld.mode=lgo?4:5;ld.at=1.5}if(P.thrUp||keys.KeyE||G.ly<-.5)flap();
     ld.at-=dt;if(ld.ride){ld.mode=5;P.h+=(Math.round(P.h/6.2832)*6.2832-P.h)*Math.min(1,dt*3)}else if(ld.at<=0){ld.mode=P.kind?3:Math.floor(rnd(0,3));ld.at=rnd(1.4,3.2);ld.dh=rnd(-1,1)}if(!ld.mode)P.h+=ld.dh*.6*dt;
-    P.y+=((ld.ride?4.75:0)+(P.kind?.3:.57)-P.y)*Math.min(1,dt*8);P.vy=0;P.x+=pvx*dt;P.z+=pvz*dt-(ld.ride?TSPD*dt:0);if(!ld.ride)P.energy=Math.min(100,P.energy+8*dt);ld.mt+=dt;if(ld.mt>3&&mates<maxM&&!P.kind&&!ld.ride){ld.mt=0;mates++;say('A lost goose found you and landed nearby.')}}
+    P.y+=((ld.ride?4.75:0)+(P.kind?.3:.57)-P.y)*Math.min(1,dt*8);P.vy=0;P.x+=pvx*dt;P.z+=pvz*dt-(ld.ride?TSPD*dt:0);if(!ld.ride)P.energy=Math.min(100,P.energy+8*dt);ld.mt+=dt;if(ld.mt>1.3&&mates<maxM&&!P.kind&&!ld.ride){ld.mt=0;mates++;say('A lost goose found you and landed nearby.')}}
   else if(st){st.t-=dt;const o=st.o,k=Math.min(1,dt*6);P.x+=(o.x-P.x)*k;P.y+=(o.y+o.r*.4-P.y)*k;P.z+=(o.z-P.z)*k;P.vy=0;P.inv=Math.max(P.inv,.3);
     if(st.t<=0){P.stuck=null;P.y=o.y+o.r+1.2;P.vy=7;P.inv=2;P.treeT=1.6;burst(o.x,o.y,o.z,0x6a9648,10,6);say('Free again. The flock falls back in.')}}
-  else{P.daze=Math.max(0,P.daze-dt);P.vy+=((P.daze>0?0:stoop?-30:P.auto?-10:play&&(P.hold||up)&&!down&&P.energy>0?7:down&&P.diveT>.35?-9:play&&G.ly&&(G.ly>0||P.energy>0)?-G.ly*9:play&&P.my?-P.my*8-W.sleet*1.2:-W.sleet*1.2)-P.vy)*(stoop?4:P.auto?3:P.hold||up||down||P.my||G.ly?2.2:1.1)*dt;P.x+=pvx*dt;P.z+=pvz*dt;P.y+=P.vy*dt;
-    if(P.y<(P.kind?.35:.62)){P.y=P.kind?.35:.62;P.vy=Math.max(P.vy,0);if(play){P.vy=0;P.auto=0;P.land={at:0,mode:0,dh:0,mt:0};say(P.kind?'Landed. Roll around with the up arrow and pick up batteries. Space takes off.':'Landed. Walk with the up arrow and forage for grubs. Space takes off.')}}if(P.y>75){P.y=75;P.vy=Math.min(P.vy,0)}}
+  else{P.daze=Math.max(0,P.daze-dt);P.vy+=((P.fall?-26:auto||P.daze>0?0:stoop?-30:P.auto?-10:play&&(P.hold||up)&&!down&&P.energy>0?18:down&&P.diveT>.1?(go?-34:-24):play&&G.ly&&(G.ly>0||P.energy>0)?-G.ly*(G.ly>0?(go?34:24):18):play&&P.my?-P.my*10:glide?-2.6:0)+(auto||P.fall||P.daze>0||stoop||P.auto?0:P.lift)-P.vy)*(P.fall?4:stoop?4:P.auto?3:P.hold||up||down||P.my||G.ly||P.lift?5:2.5)*dt;P.x+=pvx*dt;P.z+=pvz*dt;P.y+=P.vy*dt;
+    if(P.y<(P.kind?.35:.62)){P.y=P.kind?.35:.62;P.vy=Math.max(P.vy,0);if(play&&P.fall){P.fall=0;P.vy=0;P.auto=0;P.land={at:2,mode:5,dh:0,mt:0,dizzy:1.9};burst(P.x,P.y+.3,P.z,0xcfc1a8,6,3);const out=o=>{if(o.k===2||(o.bot||0)>2)return;const dx=P.x-o.x,dz=P.z-o.z;if(Math.abs(dx)<o.rx+1&&Math.abs(dz)<o.rz+1){if(o.rx-Math.abs(dx)<o.rz-Math.abs(dz))P.x=o.x+(dx<0?-1:1)*(o.rx+2.2);else P.z=o.z+(dz<0?-1:1)*(o.rz+2.2)}};for(const t of tiles)t.obs.forEach(out);QO.forEach(out)}
+    else if(play){P.vy=0;P.auto=0;P.land={at:0,mode:0,dh:0,mt:0};say(P.kind?'Landed. Roll around with the up arrow and pick up batteries. Space takes off.':'Landed. Walk with the up arrow and forage for grubs. Space takes off.')}}if(P.y>75){P.y=75;P.vy=Math.min(P.vy,0)}}
+  if(auto){autoFly(dt);pvx=AP.vx;pvz=AP.vz}
   P.inv=Math.max(0,P.inv-dt);P.treeT=Math.max(0,P.treeT-dt);if(P.ft<1)P.ft+=dt/(P.boost>0?.22:.45);
-  const f=P.ft<1,ta=ld||stoop?-1.2:st?.3+.55*Math.sin(time*24):f?.12+.8*Math.sin(6.283*P.ft):.14+Math.sin(time*1.3)*.03,tl=ld||stoop?2.6:st?.4*Math.sin(time*24-1):f?.75*Math.sin(6.283*P.ft-1)-.1:-.12,sm=Math.min(1,dt*18);
+  const f=P.ft<1,dv=!ld&&!st&&P.vy<-17,ta=ld||stoop?-1.2:st?.3+.55*Math.sin(time*24):dv?.5:f?.12+.8*Math.sin(6.283*P.ft):.14+Math.sin(time*1.3)*.03,tl=ld||stoop?2.6:st?.4*Math.sin(time*24-1):dv?-1:f?.75*Math.sin(6.283*P.ft-1)-.1:-.12,sm=Math.min(1,dt*18);
   P.a+=(ta-P.a)*sm;P.l+=(tl-P.l)*sm;pose(goose.userData.wings,P.a,P.l);fold(goose,ld||stoop?1:0,dt);
-  craft.position.set(P.x,P.y+(ld&&!P.kind&&(!ld.mode||ld.mode===4)?Math.abs(Math.sin(time*9))*.06:0),P.z);if(ld)craft.rotation.set(ld.mode===1?-.15-.3*Math.abs(Math.sin(time*6)):0,P.h+(ld.mode===2?Math.sin(time*1.6)*.7:0),ld.mode&&ld.mode!==4||P.kind?0:Math.sin(time*9)*.07);else craft.rotation.set(st?Math.sin(time*15)*.25:stoop?.3:clamp(P.vy*.045,-.6,.45),P.h+(st?Math.sin(time*18)*.35:0),(P.turn+P.bk)*.55+(st?Math.sin(time*21)*.3:Math.sin(time*30)*.12*clamp(P.inv-.8)));
+  craft.position.set(P.x,P.y+(ld&&!P.kind&&(!ld.mode||ld.mode===4)?Math.abs(Math.sin(time*9))*.06:0),P.z);if(ld)craft.rotation.set(ld.mode===1?-.15-.3*Math.abs(Math.sin(time*6)):0,P.h+(ld.mode===2?Math.sin(time*1.6)*.7:0),ld.mode&&ld.mode!==4||P.kind?0:Math.sin(time*9)*.07);else craft.rotation.set(st?Math.sin(time*15)*.25:stoop?.3:clamp(P.vy*.04,-1.1,.7),P.h+(st?Math.sin(time*18)*.35:0),(P.turn+P.bk)*.55+(st?Math.sin(time*21)*.3:Math.sin(time*30)*.12*clamp(P.inv-.8)));
   if(P.kind){for(const p of pdrone.userData.props)p.rotation.y+=dt*(ld?6:45);pdrone.userData.lights.forEach((m,i)=>{m.visible=Math.floor(time*5)%3===i||Math.sin(time*14+i*2)>.6})}
-  goose.userData.legs.scale.y=stoop?1.7:1;if(P.daze>0&&!ld){craft.rotation.y+=Math.sin(time*32)*.55*Math.min(1,P.daze*2);craft.rotation.z+=Math.sin(time*23)*.25;if(Math.random()<dt*14)burst(P.x+rnd(-.6,.6),P.y+.9,P.z+rnd(-.6,.6),0xffe14a,1,1.2)}if(P.flip&&!ld){const e=P.flip.t;craft.rotation.z+=P.flip.d*6.2832*e*e*(3-2*e)}
+  goose.userData.legs.scale.y=stoop?1.7:1;if(P.bump>0){P.bump-=dt;craft.rotation.z+=Math.sin(time*28)*.55*P.bump;craft.rotation.x+=Math.sin(time*21)*.3*P.bump}if(P.fall){craft.rotation.x=time*9;craft.rotation.z=Math.sin(time*7)*.6}if(ld&&ld.dizzy>0){craft.rotation.y+=Math.sin(time*26)*.5*Math.min(1,ld.dizzy);craft.rotation.z+=Math.sin(time*17)*.18}{const on=(ld&&ld.dizzy>0)||P.daze>0;stars.forEach((q,i)=>{q.visible=on;if(on){const a=time*5+i*1.2566;q.position.set(P.x+Math.cos(a)*.85,P.y+(P.kind?.75:.95)+Math.sin(a*2)*.08,P.z+Math.sin(a)*.85);q.quaternion.copy(cam.quaternion)}})}if(P.daze>0&&!ld){craft.rotation.y+=Math.sin(time*32)*.55*Math.min(1,P.daze*2);craft.rotation.z+=Math.sin(time*23)*.25;if(Math.random()<dt*14)burst(P.x+rnd(-.6,.6),P.y+.9,P.z+rnd(-.6,.6),0xffe14a,1,1.2)}if(P.flip&&!ld){const e=P.flip.t;craft.rotation.z+=P.flip.d*6.2832*e*e*(3-2*e)}
   shadow.position.set(P.x,.09,P.z);shadow.scale.setScalar(clamp(1.3-P.y*.02,.5,1.3));
   const rx=Math.cos(P.h),rz=-Math.sin(P.h);
-  flock.forEach((g,i)=>{const u=g.userData,o=u.off,on=i<mates&&!P.kind;u.back+=((on?0:70)-u.back)*Math.min(1,dt*.8);g.visible=u.back<62;const p=g.position,ox=p.x,oz=p.z;let tx,ty,tz,k=Math.min(1,dt*2.4);
+  flock.forEach((g,i)=>{const u=g.userData,o=u.off,on=i<(state==='menu'?6:mates)&&!P.kind;u.back+=((on?0:70)-u.back)*Math.min(1,dt*.8);g.visible=u.back<62;const p=g.position,ox=p.x,oz=p.z;let tx,ty,tz,k=Math.min(1,dt*2.4);
     if(ld&&ld.ride){p.z-=TSPD*dt;tx=P.x;tz=P.z+2.5+i*2.2;ty=P.y;k=Math.min(1,dt*5)}
     else if(ld){const a=i*.63+u.ph,rr=4+(i*37%5);tx=P.x+Math.cos(a)*rr+Math.sin(time*.3+u.ph)*1.5;tz=P.z+Math.sin(a)*rr+Math.cos(time*.25+u.ph)*1.5;ty=.57;k*=.5}
     else if(st){const a=time*1.1+i*1.047;tx=st.o.x+Math.cos(a)*9;ty=st.o.y+st.o.r+4+Math.sin(a*2)*.6;tz=st.o.z+Math.sin(a)*9}
     else{const b=o[2]*(1+.6*pan)+u.back,sx=o[0]*(1+.9*pan)+Math.sin(time*9+u.ph)*1.6*pan;p.x+=pvx*dt;p.z+=pvz*dt;tx=P.x+rx*sx-fx*b;tz=P.z+rz*sx-fz*b;ty=Math.max(1,P.y+o[1]+Math.sin(time*.8+u.ph)*.4+Math.sin(time*11+u.ph*2)*1.3*pan);k=Math.min(1,k*(1+2*pan))}
     p.x+=(tx-p.x)*k;p.y+=(ty-p.y)*k;p.z+=(tz-p.z)*k;const mx=p.x-ox,mz=p.z-oz;if(mx*mx+mz*mz>1e-5)g.rotation.y=turnTo(g.rotation.y,Math.atan2(-mx,-mz),Math.min(1,dt*6));
     const pq=Math.max(pan,P.boost>0?1:0),amp=Math.max(.2+.55*Math.max(0,Math.sin(time*.4+u.ph)),.8*pq),w=time*(7+8*pq)+u.ph;const fo=fold(g,ld&&(ld.ride||p.y<1.4)?1:0,dt);pose(u.wings,(.12+amp*Math.sin(w))*(1-fo)-1.2*fo,(amp*.9*Math.sin(w-1)-.1)*(1-fo)+2.6*fo);g.rotation.z=ld?0:st?.3:P.turn*.5;g.rotation.x=fo>.5?-.45*Math.max(0,Math.sin(time*1.1+u.ph*3))*Math.abs(Math.sin(time*7)):0});
-  sync(false);const px=Math.round(P.x/TS),pz=Math.round(P.z/TS);
+  {const alive=o=>o&&!o.dead&&(o.hunt||o.fight>0)&&tiles.some(t=>t.air.includes(o));if(!alive(P.hd))P.hd=null;if(!alive(P.hk))P.hk=null;
+    if(play&&!ld&&!st&&!auto&&Math.abs(P.spd)<6)P.hov+=dt;else if(Math.abs(P.spd)>12||ld||auto||!play){P.hov=0;P.sentD=P.sentH=0}
+    if(P.hov>4&&!P.hd&&!P.sentD){P.hd=hunter(1);P.sentD=1;say('Hovering too long. A drone is on its way.')}
+    if(P.hov>10&&!P.hk&&!P.sentH){P.hk=hunter(4);P.sentH=1;say('Still hovering. Now a hawk is after you too.')}
+    const D=P.hd,K=P.hk;if(D&&K&&!(D.fight>0)&&Math.abs(P.spd)>12&&Math.hypot(D.x-K.x,D.z-K.z)<18){D.fight=K.fight=6;D.pal=K;K.pal=D;say('You slipped away. The drone and the hawk turn on each other.')}}
+  P.lift=0;sync(false);const px=Math.round(P.x/TS),pz=Math.round(P.z/TS);
   for(const t of tiles){const near=Math.abs(t.ix-px)<=1&&Math.abs(t.iz-pz)<=1;
     for(const it of t.items){if(it.got)continue;let ix=it.x,iy=it.y,iz=it.z;
       if(it.gnd){it.g.geometry=P.kind?battGeo:beetleGeo;if(play&&near&&P.y<2.2&&Math.hypot(P.x-ix,P.z-iz)<1.7){it.got=1;scene.remove(it.m);nGnd++;score+=10;P.energy=Math.min(100,P.energy+10);burst(ix,.4,iz,P.kind?0x35c060:0x8a9a3a,4,2);say((P.kind?'Battery.':'Grub.')+life())}continue}
@@ -444,9 +490,10 @@ function step(dt){time+=dt;P.energy=100;if(god)P.inv=Math.max(P.inv,.5);warns.le
       if(o.held){o.held-=dt;o.x=P.x;o.y=P.y-1;o.z=P.z;o.m.position.set(o.x,o.y,o.z);o.m.rotation.z+=dt*3;if(o.held<=0||ld){o.held=0;o.dead=1;o.vy=-3;o.vx=fx*8;o.vz=fz*8}continue}
       const dx=P.x-o.x,dy=P.y-o.y,dz=P.z-o.z,d=Math.hypot(dx,dz)+.001,wild=o.k===3;
       if(o.k===2){o.y+=2.2*dt;if(o.y>46)o.y=3;o.x=o.hx+Math.sin(time*.6+o.ph)*2}
-      else{o.cool=Math.max(0,o.cool-dt);if(o.k===1){if(play&&!ld&&d<75)o.chase=1;else if(!play||ld||d>130)o.chase=0}else o.chase=!wild&&play&&!ld&&d<38;
-        let tx,ty,tz,sp=o.k===1?15:14;if(o.k===1&&o.chase&&d<70)warns.push([-dx,-dz,1,d]);if(o.k===1&&o.chase&&d<32&&!P.kind)panNear=true;
-        if(wild&&P.kind&&play&&d<50){tx=o.x-dx/d*30;tz=o.z-dz/d*30;ty=o.hy+Math.sin(time*2+o.ph)*4;sp=24}
+      else{o.cool=Math.max(0,o.cool-dt);if(o.hunt){o.chase=play&&!ld;if(d>170){o.hunt=0;o.hx=o.x;o.hz=o.z;o.hy=o.y}}else if(o.k===1){if(play&&!ld&&d<75)o.chase=1;else if(!play||ld||d>130)o.chase=0}else o.chase=!wild&&play&&!ld&&d<38;
+        let tx,ty,tz,sp=o.k===1?15:o.k===4?21:14;if((o.k===1||o.k===4)&&o.chase&&!(o.fight>0)&&d<70)warns.push([-dx,-dz,1,d]);if(o.k===1&&o.chase&&d<32&&!P.kind)panNear=true;
+        if(o.fight>0&&o.pal&&!o.pal.dead){o.fight-=dt;const a=time*5+o.ph;tx=o.pal.x+Math.cos(a)*3;tz=o.pal.z+Math.sin(a)*3;ty=o.pal.y+Math.sin(a*1.7);sp=13;if(Math.random()<dt*6)burst(o.x,o.y,o.z,o.k===1?0xffc24a:0x7a5230,1,3);if(o.fight<=0){o.hunt=0;o.chase=0;o.cool=9;o.hx=o.x+rnd(-60,60);o.hz=o.z+rnd(-60,60);o.hy=o.y}}
+        else if(wild&&P.kind&&play&&d<50){tx=o.x-dx/d*30;tz=o.z-dz/d*30;ty=o.hy+Math.sin(time*2+o.ph)*4;sp=24}
         else if(o.cool>0){tx=o.x-dx/d*20;tz=o.z-dz/d*20;ty=o.y+2}else if(o.chase){tx=P.x;ty=P.y;tz=P.z}
         else if(o.k===1){tx=o.hx;tz=o.hz;ty=o.hy+Math.sin(time*1.2+o.ph)*1.2;sp=8}else{const w=time*(wild?.5:.8)+o.ph,rr=wild?26:16;tx=o.hx+Math.cos(w)*rr;tz=o.hz+Math.sin(w)*rr;ty=o.hy}
         const ux=tx-o.x,uz=tz-o.z,ul=Math.hypot(ux,uz)+.001,v=sp*Math.min(1,ul/4),k=Math.min(1,dt*2.5);o.vx+=(ux/ul*v-o.vx)*k;o.vz+=(uz/ul*v-o.vz)*k;o.x+=o.vx*dt;o.z+=o.vz*dt;o.y=Math.max(2,o.y+clamp(ty-o.y,-1,1)*(o.k===1?7:5)*dt);
@@ -458,21 +505,21 @@ function step(dt){time+=dt;P.energy=100;if(god)P.inv=Math.max(P.inv,.5);warns.le
       const d3=Math.hypot(dx,dy,dz);if(!play||ld||d3>o.r+1.2+(stoop?1.2:0)||(wild&&!P.kind))continue;
       if(o.k===2)takeDown(o,t,j,fx,fz,1,'');
       else if(!st&&stoop&&dy>-.6){takeDown(o,t,j,fx,fz,1.5,'Dropped on and clutched');o.dead=0;o.held=.9}
-      else if(!st&&(wild||(P.kind&&o.k===1)||(-dx*fx-dz*fz)/d3>.3))takeDown(o,t,j,fx,fz,1,'Knocked down');
-      else if(P.inv<=0&&!st){hurt(NM[o.k]);o.cool=2.5}}
+      else if(!st&&(wild||(P.kind&&o.k===1)||(Math.abs(P.spd)>8&&(-dx*fx-dz*fz)/d3>.3)))takeDown(o,t,j,fx,fz,1,'Knocked down');
+      else if(P.inv<=0&&!st&&!(o.fight>0)){hurt(NM[o.k]);o.cool=2.5}}
     const nb=t.nb;if(nb&&play&&!nb.scared){const dx=P.x-nb.x,dz=P.z-nb.z,d=Math.hypot(dx,dz);
       if(d<60){nb.m.rotation.y=Math.atan2(-dx,-dz);nb.cool-=dt;if(!nbTold){nbTold=true;say('A neighbor with a pellet gun. Stay high, or buzz him at ground level.')}
         if(nb.cool<=0&&!ld&&P.y<42){nb.cool=rnd(2.2,3.4);const p=pel[peli=(peli+1)%12],tt=Math.hypot(dx,P.y-3,dz)/50;V.set(dx+pvx*tt*.75+rnd(-2.5,2.5),P.y-3+rnd(-2,2),dz+pvz*tt*.75+rnd(-2.5,2.5)).normalize().multiplyScalar(50);p.v.copy(V);p.m.position.set(nb.x,3,nb.z);p.l=2.2;p.m.visible=true;burst(nb.x,3,nb.z,0xdddddd,2,2)}}
       if(shots.some(sh=>sh.l>0&&sh.m.position.y<4.5&&Math.hypot(sh.m.position.x-nb.x,sh.m.position.z-nb.z)<2)||(d<3.6&&P.y<5.5)){nb.scared=1;nb.m.scale.y=.85;nb.m.rotation.x=.5;nBuzz++;score+=60;burst(nb.x,2,nb.z,0xb5453a,6,4);say('Buzzed the neighbor. He drops the pellet gun. +60')}}
     if(!play||!near)continue;
-    {const c=t.cur;if(c&&!ld&&!st&&P.y<66&&Math.hypot(P.x-c.x,P.z-c.z)<c.r){if(c.up)P.vy=Math.min(10,P.vy+16*dt);else P.vy=Math.max(-11,P.vy-14*dt);const bit=c.up?1:2;if(!(curTold&bit)){curTold|=bit;say(c.up?'Updraft. Ride it up for free.':'Downdraft. Steer out of it.')}}}
+    {const c=t.cur;if(c&&!ld&&!st&&P.y<66&&Math.hypot(P.x-c.x,P.z-c.z)<c.r){P.lift=c.up?20:-16;const bit=c.up?1:2;if(!(curTold&bit)){curTold|=bit;say(c.up?'Updraft. Point down to hold your height.':'Downdraft. Climb hard to stay up.')}}}
     for(const o of t.obs){const dx=P.x-o.x,dz=P.z-o.z;
       if(o.k===2){if(!god&&!P.stuck&&P.treeT<=0&&dx*dx+dz*dz+(P.y-o.y)*(P.y-o.y)<(o.r+.7)*(o.r+.7)){P.stuck={t:2.4,o};P.energy=Math.max(0,P.energy-3);burst(o.x,o.y,o.z,0x5f8f45,10,6);say('Tangled in the branches. The flock circles while you wriggle free.')}}
       else if(ld){if(!ld.ride&&(o.bot||0)<2&&Math.abs(dx)<o.rx+1.2&&Math.abs(dz)<o.rz+1.2){if(ld.mode===4){P.x-=fx*.5;P.z-=fz*.5}else{P.h+=Math.PI;P.x+=fx*-1.5;P.z+=fz*-1.5;ld.at=1.5;ld.mode=0}}}
-      else if(P.inv<=0&&!P.stuck&&Math.abs(dx)<o.rx+.8&&Math.abs(dz)<o.rz+.8&&P.y<o.top+.5&&P.y>(o.bot||0)-.6){if(o.k===4){P.vy=P.y>(o.top+o.bot)/2?6:-3;P.x-=fx*3;P.z-=fz*3;hurt(o.n)}else if(o.k===1&&P.y<o.top-2.5){P.x-=fx*4;P.z-=fz*4;P.cruise=0;hurt('a tower')}else{P.vy=8;hurt('a rooftop')}}}}
+      else if(P.inv<=0&&!P.stuck&&Math.abs(dx)<o.rx+.8&&Math.abs(dz)<o.rz+.8&&P.y<o.top+.5&&P.y>(o.bot||0)-.6){if(glance(o,o.k===4?o.n:o.k===1?'a tower':'a rooftop',pvx,pvz)){}else if(o.k===4){P.vy=P.y>(o.top+o.bot)/2?6:-3;P.x-=fx*3;P.z-=fz*3;hurt(o.n)}else if(o.k===1&&P.y<o.top-2.5){P.x-=fx*4;P.z-=fz*4;P.cruise=0;hurt('a tower')}else{P.vy=8;hurt('a rooftop')}}}}
   let shown=0,nextR=null,goal=null;
   for(const c of CR){if(c.got)continue;const dx=c.x-P.x,dz=c.z-P.z,d2=dx*dx+dz*dz;if(!c.ty&&!nextR&&c.z<P.z+15)nextR=c;if(d2>44100){c.pa=undefined;continue}if(c.ty===2&&!goal)goal=c;
-    if(play&&!(ld&&ld.ride)){const a=dx*c.nx+dz*c.nz,dy=c.y-P.y;if(c.pa!==undefined&&a*c.pa<0&&d2+dy*dy<14){c.got=1;chime(c.ty);burst(c.x,c.y,c.z,RCOL[c.ty],10,6);
+    if((play||auto)&&!(ld&&ld.ride)){const a=dx*c.nx+dz*c.nz,dy=c.y-P.y;if(c.pa!==undefined&&a*c.pa<0&&d2+dy*dy<14){c.got=1;chime(c.ty);burst(c.x,c.y,c.z,RCOL[c.ty],10,6);
         if(!c.ty){nMain++;score+=25;P.energy=Math.min(100,P.energy+5)}else if(c.ty===1){const q=QS[c.qi];if(q&&!q.st){q.st=1;say('Side quest. The commuter train is off. Race it to the pink ring.')}nQ1++;score+=15;P.energy=Math.min(100,P.energy+4)}
         else{const q=QS[c.qi];let rb='';if(q&&q.st===1){q.st=3;nRace++;score+=150;rb=' Beat the commuter train. +150.'}nQuest++;score+=250;P.energy=Math.min(100,P.energy+40);if(maxM<10){maxM++;mates++}say((P.kind?'Side quest done. +250.':'Side quest done. A lost goose joins your flock. +250.')+rb+life())}continue}c.pa=a}
     if(shown<32){const m=ringPool[shown++],k=(c===nextR?1+.12*Math.sin(time*6):1)*(c.ty===2?1.25:1);m.visible=true;m.material=ringMats[c.ty];m.position.set(c.x,c.y,c.z);m.rotation.y=Math.atan2(c.nx,c.nz);m.scale.setScalar(k)}}
@@ -487,30 +534,37 @@ function step(dt){time+=dt;P.energy=100;if(god)P.inv=Math.max(P.inv,.5);warns.le
   {let best=null,bd=1e9;for(const q of QS){const d=Math.hypot(P.x-q.V[1][0],P.z-q.V[1][1]);if(d<bd){bd=d;best=q}if(q.st===1&&play){q.s+=30*dt;if(q.s>=q.L){q.s=q.L;q.st=2;say('The commuter train got there first.')}}}
     qcars.forEach((m,j)=>{if(!best||bd>450){m.visible=false;return}const p=qAt(best,best.s-j*19-9.5);m.visible=true;m.position.set(p[0],14,p[1]);m.rotation.y=p[2];
       if(play&&!ld&&!st&&P.inv<=0&&P.y>13.6&&P.y<18.8){const dx=P.x-p[0],dz=P.z-p[1],ux=-Math.sin(p[2]),uz=-Math.cos(p[2]);if(Math.abs(dx*ux+dz*uz)<9.8&&Math.abs(dx*uz-dz*ux)<2.3){P.vy=6;hurt('a commuter train')}}})}
+  {const c=cat;if(play&&ld&&!ld.ride&&!P.kind){ld.ct=(ld.ct||0)+dt;if(!c.on&&ld.ct>10){const a=Math.random()*6.283;c.on=1;c.x=P.x+Math.cos(a)*36;c.z=P.z+Math.sin(a)*36;c.m.visible=true;ld.ct=0;say('A cat has spotted you. Take off before it pounces.')}}
+    if(c.on){const dx=P.x-c.x,dz=P.z-c.z,d=Math.hypot(dx,dz)||1;let v=0;
+      if(c.on===1){if(!play||!ld||ld.ride||P.kind){c.on=2;c.t=4;if(play&&d<16){nCat++;score+=40;say('The cat leaps and misses. +40')}}
+        else{v=d<14?10.5:4.2;c.x+=dx/d*v*dt;c.z+=dz/d*v*dt;c.h=Math.atan2(dx,dz);warns.push([-dx,-dz,1,d]);
+          if(d<1.5&&!god){c.on=2;c.t=4;lives--;burst(P.x,1,P.z,0xf4ead8,8,5);if(lives<=0)endGame(0);else{P.land=null;P.fall=0;P.y=1.6;P.vy=14;P.inv=3;P.spd=0;if(mates>0)mates--;say('A cat pounced. You burst into the air, one life down.')}}}}
+      else{c.t-=dt;v=5;c.x-=dx/d*v*dt;c.z-=dz/d*v*dt;c.h=Math.atan2(-dx,-dz);if(c.t<=0){c.on=0;c.m.visible=false}}
+      const sw=Math.sin(time*(v>6?22:11))*(v?.5:0);c.legs.forEach((l,i)=>l.rotation.x=i%3?sw:-sw);c.tail.rotation.x=.5+Math.sin(time*5)*.3;c.m.position.set(c.x,v>6?Math.abs(Math.sin(time*11))*.25:v<5&&c.on===1?-.12:0,c.z);c.m.rotation.y=c.h}}
   traffic(play,ld,st,pvx,pvz);
   fireT-=dt;if(play&&(keys.KeyF||keys.KeyX||P.fireHold||G.b[7]))fire();$('aim').hidden=!(fp&&P.kind&&play);
   for(const p of shots)if(p.l>0){p.l-=dt;p.m.position.addScaledVector(p.v,dt);if(p.l<=0||p.m.position.y<0){p.l=0;p.m.visible=false}}
   for(const p of pel)if(p.l>0){p.l-=dt;p.m.position.addScaledVector(p.v,dt);if(play&&!ld&&P.inv<=0&&p.m.position.distanceTo(craft.position)<1.5){p.l=0;hurt('a pellet')}if(p.l<=0)p.m.visible=false}
-  if(play&&!ld&&!st&&P.inv<=0)for(const o of QO)if(Math.abs(P.x-o.x)<o.rx+.8&&Math.abs(P.z-o.z)<o.rz+.8&&P.y<o.top+.5&&P.y>o.bot-.6){P.vy=P.y>(o.top+o.bot)/2?5:-3;P.x-=fx*3;P.z-=fz*3;hurt(o.n);break}
+  if(play&&!ld&&!st&&P.inv<=0)for(const o of QO)if(Math.abs(P.x-o.x)<o.rx+.8&&Math.abs(P.z-o.z)<o.rz+.8&&P.y<o.top+.5&&P.y>o.bot-.6){if(glance(o,o.n,pvx,pvz))break;P.vy=P.y>(o.top+o.bot)/2?5:-3;P.x-=fx*3;P.z-=fz*3;hurt(o.n);break}
   for(const p of parts)if(p.l>0){p.l-=dt;p.v.y-=14*dt;p.m.position.addScaledVector(p.v,dt);p.m.scale.setScalar(.3*clamp(p.l*2));if(p.l<=0)p.m.visible=false}
   if(play&&P.energy<15&&!warned){warned=true;say(P.kind?'Battery low. Thread the rings or land to recharge.':'Running low. Thread the rings, grab seeds, or land to rest.')}if(P.energy>40)warned=false;
   ground.position.set(Math.round(P.x/100)*100,0,Math.round(P.z/100)*100);hills.position.set(P.x,0,P.z);
   sun.target.position.set(P.x+fx*25,0,P.z+fz*25);sun.position.copy(sun.target.position).addScaledVector(SD,200);
   for(const c of clouds)if(Math.hypot(c.position.x-P.x,c.position.z-P.z)>450){const a=rnd(0,6.3),d=rnd(250,430);c.position.x=P.x+Math.cos(a)*d;c.position.z=P.z+Math.sin(a)*d}
-  cH+=(P.h-cH)*(1-Math.exp(-3.5*dt));const bx=Math.sin(cH),bz=Math.cos(cH);if(fp){craft.updateMatrixWorld(true);const pt=cam.aspect<1;cam.position.set(0,P.kind?.9:.78,P.kind?(pt?2.4:.6):(pt?-.4:-1)).applyMatrix4(craft.matrixWorld);cam.quaternion.slerp(craft.quaternion,1-Math.exp(-12*dt))}
+  cH+=(P.h-cH)*(1-Math.exp(-5*dt));const bx=Math.sin(cH),bz=Math.cos(cH);if(fp){craft.updateMatrixWorld(true);const pt=cam.aspect<1;cam.position.set(0,P.kind?.9:.78,P.kind?(pt?2.4:.6):(pt?-.4:-1)).applyMatrix4(craft.matrixWorld);cam.quaternion.slerp(craft.quaternion,1-Math.exp(-12*dt))}
   else{const ak=clamp((P.y-3)/40);cD+=((ld?6:8+20*ak)-cD)*Math.min(1,dt*2);cam.position.x=P.x+bx*cD;cam.position.z=P.z+bz*cD;cam.position.y+=(P.y+(ld?2:2.2+13*ak)-cam.position.y)*(1-Math.exp(-4*dt));cam.lookAt(P.x-bx*(6+10*ak),P.y-.3-1.5*ak,P.z-bz*(6+10*ak))}
   {const tf=(cam.aspect<1?56:42)+(fp?18:22*clamp((P.y-3)/40));if(Math.abs(tf-cam.fov)>.05){cam.fov+=(tf-cam.fov)*Math.min(1,dt*3);cam.updateProjectionMatrix()}}
   sky.position.copy(cam.position);
   precip(dt,gust,pvx,pvz);if(wind&&soundOn)wind.gain.value=.04+.1*Math.max(W.rain,W.sleet);
-  $('dot').style.left=(prog*100).toFixed(1)+'%';$('wx').textContent=W.label+' · '+Math.round((1-prog)*MILES).toLocaleString()+' mi to go · speed '+Math.round(P.spd);
-  $('en').style.width=(lives/9*100).toFixed(0)+'%';$('en').style.background=lives>3?'#4ade80':lives>1?'#fbbf24':'#f87171';$('meter').className='meter batt';$('enl').textContent=god?'Fly-through':'Lives '+lives;$('tally').textContent=score.toLocaleString()+' pts · '+(P.kind?'':(mates===1?'1 goose':mates+' geese')+' · ')+knocked+' knocked down';
+  $('dot').style.left=(prog*100).toFixed(1)+'%';$('wx').textContent=W.label+' · '+Math.round((1-prog)*MILES).toLocaleString()+' mi to go · speed '+Math.round(auto?AP.v:P.spd)+(play?' · time '+clock(raceT):'');if(play)raceT+=dt;
+  $('en').style.width=(lives/9*100).toFixed(0)+'%';$('en').style.background=lives>3?'#4ade80':lives>1?'#fbbf24':'#f87171';$('meter').className='meter batt';$('enl').textContent=god?'Demo flight':'Lives '+lives;$('tally').textContent=score.toLocaleString()+' pts · '+(P.kind?'':(mates===1?'1 goose':mates+' geese')+' · ')+knocked+' knocked down';
   {const els=$('warn').children,R=Math.min(innerWidth,innerHeight)*.36,cx=Math.cos(cH),sx=Math.sin(cH);warns.sort((a,b)=>a[3]-b[3]);
     for(let i=0;i<4;i++){const w=play?warns[i]:null,e=els[i];if(!w){e.style.display='none';continue}const f=-w[0]*sx-w[1]*cx,rt=w[0]*cx-w[1]*sx,a=Math.atan2(rt,f);
       e.style.display='block';e.style.borderBottomColor=w[2]?'#ff4a3a':'#ffb020';e.style.opacity=(.65+.35*Math.sin(time*12)).toFixed(2);e.style.transform='translate('+(Math.sin(a)*R).toFixed(0)+'px,'+(-Math.cos(a)*R).toFixed(0)+'px) rotate('+a.toFixed(2)+'rad)'}}
   if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').style.opacity=0}
   if(play&&-P.z>=LEN)endGame(1)}
 cam.position.set(0,P.y+8,17);let last=performance.now();
-function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!document.hidden)step(dt);R.render(scene,cam);requestAnimationFrame(frame)}
+function frame(now){const dt=Math.max(.002,Math.min(.05,(now-last)/1000));last=now;if(!document.hidden)step(dt);R.render(scene,cam);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 }
 </script>
