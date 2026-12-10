@@ -133,7 +133,11 @@ var css=''+
 '#ohc .hd .bx{width:34px;height:34px;margin-right:4px;border:0;border-radius:50%;background:rgba(251,251,251,.92);font-size:16px;line-height:1;color:#2b2e33;cursor:pointer}#ohc .hd .bx:hover{background:#e6ecf4}'+
 '#ohc .brain{display:none;flex:1;min-height:0;border:0;width:100%;background:#08090a}'+
 '#ohc#ohc.big{left:2.5vw;right:2.5vw;top:2.5vh;bottom:2.5vh;width:auto;height:auto;max-height:none;transform-origin:bottom right;transition:opacity .2s,transform .2s,left .45s cubic-bezier(.2,.8,.2,1),top .45s cubic-bezier(.2,.8,.2,1)}'+
-'#ohc#ohc.big .brain{display:block}#ohc#ohc.big .log,#ohc#ohc.big .chips,#ohc#ohc.big form{display:none}#ohc#ohc.big .hd{top:10px;right:12px}'+
+'#ohc#ohc.big .brain{display:block}#ohc#ohc.big .hd{top:10px;right:12px}'+
+'#ohc#ohc.big{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:minmax(0,1fr) auto auto}'+
+'#ohc#ohc.big .brain{grid-column:1;grid-row:1/4;height:100%}#ohc#ohc.big .log{grid-column:2;grid-row:1;border-left:1px solid var(--ohc-line,rgba(43,46,51,.12));padding-top:56px}#ohc#ohc.big .chips{grid-column:2;grid-row:2;border-left:1px solid var(--ohc-line,rgba(43,46,51,.12));flex-wrap:wrap;overflow:visible}#ohc#ohc.big form{grid-column:2;grid-row:3;border-left:1px solid var(--ohc-line,rgba(43,46,51,.12))!important}'+
+'#ohc#ohc.big .grip{left:calc(100% - 340px);right:90px;height:46px}#ohc#ohc.big .grip::before{top:12px}'+
+'@media (max-width:760px){#ohc#ohc.big{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,32%) auto auto}#ohc#ohc.big .brain{grid-row:1}#ohc#ohc.big .log,#ohc#ohc.big .chips,#ohc#ohc.big form{grid-column:1;border-left:0!important}#ohc#ohc.big .log{grid-row:2;padding-top:10px;border-top:1px solid var(--ohc-line)}#ohc#ohc.big .chips{grid-row:3;flex-wrap:nowrap;overflow-x:auto}#ohc#ohc.big form{grid-row:4}#ohc#ohc.big .grip{left:0;right:90px;height:16px}#ohc#ohc.big .grip::before{top:5px}}'+
 '@media (max-width:560px){#ohc{right:8px;left:8px;width:auto;bottom:8px;height:min(78vh,620px)}#ohc#ohc.big{left:8px;right:8px;top:8px;bottom:8px;height:auto}#ohc-btn{width:56px;height:56px}#ohc-btn .ohc-logo{width:36px}}'+
 '#ohc .grip{position:absolute;top:0;left:0;right:90px;height:34px;z-index:2;cursor:grab;touch-action:none}#ohc .grip::before{content:"";position:absolute;left:50%;top:9px;width:38px;height:5px;margin-left:-19px;border-radius:9px;background:rgba(43,46,51,.18);transition:background .2s}#ohc .grip:hover::before{background:rgba(43,46,51,.38)}#ohc.drag .grip{cursor:grabbing}#ohc.drag{transition:none!important;user-select:none}#ohc.drag .brain{pointer-events:none}'+
 '#ohc{translate:var(--ohx,0px) var(--ohy,0px)}'+
@@ -218,7 +222,7 @@ function greet(){
  n.addEventListener('click',function(){done();say({t:'No'},'u');var j=NOPE[Math.floor(Math.random()*NOPE.length)];think(pause(j),function(){say({t:j,fun:true});think(700,function(){say({t:'How can I help you?'});setChips(SUGG.slice(0,4).concat(['Actually, show me the picture']))})})});
  });
 }
-function brainOn(){if(!box.classList.contains('open'))open();if(!brainF.src)brainF.src='brain.html';unplace();box.classList.add('big');bx.textContent='⤡';bx.title='Back to the chat';bx.setAttribute('aria-label','Back to the chat');setTimeout(function(){try{brainF.focus()}catch(e){}},300)}
+function brainOn(){if(!box.classList.contains('open'))open();if(!brainF.src)brainF.src='brain.html';unplace();box.classList.add('big');bx.textContent='⤡';bx.title='Back to the chat';bx.setAttribute('aria-label','Back to the chat');setTimeout(function(){log.scrollTop=log.scrollHeight},500)}
 function brainOff(){unplace();box.classList.remove('big');bx.textContent='⤢';bx.title='Show the site brain';bx.setAttribute('aria-label','Show the site brain');setTimeout(function(){input.focus()},60)}
 function open(){box.classList.add('open');btn.setAttribute('aria-expanded','true');load();setTimeout(function(){input.focus()},60)}
 function close(){box.classList.remove('open');box.classList.remove('big');bx.textContent='⤢';btn.setAttribute('aria-expanded','false');btn.focus()}

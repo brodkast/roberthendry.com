@@ -70,19 +70,29 @@ h1{font-size:30px;line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:60
 .idx li button{border:0;background:none;padding:2px 0;cursor:pointer;color:var(--mute);font-size:14px}
 .idx li button:hover,.idx li button.cur{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .foot{margin-top:auto;color:var(--mute);font-size:13px}
-@media(min-width:901px){.app{height:100svh}}
-@media(max-width:900px){.main{grid-template-columns:1fr}.stage{min-height:clamp(340px,92vw,560px)}.panel{border-left:0;border-top:1px solid var(--rule);padding-inline:max(5vw,16px)}.hint{display:none}h1{font-size:26px}}
+@media(min-width:641px){.app{height:100svh}}
+@media(max-width:640px){.main.main.main{grid-template-columns:1fr}.main.main>.panel{order:0;border-right:0}.main.main>.panel>*{opacity:1;transform:none}.panel>*{width:auto!important;margin-inline:0!important}.ptog{display:none}.stage{min-height:clamp(340px,92vw,560px)}.panel{border-left:0;border-top:1px solid var(--rule);padding-inline:max(5vw,16px)}.hint{display:none}h1{font-size:26px}}
 .detail .hint2{margin:6px 0 0;font-size:13px;color:var(--mute)}
 .pv{position:fixed;inset:0;z-index:50;perspective:1600px;display:flex;padding:12px;background:color-mix(in srgb,var(--bg) 70%,transparent);opacity:0;transition:opacity .45s}
 .pv.in{opacity:1}
 .pv[hidden]{display:none!important}
 .pv-card{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--bg);border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.6);transform:translateZ(-900px) rotateY(-68deg) rotateX(18deg) scale(.08);transition:transform .85s cubic-bezier(.2,.8,.2,1)}
 .pv.in .pv-card{transform:none}
-.pv-bar{display:flex;align-items:center;gap:12px;padding:8px 96px 8px 10px;border-bottom:1px solid var(--rule)}
+.pv-bar{display:flex;align-items:center;gap:12px;padding:8px 10px;border-bottom:1px solid var(--rule)}
 .pv-bar b{flex:1;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pv-bar a{font-size:13px;color:var(--mute);white-space:nowrap}
 .pv-card iframe{flex:1;width:100%;border:0;background:#fff}
 @media(prefers-reduced-motion:reduce){.pv,.pv-card{transition:none}}
+.main{grid-template-columns:0px minmax(0,1fr);transition:grid-template-columns .65s cubic-bezier(.2,.8,.2,1)}
+.main.po{grid-template-columns:330px minmax(0,1fr)}
+.main>.panel{order:-1;border-left:0;border-right:1px solid var(--rule);overflow:hidden auto;padding:20px 0 28px}
+.main>.panel>*{width:286px;margin-inline:22px;opacity:0;transform:translateX(-24px);transition:opacity .4s,transform .55s cubic-bezier(.2,.8,.2,1)}
+.main.po>.panel>*{opacity:1;transform:none;transition-delay:.18s}
+.main:not(.po)>.panel{border-right-color:transparent}
+.stagewrap{position:relative}
+.ptog{position:absolute;left:10px;top:10px;z-index:3;border:1px solid var(--rule);background:var(--soft);color:var(--ink);border-radius:999px;padding:6px 13px;font-size:13px;cursor:pointer;min-height:32px;box-shadow:0 2px 8px -4px rgba(0,0,0,.25)}
+.ptog:hover{border-color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.main,.main>.panel>*{transition:none}}
 </style>
 <div class="app">
   <header class="top">
@@ -90,11 +100,11 @@ h1{font-size:30px;line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:60
     <nav class="chips" id="chips" aria-label="Quadrants"></nav>
   </header>
   <div class="main">
-    <section class="stagewrap">
+    <section class="stagewrap"><button class="ptog" id="ptog" type="button" aria-expanded="false" aria-controls="panel">Details ›</button>
       <div class="stage" id="stage" data-hairline role="img" aria-label="Isometric mind map with four quadrants around a central node"><div class="labels" id="labels"></div></div>
       <div class="readout"><span id="ro">rest</span><span class="hint">drag to orbit or tilt · scroll to zoom · click a node · 1–6 jump · 0 or Esc overview · T tour</span></div>
     </section>
-    <aside class="panel">
+    <aside class="panel" id="panel">
       <div class="detail" id="detail" aria-live="polite"></div>
       <div class="row"><button class="tourbtn" id="tour" aria-pressed="true">Touring</button><button class="chip" id="ov">Overview</button></div>
       <div class="idx" id="idx"></div>
@@ -333,7 +343,7 @@ function aim(snap) {
   if (focusQ) { const want = (Math.atan2(focusQ.cx, focusQ.cy) * 180) / Math.PI + 24; cam.az.t = cam.az.x + wrap(want - cam.az.x); }
 }
 function focus(q) { focusQ = q; QUADS.forEach((o) => { o.open.t = o === q ? 1 : 0; o.raise.t = o === q ? 1 : 0; }); aim(false); syncChips(); wake(); }
-function select(n) { selN = n; if (n && n.q && focusQ !== n.q) focus(n.q); if (n && n.kind === "skill" && focusQ) focus(null); showDetail(n || focusQ?.hub || null); wake(); }
+function select(n) { if (n && !panelSeen) setPanel(true); selN = n; if (n && n.q && focusQ !== n.q) focus(n.q); if (n && n.kind === "skill" && focusQ) focus(null); showDetail(n || focusQ?.hub || null); wake(); }
 function overview() { focus(null); select(null); }
 
 const caseOf = (n) => n.kind === "topic" ? n.parent : n;
@@ -549,10 +559,17 @@ QUADS.forEach((q) => { steps.push(["q", q, 1800]); TOUR[q.id].forEach((k) => ste
 TOUR_SKILLS.forEach((k) => steps.push(["n", byId["skill." + k], 2400]));
 const tour = { on: true, i: 0, until: 0 };
 const tourBtn = document.getElementById("tour");
+/* the worded details live in a collapsible left panel; it slides out the first time the tour starts or something is clicked */
+const mainEl = document.querySelector(".main"), ptog = document.getElementById("ptog");
+let panelSeen = false;
+function setPanel(on) { panelSeen = true; mainEl.classList.toggle("po", on); ptog.setAttribute("aria-expanded", on); ptog.textContent = on ? "‹ Hide details" : "Details ›"; }
+ptog.addEventListener("click", () => setPanel(!mainEl.classList.contains("po")));
+setTimeout(() => { if (!panelSeen && tour.on) setPanel(true); }, 900);
+
 function runStep(s) { if (s[0] === "ov") overview(); else if (s[0] === "q") { focus(s[1]); select(s[1].hub); } else select(s[1]); setRead(); }
 function tourTick(now) { if (!tour.on || now < tour.until) return; tour.i = (tour.i + 1) % steps.length; runStep(steps[tour.i]); tour.until = now + steps[tour.i][2]; }
 function stopTour() { if (!tour.on) return; tour.on = false; tourBtn.setAttribute("aria-pressed", "false"); tourBtn.textContent = "Play tour"; }
-function startTour() { tour.on = true; tour.i = -1; tour.until = 0; tourBtn.setAttribute("aria-pressed", "true"); tourBtn.textContent = "Touring"; hoverN = null; wake(); }
+function startTour() { if (!panelSeen) setPanel(true); tour.on = true; tour.i = -1; tour.until = 0; tourBtn.setAttribute("aria-pressed", "true"); tourBtn.textContent = "Touring"; hoverN = null; wake(); }
 tourBtn.addEventListener("click", () => (tour.on ? stopTour() : startTour()));
 addEventListener("keydown", (e) => {
   const q = QUADS.find((o) => o.key === e.key);
