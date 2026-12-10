@@ -135,6 +135,30 @@ var css=''+
 '#ohc#ohc.big{left:2.5vw;right:2.5vw;top:2.5vh;bottom:2.5vh;width:auto;height:auto;max-height:none;transform-origin:bottom right;transition:opacity .2s,transform .2s,left .45s cubic-bezier(.2,.8,.2,1),top .45s cubic-bezier(.2,.8,.2,1)}'+
 '#ohc#ohc.big .brain{display:block}#ohc#ohc.big .log,#ohc#ohc.big .chips,#ohc#ohc.big form{display:none}#ohc#ohc.big .hd{top:10px;right:12px}'+
 '@media (max-width:560px){#ohc{right:8px;left:8px;width:auto;bottom:8px;height:min(78vh,620px)}#ohc#ohc.big{left:8px;right:8px;top:8px;bottom:8px;height:auto}#ohc-btn{width:56px;height:56px}#ohc-btn .ohc-logo{width:36px}}'+
+'#ohc .grip{position:absolute;top:0;left:0;right:90px;height:34px;z-index:2;cursor:grab;touch-action:none}#ohc .grip::before{content:"";position:absolute;left:50%;top:9px;width:38px;height:5px;margin-left:-19px;border-radius:9px;background:rgba(43,46,51,.18);transition:background .2s}#ohc .grip:hover::before{background:rgba(43,46,51,.38)}#ohc.drag .grip{cursor:grabbing}#ohc.drag{transition:none!important;user-select:none}#ohc.drag .brain{pointer-events:none}'+
+'#ohc{translate:var(--ohx,0px) var(--ohy,0px)}'+
+'#ohc .think{display:flex;align-items:center;gap:8px}#ohc .think em{font-style:normal;font-size:12px;color:#8a8e95;transition:opacity .25s}'+
+'html{--ohc-me:#33619b;--ohc-me-ink:#fff;--ohc-bot:#eef0f3;--ohc-bot-ink:#2b2e33;--ohc-fun:#f6e3ee;--ohc-bg:#fbfbfb;--ohc-line:rgba(43,46,51,.12);--ohc-acc:#2b2e33}'+
+'html[data-theme="couture"]{--ohc-me:#0d0d0d;--ohc-me-ink:#f6f2ea;--ohc-bot:#ebe4d6;--ohc-bot-ink:#0d0d0d;--ohc-fun:#efe3d0;--ohc-bg:#f6f2ea;--ohc-line:rgba(13,13,13,.12);--ohc-acc:#0d0d0d}'+
+'html[data-theme="stark"]{--ohc-me:#b53f8e;--ohc-me-ink:#fff;--ohc-bot:#f0f0f0;--ohc-bot-ink:#000;--ohc-fun:#fbe8f3;--ohc-bg:#fff;--ohc-line:rgba(0,0,0,.1);--ohc-acc:#000}'+
+'html #ohc#ohc{background:var(--ohc-bg)!important;border:1px solid var(--ohc-line)!important;border-radius:26px!important;box-shadow:0 30px 70px -24px rgba(20,22,26,.42),0 4px 14px -6px rgba(20,22,26,.12)!important}'+
+'html #ohc#ohc .log{padding-top:38px;gap:4px}'+
+'html #ohc#ohc .m{max-width:80%;padding:9px 14px!important;border:0!important;border-radius:20px!important;font-size:15px;line-height:1.42;box-shadow:none!important;margin-top:4px}'+
+'html #ohc#ohc .m.u{background:var(--ohc-me)!important;color:var(--ohc-me-ink)!important;border-bottom-right-radius:6px!important}'+
+'html #ohc#ohc .m.b{background:var(--ohc-bot)!important;color:var(--ohc-bot-ink)!important;border-bottom-left-radius:6px!important}'+
+'html #ohc#ohc .m.b.fun{background:var(--ohc-fun)!important}'+
+'html #ohc#ohc .m.u a{color:inherit!important}'+
+'html #ohc#ohc .lk a,html #ohc#ohc .chips button,html #ohc#ohc .yn button{border:1px solid var(--ohc-line)!important;border-radius:999px!important;background:var(--ohc-bg)!important;color:var(--ohc-acc)!important;text-transform:none!important;letter-spacing:0!important;font-size:13px!important;padding:7px 13px!important;box-shadow:0 1px 3px rgba(0,0,0,.06)}'+
+'html #ohc#ohc .lk a:hover,html #ohc#ohc .chips button:hover,html #ohc#ohc .yn button:hover{background:var(--ohc-bot)!important;color:var(--ohc-acc)!important}'+
+'html #ohc#ohc .yn button.y{background:var(--ohc-me)!important;color:var(--ohc-me-ink)!important;border-color:transparent!important}'+
+'html #ohc#ohc form{border-top:1px solid var(--ohc-line)!important;background:var(--ohc-bg)!important;padding:10px 12px 12px}'+
+'html #ohc#ohc input{border:1px solid var(--ohc-line)!important;border-radius:999px!important;background:#fff!important;padding:10px 16px}'+
+'html #ohc#ohc form button{border-radius:999px!important;background:var(--ohc-me)!important;color:var(--ohc-me-ink)!important;padding:0 18px;text-transform:none!important;letter-spacing:.02em!important;font-size:13px!important}'+
+'html #ohc#ohc .hd .x,html #ohc#ohc .hd .bx{border-radius:50%!important;background:var(--ohc-bot)!important;color:var(--ohc-bot-ink)!important}'+
+'html #ohc#ohc .hd .x:hover,html #ohc#ohc .hd .bx:hover{filter:brightness(.94)}'+
+'html #ohc#ohc input:focus-visible{outline:0!important;border-color:var(--ohc-me)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--ohc-me) 22%,transparent)}'+
+'html #ohc#ohc .src{letter-spacing:.04em!important;text-transform:none!important;font-weight:600!important;opacity:.75}'+
+'html #ohc#ohc .dots i{background:currentColor;opacity:.35}'+
 '@media (prefers-reduced-motion:reduce){#ohc,#ohc-btn{transition:none}#ohc .log{scroll-behavior:auto}#ohc .dots i{animation:none;opacity:.6}}'+
 '@media print{#ohc,#ohc-btn{display:none}}';
 
@@ -146,6 +170,7 @@ function build(){
  btn.innerHTML='<svg class="ohc-logo" viewBox="0 30 102 42" aria-hidden="true" focusable="false"><g fill="#fff"><text x="44" y="64" text-anchor="middle" font-family="Jost, Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="60" letter-spacing="-1">oh</text><g transform="rotate(12 85 60)"><path d="M79.8 16 Q79.6 11 85 11 Q90.4 11 90.2 16 L87.1 50 Q86.8 52.6 85 52.6 Q83.2 52.6 82.9 50 Z"/><circle cx="85" cy="60" r="5.5"/></g></g></svg>';
  btn.setAttribute('aria-label','Ask the site a question');
  box=el('div');box.id='ohc';box.setAttribute('role','dialog');box.setAttribute('aria-label','Ask the site');
+ var grip=el('div','grip');grip.title='Drag to move';grip.setAttribute('aria-hidden','true');
  var hd=el('div','hd');
  bx=el('button','bx','⤢');bx.type='button';bx.title='Show the site brain';bx.setAttribute('aria-label','Show the site brain');hd.appendChild(bx);
  var x=el('button','x','×');x.type='button';x.setAttribute('aria-label','Close');hd.appendChild(x);
@@ -154,24 +179,47 @@ function build(){
  chips=el('div','chips');
  var f=el('form');input=el('input');input.type='text';input.placeholder='Ask about Oscar’s work…';input.setAttribute('aria-label','Your question');input.maxLength=300;input.autocomplete='off';
  var go=el('button',null,'Ask');go.type='submit';f.appendChild(input);f.appendChild(go);
- box.appendChild(hd);box.appendChild(brainF);box.appendChild(log);box.appendChild(chips);box.appendChild(f);
+ box.appendChild(grip);box.appendChild(hd);box.appendChild(brainF);box.appendChild(log);box.appendChild(chips);box.appendChild(f);
  document.body.appendChild(btn);document.body.appendChild(box);
  btn.addEventListener('click',open);x.addEventListener('click',function(){if(box.classList.contains('big'))brainOff();else close()});bx.addEventListener('click',function(){box.classList.contains('big')?brainOff():brainOn()});
  box.addEventListener('keydown',function(e){if(e.key==='Escape'){if(box.classList.contains('big'))brainOff();else close()}});
  f.addEventListener('submit',function(e){e.preventDefault();var q=input.value.trim();if(!q)return;input.value='';ask(q)});
+ drag(grip);
  greet();
 }
+
+/* drag the whole window by its top edge; it stays on screen */
+var ox=0,oy=0;
+function place(x,y){var r=box.getBoundingClientRect(),bx0=r.left-ox,by0=r.top-oy,W=innerWidth,H=innerHeight,m=40;
+ x=Math.min(Math.max(x,-bx0),Math.max(-bx0,W-bx0-r.width));y=Math.min(Math.max(y,-by0),Math.max(-by0,H-by0-r.height));
+ ox=x;oy=y;box.style.setProperty('--ohx',x+'px');box.style.setProperty('--ohy',y+'px')}
+function unplace(){ox=oy=0;box.style.removeProperty('--ohx');box.style.removeProperty('--ohy')}
+function drag(h){var sx,sy,bx1,by1,id=null;
+ h.addEventListener('pointerdown',function(e){if(e.button)return;id=e.pointerId;sx=e.clientX;sy=e.clientY;bx1=ox;by1=oy;h.setPointerCapture(id);box.classList.add('drag');e.preventDefault()});
+ h.addEventListener('pointermove',function(e){if(e.pointerId!==id)return;place(bx1+e.clientX-sx,by1+e.clientY-sy)});
+ function end(e){if(e.pointerId!==id)return;id=null;box.classList.remove('drag')}
+ h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);
+ h.addEventListener('dblclick',unplace);
+ addEventListener('resize',function(){if(ox||oy)place(ox,oy)})}
+/* thinking: a short, varied pause with what the robot is "doing" */
+var STEPS=['Reading the case studies','Weighing the passages','Checking the details','Writing'];
+function think(ms,cb){var t=el('div','m b think');t.innerHTML='<span class="dots" aria-label="Thinking"><i></i><i></i><i></i></span><em></em>';log.appendChild(t);log.scrollTop=log.scrollHeight;
+ var em=t.querySelector('em'),i=0,n=ms>1400?STEPS.length:1;function step(){if(i<n){em.textContent=n>1?STEPS[i]+'…':'';i++}}
+ step();var iv=setInterval(step,ms/n);setTimeout(function(){clearInterval(iv);t.remove();cb()},ms)}
+function pause(text){var w=(text||'').split(/\s+/).length;return 650+Math.min(1700,w*22)+Math.random()*450}
 var NOPE=['No? Fair. I’ll put my big 3D brain back in its jar, where it hums quietly to itself.','No worries. The brain will just sit here, glowing, pretending it isn’t hurt.','Understood. I’ll fold the whole website back up into a sensible, flat, two-dimensional shape.'];
 function greet(){
- var m=say({t:'Hi, I’m a robot here to help you. I think of this website a little differently. Can I show you?'});
+ setChips([]);
+ think(900,function(){
+ var m=say({t:'Hi, I’m a robot here. I think of this website a little differently. I can answer any question about Oscar, or I can show you a pretty picture. Want to see the picture?'});
  var w=el('div','yn'),y=el('button','y','Yes'),n=el('button','n','No');y.type=n.type='button';w.appendChild(y);w.appendChild(n);m.appendChild(w);
  function done(){y.disabled=n.disabled=true}
- y.addEventListener('click',function(){done();say({t:'Yes'},'u');say({t:'Here’s how I see it: every case study, the ideas inside it, and the skill files behind the work, all wired together. Click a case study, then click it again to open it.'});brainOn()});
- n.addEventListener('click',function(){done();say({t:'No'},'u');say({t:NOPE[Math.floor(Math.random()*NOPE.length)],fun:true});setTimeout(function(){say({t:'Well, what can I help you with?'});setChips(SUGG.slice(0,4).concat(['Actually, show me the brain']))},500)});
- setChips([]);
+ y.addEventListener('click',function(){done();say({t:'Yes'},'u');think(800,function(){say({t:'Here it is: every case study, the ideas inside it, and the skill files behind the work, all wired together. Click a case study, then click it again to open it.'});setTimeout(brainOn,500)})});
+ n.addEventListener('click',function(){done();say({t:'No'},'u');var j=NOPE[Math.floor(Math.random()*NOPE.length)];think(pause(j),function(){say({t:j,fun:true});think(700,function(){say({t:'How can I help you?'});setChips(SUGG.slice(0,4).concat(['Actually, show me the picture']))})})});
+ });
 }
-function brainOn(){if(!box.classList.contains('open'))open();if(!brainF.src)brainF.src='brain.html';box.classList.add('big');bx.textContent='⤡';bx.title='Back to the chat';bx.setAttribute('aria-label','Back to the chat');setTimeout(function(){try{brainF.focus()}catch(e){}},300)}
-function brainOff(){box.classList.remove('big');bx.textContent='⤢';bx.title='Show the site brain';bx.setAttribute('aria-label','Show the site brain');setTimeout(function(){input.focus()},60)}
+function brainOn(){if(!box.classList.contains('open'))open();if(!brainF.src)brainF.src='brain.html';unplace();box.classList.add('big');bx.textContent='⤡';bx.title='Back to the chat';bx.setAttribute('aria-label','Back to the chat');setTimeout(function(){try{brainF.focus()}catch(e){}},300)}
+function brainOff(){unplace();box.classList.remove('big');bx.textContent='⤢';bx.title='Show the site brain';bx.setAttribute('aria-label','Show the site brain');setTimeout(function(){input.focus()},60)}
 function open(){box.classList.add('open');btn.setAttribute('aria-expanded','true');load();setTimeout(function(){input.focus()},60)}
 function close(){box.classList.remove('open');box.classList.remove('big');bx.textContent='⤢';btn.setAttribute('aria-expanded','false');btn.focus()}
 function setChips(list){chips.innerHTML='';(list||[]).forEach(function(q){var b=el('button',null,q);b.type='button';b.addEventListener('click',function(){ask(q)});chips.appendChild(b)})}
@@ -181,12 +229,11 @@ function say(a,who){
  if(a.links&&a.links.length){var w=el('div','lk');a.links.forEach(function(k){var l=el('a',null,k[0]);l.href=k[1];if(/^https?:/.test(k[1])){l.target='_blank';l.rel='noopener'}w.appendChild(l)});m.appendChild(w)}
  log.appendChild(m);log.scrollTop=log.scrollHeight;return m}
 function ask(q){
- if(/\b(brain|map|show me)\b/i.test(q)&&/brain|map/i.test(q)){say({t:q},'u');say({t:'Opening the site brain.'});brainOn();return}
+ if(/\b(brain|map|picture|show me)\b/i.test(q)&&/brain|map|picture/i.test(q)){say({t:q},'u');say({t:'Opening the site brain.'});brainOn();return}
  say({t:q},'u');setChips([]);
- var typing=el('div','m b');typing.innerHTML='<span class="dots" aria-label="Thinking"><i></i><i></i><i></i></span>';log.appendChild(typing);log.scrollTop=log.scrollHeight;
- var it=intent(q);
+ var it=intent(q),t0=Date.now();
  (it?Promise.resolve(it):load().then(function(){return answer(q)})).catch(function(){return {t:'I tripped over my own index. Try again in a moment?',fun:true}})
- .then(function(a){setTimeout(function(){typing.remove();say(a);setChips(a.chips||(a.fun?SUGG.slice(1,4):[]));log.scrollTop=log.scrollHeight},350)})}
+ .then(function(a){var ms=Math.max(500,pause(a.t)+(it?0:500)-(Date.now()-t0));think(ms,function(){say(a);setChips(a.chips||(a.fun?SUGG.slice(1,4):[]));log.scrollTop=log.scrollHeight})})}
 function label(c){if(c.h&&c.h.indexOf(c.p+': ')===0)return c.p+' · '+c.h.slice(c.p.length+2);return c.p+(c.h&&c.h.indexOf(c.p)!==0&&c.h!==c.p&&!/^Case study:/.test(c.h)?' · '+c.h:'')}
 function answer(q){
  var r=search(q),res=r.res;
