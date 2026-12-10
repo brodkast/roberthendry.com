@@ -81,15 +81,38 @@
         presses.push({x:e.clientX,y:e.clientY,t:performance.now(),disabled:dead});if(presses.length>24)presses.shift();
         var nm=hit&&(hit.getAttribute('aria-label')||hit.textContent||'').replace(/\s+/g,' ').trim();
         target=nm?nm.slice(0,24).toUpperCase():(dead?'EMPTY SPACE':null)},{passive:true});
+      /* what the pointer is over: the element's kind, and a short description when it is an animation */
+      var KIND={H1:'H1',H2:'H2',H3:'H3',H4:'H4',H5:'H5',H6:'H6',P:'PARAGRAPH',A:'LINK',BUTTON:'BUTTON',IMG:'IMAGE',PICTURE:'IMAGE',LI:'LIST ITEM',UL:'LIST',OL:'LIST',FIGURE:'FIGURE',FIGCAPTION:'CAPTION',SVG:'SVG',CANVAS:'CANVAS',VIDEO:'VIDEO',IFRAME:'EMBED',INPUT:'INPUT',TEXTAREA:'TEXT FIELD',SELECT:'SELECT',LABEL:'LABEL',NAV:'NAV',HEADER:'HEADER',FOOTER:'FOOTER',SECTION:'SECTION',ARTICLE:'ARTICLE',MAIN:'MAIN',BLOCKQUOTE:'QUOTE',TABLE:'TABLE',TD:'TABLE CELL',TH:'TABLE HEADER',STRONG:'BOLD',B:'BOLD',EM:'EMPHASIS',I:'ITALIC',SPAN:'SPAN',DIV:'DIV',DETAILS:'DETAILS',SUMMARY:'SUMMARY',FORM:'FORM',CODE:'CODE'};
+      var HL={bricks:'Brick stack: point at a brick and everything on it lifts',heat:'Monitor showing a heat map warming up',keyboard:'Keyboard with keys pressing in turn',loupe:'Magnifier sweeping over a page',mic:'1940s microphone, gently turning',padlock:'Padlock opening and closing',plot:'Chart plotting itself',relay:'Relay passing a signal along',silos:'Five silos rising, then one joining them',sticky:'Sticky notes landing on a board',terminal:'Terminal typing out a reply',tv:'Console TV cycling test patterns through static',brain:'Mind map drifting in 3D'};
+      var ISO={'default':'Placeholder plate, slowly spinning',molecule:'Molecule of parts turning in space',misdoc:'Four green screens merging into one report',coin:'Coin spinning on its edge'};
+      var lastPick=0,tag=null,desc=null;
+      function pick(){
+        var el=document.elementFromPoint(x,y);tag=null;desc=null;if(!el)return;
+        var ANIM='[data-anim-desc],[data-hl],[data-iso],.legacy-show,.rdsplane,.evfig,.vframe,canvas,video';var t=el.closest(ANIM);
+        if(!t){var cs=el.querySelectorAll(ANIM);for(var q=0;q<cs.length&&q<200;q++){var rb=cs[q].getBoundingClientRect();if(rb.width&&x>=rb.left&&x<=rb.right&&y>=rb.top&&y<=rb.bottom){t=cs[q];break}}}
+        if(t){desc=t.getAttribute('data-anim-desc')||(t.hasAttribute('data-hl')?HL[t.getAttribute('data-hl')]||'Line drawing, animated':
+          t.hasAttribute('data-iso')?ISO[t.getAttribute('data-iso')]||'Isometric drawing, turning slowly':
+          t.classList.contains('legacy-show')?'Slideshow of legacy screens, cross-fading':
+          t.classList.contains('rdsplane')?'Component plane tilting into place':
+          t.classList.contains('evfig')?'Sketch that draws itself once':
+          t.classList.contains('vframe')?'Slide that redraws itself as it scrolls in':
+          t.tagName==='VIDEO'?'Video':'Animated drawing')}
+        var SEM='h1,h2,h3,h4,h5,h6,p,a,button,img,li,figcaption,figure,canvas,video,iframe,input,textarea,select,label,blockquote,td,th,summary,code';
+        var e=el.closest(SEM);
+        if(!e){var best=null,ba=1/0,c=el.querySelectorAll(SEM);for(var k=0;k<c.length&&k<600;k++){var b=c[k].getBoundingClientRect();if(b.width&&x>=b.left&&x<=b.right&&y>=b.top&&y<=b.bottom){var ar=b.width*b.height;if(ar<ba){ba=ar;best=c[k]}}}e=best||el}
+        if(e.namespaceURI==='http://www.w3.org/2000/svg')e=e.ownerSVGElement||e;
+        tag=KIND[e.tagName.toUpperCase()]||e.tagName.toUpperCase();
+      }
       function frame(){
         var r=latest,p=r&&r.probabilities,t=performance.now();
         while(presses.length&&t-presses[0].t>8000)presses.shift();
         var score=r?(+r.score||0):0,mood=r&&r.mood||null;
+        if(t-lastPick>120&&inWin){lastPick=t;pick()}
         hud.frame({t:t,x:x,y:y,visible:inWin&&!document.hidden&&mood!=='away',
           reading:{score:score,name:mood||'neutral',lead:mood,
             probs:p?[p.lost||0,p.confused||0,mood==='away'?1:0,(p.frustrated||0)+(p.blocked||0)]:[0,0,0,0],
             alert:score>=.65,instant:r?(+r.fast||0):0},
-          presses:presses,target:target,still:reduce});
+          presses:presses,target:target,tag:tag,desc:desc,still:reduce});
         requestAnimationFrame(frame);
       }
       requestAnimationFrame(frame);
