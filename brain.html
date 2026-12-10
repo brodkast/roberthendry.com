@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Site brain · Oscar Hendry</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, personal: a quiet instrument, not a poster
+   IDEA a perspective model of the portfolio, four plots on a plinth, wired like a circuit
+   PICTURE the hairline map itself, filling the stage; the camera tours it
+   COLOUR hairline's own ramp: plate, hi, edge, mid, lo; no hue
+   TYPE Space Grotesk for names, Plex Mono for the read-out
+   LAYOUT laptop: stage left, index panel right; phone: stage, then panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08090a);--ink:light-dark(#18181b,#d0d6e0);--mute:light-dark(#6e6e76,#7d8089);--rule:light-dark(#e6e6ea,#1b1c20);--soft:light-dark(#f5f5f7,#0f1012)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 'Space Grotesk',system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+.app{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:100svh}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:14px max(3vw,16px,env(safe-area-inset-right,0px)) 12px max(3vw,16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--rule)}
+.brand{margin-right:auto}
+h1{font-size:30px;line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:600}
+.brand p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--rule);background:var(--soft);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;min-height:36px}
+.chip:hover{border-color:var(--mute)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip kbd{font:12px 'IBM Plex Mono',monospace;opacity:.6;margin-left:6px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 330px;min-height:0}
+.stagewrap{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+.stage{position:relative;aspect-ratio:auto;min-height:440px;cursor:grab;touch-action:pan-y}
+.stage.drag{cursor:grabbing}
+.stage>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage svg .dim :where(path,ellipse){stroke:var(--hl-lo)}
+.stage svg .dim .dot{fill:var(--hl-lo)}
+.labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;font-size:13px;line-height:1;white-space:nowrap;color:var(--mute);opacity:0;transition:opacity .35s,color .25s;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 6px var(--bg)}
+.lab.on{opacity:1}
+.lab.on.far{opacity:.35}
+.lab.hub{color:var(--ink);font-weight:600;font-size:14px}
+.lab.core{color:var(--ink);font-weight:600;font-size:15px}
+.lab.lit{color:var(--ink)}
+.lab.topic,.lab.concept{font-size:12px}
+.lab.concept{font-style:italic}
+.lab.skill{font-size:12px;color:#c75fa6;font-weight:600}
+.lab.skill.lit{color:#e07cc0}
+.detail .tops{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.detail .tops button{border:1px solid var(--rule);background:var(--soft);border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
+.detail .open{display:inline-block;margin-top:12px;font-weight:600;color:var(--ink);text-underline-offset:3px}
+.readout{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:10px max(3vw,16px);border-top:1px solid var(--rule);font:13px 'IBM Plex Mono',monospace;color:var(--mute)}
+#ro{color:var(--ink)}
+.panel{border-left:1px solid var(--rule);overflow:auto;padding:20px 22px 28px;display:flex;flex-direction:column;gap:22px}
+.panel>*{flex-shrink:0}
+.detail{min-height:150px}
+.detail .where{margin:0;color:var(--mute);font-size:14px}
+.detail h2{font-size:26px;line-height:1.1;letter-spacing:-.02em;margin:4px 0 10px;font-weight:600}
+.detail .note{margin:0 0 12px;font-size:16px}
+.detail .rel{margin:0;color:var(--mute);font-size:14px}
+.detail .rel button{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--ink)}
+.row{display:flex;gap:8px;align-items:center}
+.tourbtn{border:1px solid var(--ink);background:none;border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px;font-size:14px}
+.tourbtn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.idx{display:grid;gap:16px}
+.idx h3{margin:0 0 4px;font-size:15px;font-weight:600}
+.idx h3 button{border:0;background:none;padding:0;cursor:pointer;font-weight:600}
+.idx ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 12px}
+.idx li button{border:0;background:none;padding:2px 0;cursor:pointer;color:var(--mute);font-size:14px}
+.idx li button:hover,.idx li button.cur{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.foot{margin-top:auto;color:var(--mute);font-size:13px}
+@media(min-width:901px){.app{height:100svh}}
+@media(max-width:900px){.main{grid-template-columns:1fr}.stage{min-height:clamp(340px,92vw,560px)}.panel{border-left:0;border-top:1px solid var(--rule);padding-inline:max(5vw,16px)}.hint{display:none}h1{font-size:26px}}
+.detail .hint2{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.pv{position:fixed;inset:0;z-index:50;perspective:1600px;display:flex;padding:12px;background:color-mix(in srgb,var(--bg) 70%,transparent);opacity:0;transition:opacity .45s}
+.pv.in{opacity:1}
+.pv[hidden]{display:none!important}
+.pv-card{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--bg);border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.6);transform:translateZ(-900px) rotateY(-68deg) rotateX(18deg) scale(.08);transition:transform .85s cubic-bezier(.2,.8,.2,1)}
+.pv.in .pv-card{transform:none}
+.pv-bar{display:flex;align-items:center;gap:12px;padding:8px 96px 8px 10px;border-bottom:1px solid var(--rule)}
+.pv-bar b{flex:1;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-bar a{font-size:13px;color:var(--mute);white-space:nowrap}
+.pv-card iframe{flex:1;width:100%;border:0;background:#fff}
+@media(prefers-reduced-motion:reduce){.pv,.pv-card{transition:none}}
+</style>
+<div class="app">
+  <header class="top">
+    <div class="brand"><h1>Site brain</h1><p>roberthendry.com in 3D: six areas, eighteen case studies, their topics, and the skill files behind them</p></div>
+    <nav class="chips" id="chips" aria-label="Quadrants"></nav>
+  </header>
+  <div class="main">
+    <section class="stagewrap">
+      <div class="stage" id="stage" data-hairline role="img" aria-label="Isometric mind map with four quadrants around a central node"><div class="labels" id="labels"></div></div>
+      <div class="readout"><span id="ro">rest</span><span class="hint">drag to orbit or tilt · scroll to zoom · click a node · 1–6 jump · 0 or Esc overview · T tour</span></div>
+    </section>
+    <aside class="panel">
+      <div class="detail" id="detail" aria-live="polite"></div>
+      <div class="row"><button class="tourbtn" id="tour" aria-pressed="true">Touring</button><button class="chip" id="ov">Overview</button></div>
+      <div class="idx" id="idx"></div>
+      <p class="foot">Pink diamonds above the map are the skill files behind the work; dashed lines show what each one feeds. Each case study opens on roberthendry.com.</p>
+    </aside>
+  </div>
+</div>
+
+
+<div class="pv" id="pv" hidden><div class="pv-card" id="pvCard" role="dialog" aria-label="Case study"><div class="pv-bar"><button class="tourbtn" id="pvBack" type="button">← Back to the brain</button><b id="pvTitle"></b><a id="pvFull" href="#" target="_top">Open as a full page</a></div><iframe id="pvFrame" title="Case study" src="about:blank"></iframe></div></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script>
+{
+/* ---------- motion: hairline's spring and tween, without the kernel ---------- */
+const RM = matchMedia("(prefers-reduced-motion: reduce)");
+const reducedMotion = () => RM.matches;
+const spring = (x, o = {}) => ({ x, v: 0, t: x, k: o.k ?? 100, c: o.c ?? 18 });
+function stepS(sp, dt) {
+  if (reducedMotion()) { sp.x = sp.t; sp.v = 0; return false; }
+  const n = Math.max(1, Math.ceil(dt * 240)), h = dt / n;
+  for (let i = 0; i < n; i++) { const a = -sp.k * (sp.x - sp.t) - sp.c * sp.v; sp.v += a * h; sp.x += sp.v * h; }
+  if (Math.abs(sp.x - sp.t) < 0.005 && Math.abs(sp.v) < 0.005) { sp.x = sp.t; sp.v = 0; return false; }
+  return true;
+}
+const EASE = (p) => { const u = 1 - p; return 1 - u * u * u * u; };
+const tween = (v, dur = 900) => ({ from: v, to: v, t0: -1e9, dur });
+const tval = (tw, now) => tw.from + (tw.to - tw.from) * (reducedMotion() ? 1 : EASE(Math.min(1, Math.max(0, (now - tw.t0) / tw.dur))));
+const tset = (tw, to, now, delay) => { if (tw.to === to) return; tw.from = tval(tw, now); tw.to = to; tw.t0 = now + delay; };
+
+/* ---------- the site, as data: areas, case studies, their long-case-study topics, concepts and skill files ---------- */
+const SITE = ""; window.__ohBrain = 1;
+const AREAS = [
+  { id: "platform", key: "1", name: "Platform Design", blurb: "Whole platforms: the front doors, profiles and learning systems people log into every day.", shape: "cube",
+    concepts: ["Single sign-on", "Role-based navigation", "Unified profile"],
+    cases: [
+      ["unify", "Unify", "Unify Platform Creation: one front door for every CDK product. 90% increase in SSO adoption.", "unify.html", ["Branding and platform thinking", "Going to dealerships", "Site map and flows", "Search to the UX vision"]],
+      ["apollo", "Apollo profile", "Apollo Group User Profile: one profile across the university. 85% profile usage.", "apollo.html", ["Complete once, use it everywhere", "Research foundations", "Instructor and student flows", "Gradual fidelity"]],
+      ["apollo-lp", "Apollo learning platform", "Apollo Group Learning Platform: dozens of tenant schools run on it.", "apollo-platform.html", ["Multi-tenant schools", "Shared course shell", "Tenant branding"]] ] },
+  { id: "ai", key: "2", name: "AI Conversational Design", blurb: "Assistants that talk: in the product, in a salesperson's ear, on a marketing site.", shape: "sphere",
+    concepts: ["Conversation design", "Saying I don't know", "Human in the loop"],
+    cases: [
+      ["aiva-assistant", "AIVA Platform Assistant", "One assistant across the 9 applications of the platform.", "aiva-assistant.html", ["Where AI pays for itself", "Answers that show evidence", "Next best actions", "AI agents"]],
+      ["aiva", "AIVA voice companion", "The voice sales companion: 15 feature areas in the PRD.", "aiva.html", ["The rep's working surface", "Manager loop", "What reviews changed"]],
+      ["sf-chatbot", "Salesforce chatbot", "Salesforce Marketing Chatbot: two jobs, answer or route to the right place.", "salesforce-chatbot.html", ["Junk calls to sales", "Answer or route", "Content ecosystem"]] ] },
+  { id: "research", key: "3", name: "Research & Strategy", blurb: "Research, strategy and AI-assisted UX: measuring, mapping and reframing the work.", shape: "slab",
+    concepts: ["Jobs to be done", "Personas", "Service blueprints"],
+    cases: [
+      ["uxm", "UX Measurement", "UX Measurement and Reporting for Executives: one method, three workflows, 51–84% less modeled time.", "ux-measurement.html", ["Keystroke-Level Model", "Cognitive load score", "Dealer NPS themes", "Targets with evidence"]],
+      ["genui", "Generative UI", "Interfaces that reshape themselves for 11 roles, with one assistant.", "aiva-nav.html", ["The work comes to you", "Three levels of trust", "Six usability patterns", "Old habits still work"]],
+      ["sf-journey", "Salesforce journeys", "Salesforce prospect and customer ecosystem: 20 navigation paradigms down to 1.", "salesforce-journey.html", ["Buyer personas", "Journey maps", "20 navigations to one", "Right message, right time"]],
+      ["myinstall", "Service Design of CDK", "109 pain points consolidated in two weeks.", "myinstall.html", ["Workshop corrections", "Submit, review, unlock", "Life of a dealer account"]],
+      ["practice", "AI-Assisted UX Practice", "4 programmes, one repeatable method.", "ai-practice.html", ["Context UX codifies for AI", "Six-step process", "Four programmes"]] ] },
+  { id: "systems", key: "4", name: "Design Systems", blurb: "Systems that let many teams ship one product: tokens, components, docs and now AI.", shape: "disc",
+    concepts: ["Atomic design", "Design tokens", "Accessibility by default"],
+    cases: [
+      ["radial", "Radial Design System", "85% of all products rebuilt on the framework in five years, and now AI-native.", "radial.html", ["AI-native library", "Foundations: color and type", "Starting points", "Handoffs that carry the why"]],
+      ["bitgo", "BitGo", "Branding and design system: under a year from rebrand brief to trade-show floor.", "bitgo.html", ["Iconography", "Style guide", "Trade-show booths"]],
+      ["sf-framework", "Salesforce UX Framework", "A framework and redesign that cut page authoring time by 70%.", "salesforce.html", ["200,000+ pages", "Component wireframes", "Usability measured"]] ] },
+  { id: "a11y", key: "5", name: "Accessibility", blurb: "Access built in, from a patent to sites used in three regions and by 250,000 students.", shape: "cube",
+    concepts: ["WCAG", "Screen readers", "Business case"],
+    cases: [
+      ["patent", "Accessibility patent", "Automated accessibility features in documents: 45 claims.", "accessibility-patent.html", ["Analyze, model, produce, serve", "Eight automatic repairs", "45 claims"]],
+      ["sf-a11y", "Salesforce site accessibility", "The marketing site made accessible across EMEA, AMER and APAC.", "salesforce-accessibility.html", ["Accessible AEM components", "Part of the framework"]],
+      ["phoenix", "University of Phoenix", "An accessibility practice for 250K+ classroom users, WCAG 2.0+ tested.", "phoenix-accessibility.html", ["One classroom standard", "Validation", "Standards in the code"]] ] },
+  { id: "exp", key: "6", name: "Experiments", blurb: "Games designed by voice, to test how far AI-assisted building goes.", shape: "sphere",
+    concepts: ["Built by voice", "Play is the research", "Three.js worlds"],
+    cases: [
+      ["southbound", "Southbound", "A flight game designed by voice: one evening from idea to playable.", "southbound.html", ["Start with a feeling", "Freight line to the coast", "Drones and dogfights"]],
+      ["solar", "Solar Vanguard", "A 3D game built by voice: 50 worlds, air and ground battles.", "solar-vanguard.html", ["Make it easy to have fun", "Earth as the template", "A world worth flying through"]] ] },
+];
+// reusable instruction files behind the work; each feeds case studies, and they feed each other
+const SKILLS = [
+  ["personas", "Personas skill", "Standardized dealership roles, with what each one needs.", ["research.genui", "research.uxm", "research.myinstall", "ai.aiva-assistant", "research.sf-journey"]],
+  ["jtbd", "Jobs-to-be-done skill", "The master list of dealership jobs, each tied to the people who do it.", ["research.genui", "research.myinstall", "ai.aiva", "research.uxm"]],
+  ["sysmap", "Systems map skill", "Products, workflows and screens mapped to the jobs they serve.", ["research.genui", "platform.unify", "research.myinstall"]],
+  ["metrics", "UX metrics skill", "The UX Metrics Comparison method in one instruction file.", ["research.uxm", "research.practice"]],
+  ["heuristic", "Heuristic review skill", "Nielsen's ten heuristics, scored the same way every time.", ["research.uxm", "ai.aiva-assistant", "research.practice"]],
+  ["rds", "Radial skill", "Colors, type, spacing, components and copy rules from Radial.", ["systems.radial", "platform.unify", "research.genui", "ai.aiva-assistant"]],
+  ["proto", "Prototype base skill", "The architecture contract for new platform prototypes.", ["platform.unify", "ai.aiva-assistant", "research.genui", "ai.aiva"]],
+  ["hairline", "Hairline drawing skill", "Isometric line figures, like the bricks and this map's first version.", ["systems.radial", "exp.southbound"]],
+  ["sketch", "Whiteboard sketch skill", "Marker-on-whiteboard redraws of diagrams and wireframes.", ["platform.apollo", "platform.unify", "systems.bitgo"]],
+  ["publish", "Publish skill", "Commits a page to roberthendry.com and checks the deploy.", ["exp.southbound", "exp.solar", "systems.radial"]],
+];
+const SKILL_LINKS = [["personas", "jtbd"], ["jtbd", "sysmap"], ["sysmap", "personas"], ["metrics", "heuristic"], ["metrics", "jtbd"], ["rds", "proto"], ["proto", "sysmap"], ["hairline", "sketch"], ["sketch", "publish"], ["hairline", "publish"], ["rds", "heuristic"]];
+const CROSS = [["ai.aiva", "ai.aiva-assistant"], ["research.genui", "ai.aiva-assistant"], ["research.genui", "platform.unify"], ["systems.radial", "platform.unify"],
+  ["research.practice", "research.uxm"], ["research.myinstall", "research.practice"], ["systems.sf-framework", "research.sf-journey"], ["systems.sf-framework", "a11y.sf-a11y"],
+  ["ai.sf-chatbot", "research.sf-journey"], ["platform.apollo", "a11y.phoenix"], ["a11y.patent", "a11y.phoenix"], ["exp.southbound", "exp.solar"], ["systems.radial", "research.practice"]];
+const TOUR = { platform: ["unify", "apollo"], ai: ["aiva-assistant", "aiva"], research: ["uxm", "genui"], systems: ["radial", "bitgo"], a11y: ["patent", "phoenix"], exp: ["southbound", "solar"] };
+const TOUR_SKILLS = ["personas", "rds", "metrics"];
+/* ---------- build the graph ---------- */
+const nodes = [], byId = {}, links = [];
+const add = (n) => { n.rise = tween(0); n.lift = spring(0, { k: 120, c: 20 }); nodes.push(n); byId[n.id] = n; return n; };
+const link = (a, b, kind) => { const l = { a, b, kind }; links.push(l); return l; };
+const core = add({ id: "core", kind: "core", name: "roberthendry.com", note: "Oscar Hendry’s portfolio: UX architecture, design systems and AI-assisted product work, in six areas, with the skill files behind the work floating above.", q: null, h: 11 });
+const QUADS = AREAS;
+QUADS.forEach((q, qi) => {
+  const ang = -Math.PI * 0.75 + (qi / QUADS.length) * Math.PI * 2;
+  q.ang = ang; q.cx = Math.cos(ang) * 112; q.cy = Math.sin(ang) * 112; q.qi = qi;
+  q.open = spring(0, { k: 40, c: 12.6 }); q.raise = spring(0, { k: 60, c: 15 });
+  q.hub = add({ id: q.id, kind: "hub", name: q.name, note: q.blurb, q, qi, h: 7.5 });
+  link(core, q.hub, "trunk");
+  // related concepts spider off the area, toward the center
+  q.cons = q.concepts.map((c, i) => {
+    const n = add({ id: q.id + ".c" + i, kind: "concept", name: c, note: "A concept that runs through " + q.name + ".", q, qi, i, h: 2.6,
+      a: ang + Math.PI + (i - (q.concepts.length - 1) / 2) * 0.55, z0: 44 + i * 5 });
+    link(q.hub, n, "twig"); return n;
+  });
+  const N = q.cases.length, base = ang - Math.PI * 0.55;
+  q.kids = q.cases.map(([lid, name, note, href, topics], i) => {
+    const leaf = add({ id: q.id + "." + lid, kind: "leaf", name, note, href, q, qi, i, h: 5, shape: q.shape,
+      a: base + (N === 1 ? 0.55 : (i / (N - 1)) * 1.1) * Math.PI, z0: 18 + ((i * 3 + qi * 2) % 5) * 8 });
+    link(q.hub, leaf, "branch");
+    leaf.tops = topics.map((t, k) => {
+      const n = add({ id: leaf.id + ".t" + k, kind: "topic", name: t, note: "A topic from the long case study of " + name + ".", href, q, qi, i: k, h: 1.7, parent: leaf, k, K: topics.length });
+      link(leaf, n, "twig"); return n;
+    });
+    return leaf;
+  });
+});
+const skills = SKILLS.map(([sid, name, note], i) => add({ id: "skill." + sid, kind: "skill", name, note, q: null, i, h: 4, a: (i / SKILLS.length) * Math.PI * 2 + 0.2 }));
+SKILLS.forEach(([sid, , , feeds]) => feeds.forEach((t) => byId[t] && link(byId["skill." + sid], byId[t], "feed")));
+SKILL_LINKS.forEach(([a, b]) => link(byId["skill." + a], byId["skill." + b], "skill"));
+CROSS.forEach(([a, b]) => byId[a] && byId[b] && link(byId[a], byId[b], "cross"));
+nodes.forEach((n) => { n.links = links.filter((l) => l.a === n || l.b === n); });
+
+/* ---------- three: a hairline scene ---------- */
+const stage = document.getElementById("stage"), labelsEl = document.getElementById("labels");
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+stage.insertBefore(renderer.domElement, labelsEl);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(36, 1, 1, 3000);
+scene.fog = new THREE.Fog(0x000000, 200, 900);
+
+const PAL = {
+  dark: { plate: "#08090a", hi: "#e6ebf2", edge: "#7c7f88", mid: "#4a4b52", lo: "#2b2c31" },
+  light: { plate: "#ffffff", hi: "#18181b", edge: "#8d8d96", mid: "#b9b9c1", lo: "#e0e0e5" },
+};
+const M = {
+  fill: new THREE.MeshBasicMaterial({ polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
+  hi: new THREE.LineBasicMaterial(), edge: new THREE.LineBasicMaterial(), mid: new THREE.LineBasicMaterial(), lo: new THREE.LineBasicMaterial(),
+  dashLo: new THREE.LineDashedMaterial({ dashSize: 1.2, gapSize: 3 }), dashMid: new THREE.LineDashedMaterial({ dashSize: 1.2, gapSize: 3 }), dashHi: new THREE.LineDashedMaterial({ dashSize: 1.2, gapSize: 3 }),
+  dot: new THREE.MeshBasicMaterial(), dotHi: new THREE.MeshBasicMaterial(), foot: new THREE.MeshBasicMaterial(),
+};
+function paint() {
+  const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  const p = dark ? PAL.dark : PAL.light;
+  renderer.setClearColor(p.plate); scene.fog.color.set(p.plate); M.fill.color.set(p.plate);
+  M.hi.color.set(p.hi); M.edge.color.set(p.edge); M.mid.color.set(p.mid); M.lo.color.set(p.lo);
+  M.dashLo.color.set(p.mid); M.dashMid.color.set(p.edge); M.dashHi.color.set(p.hi);
+  M.dot.color.set(p.edge); M.dotHi.color.set(p.hi); M.foot.color.set(p.mid);
+  wake();
+}
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paint);
+new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+const V = (x, y, z) => new THREE.Vector3(x, z, y);   // hairline world (z up) to three (y up)
+function roundRect(x0, y0, x1, y1, r) {
+  const s = new THREE.Shape();
+  s.moveTo(x0 + r, y0); s.lineTo(x1 - r, y0); s.quadraticCurveTo(x1, y0, x1, y0 + r); s.lineTo(x1, y1 - r); s.quadraticCurveTo(x1, y1, x1 - r, y1);
+  s.lineTo(x0 + r, y1); s.quadraticCurveTo(x0, y1, x0, y1 - r); s.lineTo(x0, y0 + r); s.quadraticCurveTo(x0, y0, x0 + r, y0);
+  return s;
+}
+// a solid: plate-filled faces so nearer things hide farther lines, and its edges as hairlines
+function solid(geo, parent, thresh = 25) {
+  const g = new THREE.Group(), mesh = new THREE.Mesh(geo, M.fill), lines = new THREE.LineSegments(new THREE.EdgesGeometry(geo, thresh), M.edge);
+  g.add(mesh, lines); parent.add(g); return { g, mesh, lines };
+}
+// a cylinder's two side silhouettes, turned to face the camera each frame (hairline never draws its seams)
+function sideLines(parent) {
+  const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(12), 3));
+  const l = new THREE.LineSegments(geo, M.edge); l.frustumCulled = false; parent.add(l); return l;
+}
+const tmp = new THREE.Vector3();
+function aimSides(l, wx, wy, r, y0, y1) {
+  tmp.set(camera.position.x - wx, 0, camera.position.z - wy).normalize();
+  const px = -tmp.z * r, pz = tmp.x * r, a = l.geometry.attributes.position.array;
+  a.set([wx + px, y0, wy + pz, wx + px, y1, wy + pz, wx - px, y0, wy - pz, wx - px, y1, wy - pz]);
+  l.geometry.attributes.position.needsUpdate = true;
+}
+// a sphere: filled ball, its equator, and a silhouette ring that always faces the camera
+const RING = (() => { const pts = []; for (let i = 0; i <= 72; i++) { const a = (i / 72) * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a), Math.sin(a), 0)); } return new THREE.BufferGeometry().setFromPoints(pts); })();
+function ballIn(parent, R) {
+  const g = new THREE.Group(), mesh = new THREE.Mesh(new THREE.SphereGeometry(R, 32, 20), M.fill);
+  const eq = new THREE.Line(RING, M.lo); eq.rotation.x = Math.PI / 2; eq.scale.setScalar(R * 1.004);
+  const sil = new THREE.Line(RING, M.edge); sil.scale.setScalar(R * 1.025);
+  g.add(mesh, eq, sil); parent.add(g); return { g, mesh, lines: sil, eq, sil };
+}
+
+const world = new THREE.Group(); scene.add(world);
+// plinth and four plots
+
+const MS = { skillFill: new THREE.MeshBasicMaterial({ polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }) };
+// no plinth and no plots: everything floats
+const OCTA = new THREE.OctahedronGeometry(1, 0);
+nodes.forEach((n) => {
+  const h = n.h;
+  if (n.kind === "core") { n.el = ballIn(world, 11); }
+  else if (n.kind === "hub") { n.el = solid(new THREE.CylinderGeometry(h, h, 1, 56, 1), world, 40); n.sides = sideLines(world); }
+  else if (n.kind === "skill") { const g = OCTA.clone(); g.scale(h, h * 1.3, h); n.el = solid(g, world, 1); }
+  else if (n.kind === "concept") n.el = ballIn(world, h);
+  else if (n.kind === "topic") n.el = solid(new THREE.BoxGeometry(h * 2, h * 2, h * 2), world);
+  else {
+    if (n.shape === "sphere") n.el = ballIn(world, h * 1.15);
+    else if (n.shape === "cube") n.el = solid(new THREE.BoxGeometry(h * 2, h * 2, h * 2), world);
+    else if (n.shape === "slab") n.el = solid(new THREE.BoxGeometry(h * 3, h * 0.9, h * 2), world);
+    else { n.el = solid(new THREE.CylinderGeometry(h * 1.25, h * 1.25, h * 1.1, 40, 1), world, 40); n.sides = sideLines(world); }
+  }
+  n.el.mesh.userData.node = n;
+  const lab = document.createElement("div"); lab.className = "lab " + n.kind; lab.textContent = n.name; labelsEl.appendChild(lab); n.lab = lab;
+});
+links.forEach((l) => {
+  const dashed = l.kind === "cross" || l.kind === "feed" || l.kind === "skill";
+  l.el = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), dashed ? M.dashLo : M.mid);
+  l.el.frustumCulled = false; world.add(l.el);
+});
+const pulseGeo = new THREE.SphereGeometry(1.3, 10, 8);
+const pulses = Array.from({ length: 22 }, () => { const m = new THREE.Mesh(pulseGeo, M.dot); m.visible = false; world.add(m); return { m, l: null, t0: 0, dur: 1 }; });
+
+/* ---------- camera ---------- */
+let W = 800, H = 500, fitR = 600, board = null;
+const cam = { az: spring(45, { k: 14, c: 7.5 }), el: spring(30, { k: 14, c: 7.5 }), r: spring(600, { k: 14, c: 7.5 }), tx: spring(0, { k: 14, c: 7.5 }), ty: spring(0, { k: 14, c: 7.5 }), tz: spring(16, { k: 14, c: 7.5 }) };
+let zoom = 1, focusQ = null, hoverN = null, selN = null, lastTouch = -1e9, dragging = false, first = true;
+function sizeStage() {
+  const r = stage.getBoundingClientRect(); W = Math.max(280, r.width); H = Math.max(300, r.height);
+  renderer.setSize(W, H, false); renderer.domElement.style.width = "100%"; renderer.domElement.style.height = "100%";
+  camera.aspect = W / H; camera.updateProjectionMatrix();
+  const vf = THREE.MathUtils.degToRad(camera.fov) / 2, hf = Math.atan(Math.tan(vf) * camera.aspect);
+  fitR = Math.max((W < 600 ? 150 : 200) / Math.tan(hf), 205 / Math.tan(vf));
+  aim(first); first = false; wake();
+}
+const wrap = (d) => ((((d + 180) % 360) + 360) % 360) - 180;
+function aim(snap) {
+  const t = focusQ ? { tx: focusQ.cx * 0.8, ty: focusQ.cy * 0.8, tz: 30, r: fitR * 0.58 * zoom, el: 26 } : { tx: 0, ty: 0, tz: 70, r: fitR * 0.82 * zoom, el: 26 };
+  for (const k in t) { cam[k].t = t[k]; if (snap) { cam[k].x = t[k]; cam[k].v = 0; } }
+  if (focusQ) { const want = (Math.atan2(focusQ.cx, focusQ.cy) * 180) / Math.PI + 24; cam.az.t = cam.az.x + wrap(want - cam.az.x); }
+}
+function focus(q) { focusQ = q; QUADS.forEach((o) => { o.open.t = o === q ? 1 : 0; o.raise.t = o === q ? 1 : 0; }); aim(false); syncChips(); wake(); }
+function select(n) { selN = n; if (n && n.q && focusQ !== n.q) focus(n.q); if (n && n.kind === "skill" && focusQ) focus(null); showDetail(n || focusQ?.hub || null); wake(); }
+function overview() { focus(null); select(null); }
+
+const caseOf = (n) => n.kind === "topic" ? n.parent : n;
+function place3(n, now) {
+  const rise = tval(n.rise, now), bob = reducedMotion() ? 0 : Math.sin(now / 1250 + (n.i || 0) * 1.7 + (n.qi || 0)) * 1.2, lift = n.lift.x;
+  if (n.kind === "core") return [0, 0, (40 + bob * 0.6) * rise + lift];
+  if (n.kind === "skill") { const r = 104, z = 128 + Math.sin(n.a * 3) * 9; return [Math.cos(n.a) * r, Math.sin(n.a) * r, (z + bob) * rise + lift]; }
+  const q = n.q, tileTop = 2.5 + q.raise.x * 3;
+  if (n.kind === "hub") return [q.cx, q.cy, (30 + bob * 0.8) * rise + lift];
+  const o = q.open.x;
+  if (n.kind === "concept") { const r = 22 + 6 * o; return [q.cx + Math.cos(n.a) * r, q.cy + Math.sin(n.a) * r, tileTop + n.z0 * rise + bob + lift]; }
+  if (n.kind === "leaf") { const r = 30 + 8 * o; return [q.cx + Math.cos(n.a) * r, q.cy + Math.sin(n.a) * r, tileTop + (n.z0 + 12 * o) * rise + bob * rise + lift]; }
+  // topic: a small fan off its case study, opening sideways to the camera so the labels stay apart
+  const p = n.parent.p || [q.cx, q.cy, 20];
+  const open = n.parent === caseOf(selN || hoverN || {}) ? 1 : 0;
+  n.spread.t = open; stepS(n.spread, 1 / 60);
+  const sp = n.spread.x, side = n.k % 2 ? 1 : -1, row = Math.floor(n.k / 2);
+  const rx = RIGHT.x, ry = RIGHT.z, d = 8 + 14 * sp + 2 * o;
+  return [p[0] + rx * side * d, p[1] + ry * side * d, p[2] + 5 + row * (4 + 7 * sp) + 3 * sp];
+}
+const RIGHT = new THREE.Vector3(1, 0, 0);
+nodes.forEach((n) => { if (n.kind === "topic") n.spread = spring(0, { k: 30, c: 11 }); });
+const setLine = (line, a, b, dashed) => {
+  const p = line.geometry.attributes.position.array; p[0] = a[0]; p[1] = a[2]; p[2] = a[1]; p[3] = b[0]; p[4] = b[2]; p[5] = b[1];
+  line.geometry.attributes.position.needsUpdate = true; if (dashed) line.computeLineDistances();
+};
+const setMat = (obj, m) => { if (obj.material !== m) obj.material = m; };
+
+/* ---------- the frame ---------- */
+let last = performance.now(), raf = 0, visible = true;
+function frame(now) {
+  raf = 0;
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const rm = reducedMotion();
+  if (!focusQ && !dragging && now - lastTouch > 4000 && !rm) cam.az.t += dt * 4;
+  for (const k in cam) stepS(cam[k], dt);
+  QUADS.forEach((q) => { stepS(q.open, dt); stepS(q.raise, dt); });
+  const active = hoverN || selN, litN = new Set(), litL = new Set();
+  if (active) {
+    litN.add(active);
+    let up = active;
+    while (up) { litN.add(up); const pl = links.find((l) => l.b === up && (l.kind === "trunk" || l.kind === "branch" || l.kind === "twig")); if (pl) litL.add(pl); up = pl ? pl.a : null; }
+    active.links.forEach((l) => { litL.add(l); litN.add(l.a === active ? l.b : l.a); });
+  }
+  nodes.forEach((n) => { n.lift.t = n === active ? 6 : 0; stepS(n.lift, dt); });
+
+  const az = THREE.MathUtils.degToRad(cam.az.x), el = THREE.MathUtils.degToRad(cam.el.x), r = cam.r.x;
+  const tgt = V(cam.tx.x, cam.ty.x, cam.tz.x);
+  camera.position.set(tgt.x + Math.sin(az) * Math.cos(el) * r, tgt.y + Math.sin(el) * r, tgt.z + Math.cos(az) * Math.cos(el) * r);
+  camera.lookAt(tgt);
+  RIGHT.setFromMatrixColumn(camera.matrixWorld, 0);
+  scene.fog.near = r * 0.75; scene.fog.far = r * 2.1;
+
+  // leaves before topics, so a topic can fan off its case study's current spot
+  const order = nodes.filter((n) => n.kind !== "topic").concat(nodes.filter((n) => n.kind === "topic"));
+  order.forEach((n) => {
+    n.p = place3(n, now);
+    const [x, y, z] = n.p, h = n.h, lit = litN.has(n);
+    const far = (focusQ && n.q !== focusQ && !lit && n.kind !== "core") || (n.kind === "topic" && !lit && !(focusQ === n.q));
+    const lineM = n === active ? M.hi : lit ? M.edge : far ? M.lo : n.kind === "topic" || n.kind === "concept" ? M.mid : M.edge;
+    if (n.kind === "core") {
+      n.el.g.position.copy(V(x, y, z));
+      setMat(n.el.sil, !active || active === n ? M.hi : M.edge); n.el.sil.quaternion.copy(camera.quaternion);
+    } else if (n.kind === "hub") {
+      const hgt = 9, base = z - hgt;
+      n.el.g.scale.y = hgt; n.el.g.position.set(x, base + hgt / 2, y);
+      aimSides(n.sides, x, y, h, base, z); setMat(n.el.lines, lineM); setMat(n.sides, lineM);
+    } else {
+      n.el.g.position.copy(V(x, y, z));
+      if (n.kind === "skill") n.el.g.rotation.y = now / 2400 + n.i;
+      if (n.el.lines) setMat(n.el.lines, lineM);
+      if (n.el.sil) { setMat(n.el.sil, lineM); n.el.sil.quaternion.copy(camera.quaternion); }
+      if (n.sides) { aimSides(n.sides, x, y, h * 1.25, z - h * 0.55, z + h * 0.55); setMat(n.sides, lineM); }
+      if (n.drop) {
+        const base = 2.5 + n.q.raise.x * 3, bottom = z - (n.shape === "slab" ? h * 0.45 : n.shape === "disc" ? h * 0.55 : h * 1.1);
+        setLine(n.drop, [x, y, base], [x, y, Math.max(base, bottom)], true); setMat(n.drop, lit ? M.dashMid : M.dashLo);
+        n.foot.position.set(x, base + 0.05, y);
+      }
+    }
+  });
+  links.forEach((l) => {
+    const lit = litL.has(l), dashed = l.kind === "cross" || l.kind === "feed" || l.kind === "skill";
+    const far = !lit && ((focusQ && !(l.a.q === focusQ && l.b.q === focusQ) && !(l.kind === "trunk" && l.b.q === focusQ)) || (l.kind === "twig" && l.b.kind === "topic" && focusQ !== l.b.q));
+    setLine(l.el, l.a.p, l.b.p, dashed);
+    setMat(l.el, dashed ? (lit ? M.dashHi : far ? M.dashLo : l.kind === "skill" ? M.dashMid : M.dashLo) : lit ? M.hi : far ? M.lo : l.kind === "twig" ? M.lo : M.mid);
+  });
+
+  if (!rm && !dragging) for (const p of pulses) if (!p.l && Math.random() < dt * 1.4) {
+    const pool = links.filter((l) => l.kind !== "cross" && l.kind !== "twig" && (!focusQ || l.b.q === focusQ || Math.random() < 0.12));
+    p.l = pool[(Math.random() * pool.length) | 0]; p.t0 = now; p.dur = 900 + Math.random() * 800;
+  }
+  for (const p of pulses) {
+    if (!p.l) continue;
+    const t = (now - p.t0) / p.dur;
+    if (t >= 1 || rm) { p.l = null; p.m.visible = false; continue; }
+    const a = p.l.a.p, b = p.l.b.p; p.m.visible = true;
+    p.m.position.copy(V(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t));
+    p.m.scale.setScalar(0.4 + Math.sin(t * Math.PI) * 0.8); setMat(p.m, litL.has(p.l) ? M.dotHi : M.dot);
+  }
+
+  renderer.render(scene, camera);
+
+  const actCase = caseOf(active || {});
+  nodes.forEach((n) => {
+    const [x, y, z] = n.p, lit = litN.has(n);
+    let show;
+    if (n.kind === "core" || n.kind === "hub") show = true;
+    else if (n.kind === "skill") show = (!focusQ && W >= 600) || lit;
+    else if (n.kind === "leaf") show = lit || focusQ === n.q;
+    else if (n.kind === "concept") show = lit || (focusQ === n.q && !actCase.tops);
+    else show = n.parent === actCase || n === active;
+    show = show && tval(n.rise, now) > 0.6;
+    tmp.copy(V(x, y, z + n.h * 1.2)).project(camera);
+    const sx = (tmp.x * 0.5 + 0.5) * W, sy = (-tmp.y * 0.5 + 0.5) * H, behind = tmp.z > 1;
+    n.lab.style.transform = `translate(${sx.toFixed(1)}px,${(sy - 8).toFixed(1)}px) translate(-50%,-100%)`;
+    n.lab.className = "lab " + n.kind + (show && !behind ? " on" : "") + (lit ? " lit" : "") + (focusQ && n.q !== focusQ && n.kind !== "core" && n.kind !== "skill" && !lit ? " far" : "");
+  });
+  tourTick(now);
+  if (visible) raf = requestAnimationFrame(frame);
+}
+function wake() { if (!raf && visible) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+board = { wake };
+new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) wake(); }).observe(stage);
+new ResizeObserver(sizeStage).observe(stage);
+
+/* ---------- picking and orbiting ---------- */
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+const meshes = nodes.map((n) => n.el.mesh);
+function pick(e) {
+  const r = stage.getBoundingClientRect();
+  ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects(meshes, false)[0];
+  if (hit) return hit.object.userData.node;
+  let best = null, bd = 12;
+  for (const n of nodes) { if (!n.p) continue; tmp.copy(V(...n.p)).project(camera); const d = Math.hypot((tmp.x - ndc.x) * r.width / 2, (tmp.y - ndc.y) * r.height / 2); if (d < bd) { bd = d; best = n; } }
+  return best;
+}
+let downX = 0, downY = 0, downAz = 0, downEl = 0, moved = false, pid = null;
+stage.addEventListener("pointerdown", (e) => {
+  stopTour(); lastTouch = performance.now(); pid = e.pointerId; downX = e.clientX; downY = e.clientY; downAz = cam.az.t; downEl = cam.el.t; moved = false; dragging = true;
+  if (e.pointerType === "mouse") { stage.setPointerCapture(pid); stage.classList.add("drag"); }
+  wake();
+});
+stage.addEventListener("pointermove", (e) => {
+  if (dragging && e.pointerId === pid) {
+    const dx = e.clientX - downX, dy = e.clientY - downY;
+    if (Math.hypot(dx, dy) > 5) moved = true;
+    if (moved) { cam.az.t = downAz - dx * 0.35; if (e.pointerType === "mouse") cam.el.t = Math.min(75, Math.max(8, downEl + dy * 0.2)); lastTouch = performance.now(); }
+  }
+  if (!moved && e.pointerType === "mouse") { const h = pick(e); if (h !== hoverN) { hoverN = h; setRead(); } }
+  wake();
+});
+stage.addEventListener("pointerup", (e) => {
+  if (!dragging) return;
+  dragging = false; stage.classList.remove("drag");
+  if (!moved) {
+    const n = pick(e);
+    if (!n) { if (selN) select(null); else if (focusQ) overview(); }
+    else if (n.kind === "core") overview();
+    else if (n.kind === "hub") { focus(n.q); select(n); }
+    else if (n.href && (selN === n || (n.kind === "topic" && selN === n.parent))) openPage(n.href, e.clientX, e.clientY, n.kind === "topic" ? n.parent.name : n.name);
+    else select(n);
+  }
+  lastTouch = performance.now(); setRead();
+});
+stage.addEventListener("pointercancel", () => { dragging = false; stage.classList.remove("drag"); });
+stage.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { hoverN = null; setRead(); } });
+stage.addEventListener("wheel", (e) => { e.preventDefault(); stopTour(); lastTouch = performance.now(); zoom = Math.min(1.8, Math.max(0.45, zoom * Math.exp(e.deltaY * 0.0012))); aim(false); wake(); }, { passive: false });
+
+/* ---------- panel, chips, read-out ---------- */
+const chips = document.getElementById("chips"), idx = document.getElementById("idx"), detail = document.getElementById("detail"), roEl = document.getElementById("ro");
+chips.innerHTML = QUADS.map((q) => `<button class="chip" data-q="${q.id}" aria-pressed="false">${q.name}<kbd>${q.key}</kbd></button>`).join("");
+chips.addEventListener("click", (e) => { const b = e.target.closest("[data-q]"); if (!b) return; stopTour(); const q = QUADS.find((o) => o.id === b.dataset.q); focus(q); select(q.hub); });
+function syncChips() { chips.querySelectorAll("[data-q]").forEach((b) => b.setAttribute("aria-pressed", String(focusQ?.id === b.dataset.q))); }
+idx.innerHTML = QUADS.map((q) => `<div><h3><button data-n="${q.id}">${q.name}</button></h3><ul>${q.kids.map((k) => `<li><button data-n="${k.id}">${k.name}</button></li>`).join("")}</ul></div>`).join("")
+  + `<div><h3>Skill files</h3><ul>${skills.map((k) => `<li><button data-n="${k.id}">${k.name}</button></li>`).join("")}</ul></div>`;
+const pickFromList = (e) => { const b = e.target.closest("[data-n]"); if (!b) return; stopTour(); const n = byId[b.dataset.n]; if (n.kind === "hub") { focus(n.q); select(n); } else select(n); };
+idx.addEventListener("click", pickFromList); detail.addEventListener("click", pickFromList);
+document.getElementById("ov").addEventListener("click", () => { stopTour(); overview(); });
+function showDetail(n) {
+  idx.querySelectorAll("button.cur").forEach((b) => b.classList.remove("cur"));
+  if (!n) n = core;
+  idx.querySelector(`[data-n="${n.id}"]`)?.classList.add("cur");
+  const where = { core: "Center", hub: `Area ${n.q?.key} of ${QUADS.length}`, skill: "Skill file", concept: n.q?.name + " · concept", topic: (n.parent?.name || "") + " · topic", leaf: n.q?.name }[n.kind];
+  let rel, relLabel = "Linked to";
+  if (n.kind === "core") rel = QUADS.map((q) => q.hub);
+  else if (n.kind === "hub") { rel = n.q.kids.concat(n.q.cons); relLabel = "Holds"; }
+  else if (n.kind === "leaf") { rel = n.links.map((l) => (l.a === n ? l.b : l.a)).filter((r) => r.kind !== "topic"); }
+  else if (n.kind === "skill") { rel = n.links.map((l) => (l.a === n ? l.b : l.a)); relLabel = "Feeds"; }
+  else rel = n.links.map((l) => (l.a === n ? l.b : l.a));
+  detail.innerHTML = `<p class="where"></p><h2></h2><p class="note"></p>${n.tops ? '<ul class="tops"></ul>' : ""}<p class="rel">${relLabel} ${rel.map((r) => `<button data-n="${r.id}">${r.name}</button>`).join(", ")}</p>`;
+  detail.querySelector(".where").textContent = where;
+  detail.querySelector("h2").textContent = n.name;
+  detail.querySelector(".note").textContent = n.note;
+  if (n.tops) detail.querySelector(".tops").innerHTML = n.tops.map((t) => `<li><button data-n="${t.id}"></button></li>`).join("");
+  if (n.tops) detail.querySelectorAll(".tops button").forEach((b, k) => { b.textContent = n.tops[k].name; });
+  if (n.href) {
+    const a = document.createElement("a"); a.className = "open"; a.href = SITE + n.href; a.textContent = "Open the case study →";
+    a.addEventListener("click", (ev) => { ev.preventDefault(); const r = stage.getBoundingClientRect(); let pt = [innerWidth / 2, innerHeight / 2]; if (n.p) { tmp.copy(V(...n.p)).project(camera); pt = [(tmp.x * 0.5 + 0.5) * r.width + r.left, (-tmp.y * 0.5 + 0.5) * r.height + r.top]; } openPage(n.href, pt[0], pt[1], n.kind === "topic" ? n.parent.name : n.name); });
+    detail.appendChild(a);
+    const hint = document.createElement("p"); hint.className = "hint2"; hint.textContent = "Or click it again on the map."; detail.appendChild(hint);
+  }
+}
+function setRead() {
+  const n = hoverN || selN;
+  roEl.textContent = n ? (n.kind === "leaf" ? `${n.q.name} / ${n.name} · ${n.tops.length} topics` : n.kind === "hub" ? `${n.name} · ${n.q.kids.length} case studies` : n.kind === "skill" ? `skill · ${n.name}` : n.kind === "core" ? "center" : n.name) : focusQ ? `focus · ${focusQ.name}` : "rest";
+}
+
+/* ---------- the tour ---------- */
+const steps = [["ov", null, 3600]];
+QUADS.forEach((q) => { steps.push(["q", q, 1800]); TOUR[q.id].forEach((k) => steps.push(["n", byId[q.id + "." + k], 2200])); });
+TOUR_SKILLS.forEach((k) => steps.push(["n", byId["skill." + k], 2400]));
+const tour = { on: true, i: 0, until: 0 };
+const tourBtn = document.getElementById("tour");
+function runStep(s) { if (s[0] === "ov") overview(); else if (s[0] === "q") { focus(s[1]); select(s[1].hub); } else select(s[1]); setRead(); }
+function tourTick(now) { if (!tour.on || now < tour.until) return; tour.i = (tour.i + 1) % steps.length; runStep(steps[tour.i]); tour.until = now + steps[tour.i][2]; }
+function stopTour() { if (!tour.on) return; tour.on = false; tourBtn.setAttribute("aria-pressed", "false"); tourBtn.textContent = "Play tour"; }
+function startTour() { tour.on = true; tour.i = -1; tour.until = 0; tourBtn.setAttribute("aria-pressed", "true"); tourBtn.textContent = "Touring"; hoverN = null; wake(); }
+tourBtn.addEventListener("click", () => (tour.on ? stopTour() : startTour()));
+addEventListener("keydown", (e) => {
+  const q = QUADS.find((o) => o.key === e.key);
+  if (q) { stopTour(); focus(q); select(q.hub); }
+  else if (e.key === "0" || e.key === "Escape") { stopTour(); overview(); }
+  else if (e.key === "ArrowLeft" || e.key === "ArrowRight") { stopTour(); lastTouch = performance.now(); cam.az.t += e.key === "ArrowLeft" ? 30 : -30; wake(); }
+  else if (e.key === "t" || e.key === "T") tour.on ? stopTour() : startTour();
+  else return;
+  setRead();
+});
+
+/* ---------- intro ---------- */
+const t0 = performance.now() + 150;
+tset(core.rise, 1, t0, 0);
+QUADS.forEach((q) => { tset(q.hub.rise, 1, t0, 200 + q.qi * 110); q.cons.forEach((c) => tset(c.rise, 1, t0, 450 + q.qi * 110 + c.i * 60)); q.kids.forEach((k) => { tset(k.rise, 1, t0, 520 + q.qi * 140 + k.i * 70); k.tops.forEach((t) => tset(t.rise, 1, t0, 900 + q.qi * 140 + k.i * 70 + t.k * 40)); }); });
+skills.forEach((s) => tset(s.rise, 1, t0, 1400 + s.i * 90));
+tour.until = t0 + 3600;
+showDetail(core); setRead(); paint(); wake();
+
+/* ---------- a case study opens out of the map, in 3D, inside this window ---------- */
+const pv = document.getElementById("pv"), pvCard = document.getElementById("pvCard"), pvFrame = document.getElementById("pvFrame"), pvTitle = document.getElementById("pvTitle"), pvFull = document.getElementById("pvFull");
+function openPage(href, x, y, name) {
+  stopTour();
+  pvTitle.textContent = name || ""; pvFull.href = SITE + href; pvFrame.src = SITE + href;
+  pv.hidden = false; const r = pv.getBoundingClientRect();
+  pvCard.style.transformOrigin = `${x - r.left}px ${y - r.top}px`;
+  pv.classList.remove("in"); void pv.offsetWidth; requestAnimationFrame(() => pv.classList.add("in"));
+  setTimeout(() => document.getElementById("pvBack").focus(), 60);
+}
+function closePage() { pv.classList.remove("in"); setTimeout(() => { pv.hidden = true; pvFrame.src = "about:blank"; }, RM.matches ? 0 : 650); }
+document.getElementById("pvBack").addEventListener("click", closePage);
+addEventListener("keydown", (e) => { if (e.key === "Escape" && !pv.hidden) { e.stopImmediatePropagation(); closePage(); } }, true);
+}
+</script>
+</body></html>
