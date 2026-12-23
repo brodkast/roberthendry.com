@@ -905,7 +905,8 @@ function set(k,scroll){
  
 }
 bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var y=bar.getBoundingClientRect().top;set(b.dataset.k);var y2=bar.getBoundingClientRect().top;window.scrollBy(0,y2-y);});
-var k0='top';try{k0=sessionStorage.getItem('wf')||'top'}catch(e){}
+/* always open on one of each; only the browser's Back button returns to the filter last chosen */
+var k0='top';try{var nv=performance.getEntriesByType('navigation')[0];if(nv&&nv.type==='back_forward')k0=sessionStorage.getItem('wf')||'top'}catch(e){}
 if(!bar.querySelector('[data-k="'+k0+'"]'))k0='top';set(k0);
 })();</script><style id="contact-compact">
 /* contact, compact: a much smaller heading, form and links, over a faint turning "second brain" map */
