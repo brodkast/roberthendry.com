@@ -5081,7 +5081,7 @@ function mn() { { let t = X("asTB");
  X("atm").textContent = M.warn && M.mode === "play" && M.phase === "surface" ? M.warn : e > .02 ? "Air: " + ht().surf[4] + " \xB7 shots " + Math.round((1 - (1 - .12 * Math.min(3, e)) * Math.exp(-e * .55 * .3)) * 100) + "% slower" : "" }
 var vt = {};
 addEventListener("keydown", s => { if (s.code === "KeyG" && !s.repeat) { hf(); return } if (s.code === "Space" && v.on && v.asT) { s.preventDefault(), s.repeat || Ep(); return } if (v.on && v.asT && !s.repeat) { if (s.code === "KeyS" || s.code === "ArrowDown") { s.preventDefault(), Pc(); return } if (s.code === "KeyW" || s.code === "ArrowUp") { s.preventDefault(), Pc(!1); return } } if (s.code === "Space" && (M.mode === "foot" || v.on && v.foot.on)) { s.preventDefault(), gp(); return } if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(s.code) && M.mode === "play" && s.preventDefault(), vt[s.code] = !0, (s.code === "KeyF" || s.code === "KeyX") && Zc(), s.code === "KeyT") { let e = Object.keys(Nc);
-  Wa(e[(e.indexOf(document.body.dataset.look) + 1) % e.length]) } s.code === "KeyC" && fp(), s.code === "KeyP" && Af(), (s.code === "ShiftLeft" || s.code === "ShiftRight" || s.code === "KeyQ") && up(), s.code === "Enter" && M.mode !== "play" && Xa() });
+  Wa(e[(e.indexOf(document.body.dataset.look) + 1) % e.length]) } s.code === "KeyC" && fp(), s.code === "KeyP" && Af(), (s.code === "ShiftLeft" || s.code === "ShiftRight" || s.code === "KeyQ") && up(), s.code === "Enter" && M.mode !== "play" && (svEarthOnly ? M.mode !== "hunt" && !Xc && !X("overlay").hidden && !/BUTTON|SUMMARY|A/.test(document.activeElement.tagName) && svPlay("ny") : Xa()) });
 addEventListener("keyup", s => vt[s.code] = !1);
 addEventListener("keydown", s => { s.code === "KeyL" && !s.repeat && !v.asT && lf(), /^(Key[WASD]|Arrow)/.test(s.code) && (dn.on = !1, M.mAim = !1, M.ptrT = -1e9) });
 var ws = !1,
@@ -5127,7 +5127,7 @@ function up() { if (v.on && v.asT) return Ep(); if (M.mode === "foot" || v.on &&
 
 function fp() { M.fp = !M.fp, fe.visible = !M.fp && M.mode !== "over", Ms.visible = !M.fp, X("cock").hidden = !M.fp, X("viewB").textContent = M.fp ? "Chase view" : "Cockpit view" }
 
-function Af() { M.mode !== "play" && M.mode !== "hunt" && M.mode !== "foot" || (M.paused = !M.paused, X("pauseB").textContent = M.paused ? "Resume" : "Pause", X("paused").hidden = !M.paused) }
+function Af() { M.mode !== "play" && M.mode !== "hunt" && M.mode !== "foot" || (M.paused = !M.paused, X("pauseB").textContent = M.paused ? "Resume" : "Pause", X("paused").hidden = !M.paused, svPzShow()) }
 var Vc = !1,
  Xc = !0,
  ju = null,
@@ -7023,7 +7023,7 @@ function y8() { let s = null; try { let A = navigator.getGamepads ? navigator.ge
   r = A => !!(s.buttons[A] && (s.buttons[A].pressed || s.buttons[A].value > .4)),
   a = A => r(A) && !dn.b[A]; if ((t || i || n || o || s.buttons.some(A => A.pressed)) && !dn.on && (dn.on = !0, dn.said || (dn.said = 1, lt("Controller ready", "Left stick steers, right stick aims. RT fires, B missile, A roll or jump, LT burner, X stop, Y land, Menu pauses. Pull back to climb"))), Xc) { let A = c => { try { X("explorer").contentDocument.getElementById(c).click() } catch {} };
   a(0) || a(9) ? A("tour") : a(2) ? A("airB") : a(3) ? A("gndB") : a(1) && (svEarthOnly ? svHome() : A("reset")) } else if (M.mode !== "play" && M.mode !== "hunt" && M.mode !== "foot")svEarthOnly ? X("overlay").hidden || svMenuPad(a, t, i) : (a(0) || a(9)) && Xa();
- else if (v.cut) dn.b = s.buttons.map((A, c) => r(c)); else if (a(9) && Af(), !M.paused && dn.on) { M.tx = svCurve(t) * gt, M.ty = svCurve(i) * gq * Xt, M.mx = t, M.my = i * gq; let gx = n || o ? n * .85 : t * .4, gy = n || o ? -o * .85 : (svPlane() ? i * gq * .4 : 0) + .08; Fa.x += (gx - Fa.x) * gk, Fa.y += (gy - Fa.y) * gk, dn.tm = gn0; let A = r(7) || r(5),
+ else if (v.cut) dn.b = s.buttons.map((A, c) => r(c)); else if (M.paused) svPzPad(a, t, i); else if (a(9) && Af(), !M.paused && dn.on) { M.tx = svCurve(t) * gt, M.ty = svCurve(i) * gq * Xt, M.mx = t, M.my = i * gq; let gx = n || o ? n * .85 : t * .4, gy = n || o ? -o * .85 : (svPlane() ? i * gq * .4 : 0) + .08; Fa.x += (gx - Fa.x) * gk, Fa.y += (gy - Fa.y) * gk, dn.tm = gn0; let A = r(7) || r(5),
    c = r(6) || r(4); if (A !== dn.fire && (dn.fire = A, ws = A), c !== dn.burn && (dn.burn = c, vt.KeyE = c), a(0) && up(), a(1) && Zc(), a(2) && v.asT && Pc(), a(3) && !v.asT && lf(), a(8) && fp(), a(12)) { let h = Object.keys(Nc);
    Wa(h[(h.indexOf(document.body.dataset.look) + 1) % h.length]) } dn.lx = t, dn.ly = -i; if (a(13) && hf(), M.shake > dn.sh + .25) try { s.vibrationActuator && s.vibrationActuator.playEffect("dual-rumble", { duration: 200, strongMagnitude: Math.min(1, M.shake), weakMagnitude: .4 }) } catch {} dn.sh = Math.max(0, M.shake) } dn.b = s.buttons.map((A, c) => r(c)) }
 
@@ -9736,6 +9736,30 @@ var svEarthOnly = !0,
 function svPlay(s) { if (!Vc) return; svCty.want = s, Xc = !1, X("explorer").style.display = "none", v.on && wo(!1), M.paused = !1, X("paused").hidden = !0, X("overlay").hidden = !0, X("overlay").classList.remove("home"), qa(Di.flatMap(e => e.planets).find(e => Bo(e.n) === "earth"), !1) }
 
 function svHome() { Xc = !1, X("explorer").style.display = "none", X("ovT").textContent = "Titans of the Earth", X("ovP").textContent = "Something enormous is coming up out of the harbor. Fly in, break its will, and drive it back into the ocean before it levels the city.", X("overlay").hidden = !1, X("overlay").classList.add("home"), svPickSet(0), svCLoad("ny").catch(() => {}), svKWait() }
+
+/* ---------- the pause menu ---------- */
+var svPz = 0;
+
+function svPzSet(s) { svPz = s, [X("resB"), X("quitB")].forEach((e, t) => e.classList.toggle("sel", t === s && dn.on)) }
+
+/* runs each time the pause state flips */
+function svPzShow() { M.paused ? (svPzSet(0), ws = !1, dn.fire = !1, dn.burn = !1, vt.KeyE = !1, X("resB").focus({ preventScroll: !0 })) : document.activeElement && document.activeElement.blur() }
+
+/* leave the level for the title page */
+function svQuit() { if (!M.paused) return; M.paused = !1, X("paused").hidden = !0, X("pauseB").textContent = "Pause", v.cut && svCutEnd(), v.on && wo(!1), ge.objs.splice(0).forEach(s => Je.remove(s.m)), [...ui].forEach(s => Oi(s, !0)), _e.visible = !1, M.mode = "menu", document.activeElement && document.activeElement.blur(), svHome() }
+
+/* controller: stick or d-pad to choose, A to press, B or Menu to carry on */
+function svPzPad(s, e, t) { let i = Math.abs(t) > .55 ? Math.sign(t) : Math.abs(e) > .55 ? Math.sign(e) : 0,
+  n = s(13) || s(15) || i > 0 && !dn.mv,
+  o = s(12) || s(14) || i < 0 && !dn.mv;
+ dn.mv = i, (n || o) && svPzSet(n ? 1 : 0), s(1) || s(9) ? Af() : s(0) && (svPz ? svQuit() : Af()) }
+
+/* keys: Esc pauses like P does; while paused, only the menu listens */
+addEventListener("keydown", s => { let e = M.mode === "play" || M.mode === "hunt" || M.mode === "foot"; if (Xc || !e || s.repeat && !M.paused) return; if (s.code === "Escape" && (M.paused || !v.cut)) { s.stopImmediatePropagation(), s.repeat || Af(); return } if (!M.paused || s.code === "KeyP") return;
+ s.stopImmediatePropagation(); if (/^(Arrow|Key[WASD]$)/.test(s.code)) { s.preventDefault(); let t = /Down|Right|KeyS|KeyD/.test(s.code) ? 1 : 0;
+  svPzSet(t), X(t ? "quitB" : "resB").focus({ preventScroll: !0 }) } }, !0);
+
+X("resB").addEventListener("click", () => M.paused && Af()), X("quitB").addEventListener("click", svQuit);
 
 function svPickSet(s) { svPick = s; for (let [e, t] of [
    ["go", 0],
