@@ -5058,7 +5058,7 @@ function Yu() { let s = Di[M.sys];
 function Xa() { if (Vc) { v.on && wo(!1), ge.objs.splice(0).forEach(s => Je.remove(s.m)), _e.visible = !1, svEarthOnly || (X("go").textContent = "Launch"); try { mo ||= new(window.AudioContext || window.webkitAudioContext), mo.resume() } catch {} [...ui].forEach(s => Oi(s, !0)), vi.forEach(s => { s.on = !1, s.m.visible = !1 }), js.splice(0).forEach(s => Je.remove(s)), Object.assign(M, { mode: "play", sys: 0, score: 0, shield: 100, kills: 0, inv: 0, roll: 0, boss: null, paused: !1, nova: .5, pHits: 0, fuel: 1, spd: 1, lives: 3, keepSec: 0, keepWave: 0, secQ: [], spread: 0, rapid: 0 }), Ya.splice(0).forEach(s => Je.remove(s.m)), fe.visible = !M.fp, fe.position.set(0, 0, 0), X("overlay").hidden = !0, Yu(); { let s = M.startSlug || (location.hash || "").slice(1);
    M.startSlug = "", s && Di.forEach((e, t) => e.planets.forEach((i, n) => { Bo(i.n) === s && (t || n) && (M.sys = t, Yu(), M.pl = n, br()) })) } } }
 
-function AM(s) { if (v.on && wo(!1), M.mode = s ? "win" : "over", M.score > Es) { Es = M.score; try { localStorage.setItem("vanguard-best", Es) } catch {} } setTimeout(() => { X("ovT").textContent = s ? "The universe is secure" : "Ship lost", X("ovP").textContent = svEarthOnly && svC ? "The titan is still loose in " + svC.name + ". " + M.score.toLocaleString() + " points." : s ? "The last armada is broken. Final score " + M.score.toLocaleString() + "." : "You reached " + ht().n + " (" + Di[M.sys].name + ") with " + M.score.toLocaleString() + " points.", X("go").textContent = "Play New York", X("overlay").hidden = !1, mn() }, s ? 2200 : 1400) }
+function AM(s) { if (v.on && wo(!1), M.mode = s ? "win" : "over", M.score > Es) { Es = M.score; try { localStorage.setItem("vanguard-best", Es) } catch {} } setTimeout(() => { X("ovT").textContent = s ? "The universe is secure" : "Ship lost", X("ovP").textContent = svEarthOnly && svC ? "The titan is still loose in " + svC.name + ". " + M.score.toLocaleString() + " points." : s ? "The last armada is broken. Final score " + M.score.toLocaleString() + "." : "You reached " + ht().n + " (" + Di[M.sys].name + ") with " + M.score.toLocaleString() + " points.", X("go").textContent = "Fight the titan", X("overlay").hidden = !1, mn() }, s ? 2200 : 1400) }
 
 function PG(s) { let e = pn(),
   t = M.pl === Di[M.sys].planets.length - 1; if ((M.phase === "transit" || M.phase === "surface") && (s *= M.spd), M.pt += s, M.phase === "transit") { let i = M.sp; if (i.rock -= s, i.junk -= s, i.mut -= s, i.rock <= 0 && (Ei.rock(), i.rock = (L(.28, .6) - e * .015) * (ht().lv.rings ? .45 : 1)), i.junk <= 0 && (Ei.junk(), i.junk = L(1, 1.9)), i.mut <= 0 && (Ei.mutant(), i.mut = Math.max(.8, L(1.6, 2.6) - e * .15)), !i.ph && M.pt > 8) { i.ph = 1; for (let n = 0; n < 1 + Math.floor(e / 3); n++) Ei.phantom() }!i.sr && M.pt > 15 && (i.sr = 1, Ei.serpent()), i.cr = (i.cr ?? 6) - s, i.cr <= 0 && (i.cr = 11, zu(Ai(["spread", "rapid", "cluster", "seeker"]), new z(L(-gt, gt), L(-Xt, Xt), -480))), M.pt >= rp && ja() } else if (M.phase === "orbit") { let i = 4 + (e > 3 ? 1 : 0),
@@ -5074,7 +5074,7 @@ function PG(s) { let e = pn(),
 function KG() { M.freed.includes(ht()) || M.freed.push(ht()), X("huntB").hidden = !1, X("huntB").textContent = "Hunt base: " + ht().n, M.phase = "clear", M.pt = 0, M.shield = Math.min(100, M.shield + 20), M.score += 1e3, lt(ht().n + " liberated", "Shields recharged +20"), Te(520, .5, "triangle", .07, 1040), [...ui].forEach(s => {
   (s.kind === "fighter" || s.kind === "drone") && Oi(s) }) }
 
-function mn() { { let t = X("asTB");
+function mn() { X("nukeB").hidden = !0; { let t = X("asTB");
   t && (t.hidden = !(v.on && v.slice && !Kt.on), t.textContent = v.asT ? "Play as the pilot" : "Play as the titan") } X("stopB").hidden = !(v.on && v.asT), X("landB").hidden = !(v.on && !v.asT && v.foot && (!v.foot.on || v.foot.tank)), X("landB").textContent = v.on && v.foot && v.foot.tank ? "Exit tank" : "Land", X("sh").style.width = M.shield + "%", X("shN").textContent = Math.round(M.shield), X("lv").textContent = "\u2665".repeat(Math.max(0, M.lives)) || "none", X("sc").textContent = M.score.toLocaleString(), X("bs").textContent = Math.max(Es, M.score).toLocaleString(); let s = Di[M.sys];
  X("sys").textContent = s.name, X("ph").textContent = M.phase === "transit" ? "Transit to " + ht().n : M.phase === "surface" ? M.pt < 3 ? "Entering " + ht().n + " atmosphere" : M.climb > .2 ? "Climbing " + "\u25B2".repeat(1 + Math.floor(M.climb * 3)) : ht().n + " surface run \xB7 climb over the towers, keep climbing for space" : M.phase === "orbit" ? ht().n + " orbit \xB7 wave " + Math.min(M.wave, 9) : M.phase === "mother" ? "Mothership \xB7 " + (M.coreUp ? "core" : "section " + (M.sec + 1) + " of 3 \xB7 guns left " + ui.filter(t => t.kind === "turret").length) : M.phase === "boss" ? ht().n + " \xB7 flagship" : M.phase === "warp" ? "Hyperspace jump" : ht().n + " liberated", X("dots").innerHTML = s.planets.map((t, i) => `<i class="${i<M.pl||i===M.pl&&M.phase==="clear"?"done":i===M.pl?"now":""}"></i>`).join(""), X("leg").style.width = (M.phase === "transit" ? M.pt / rp * 100 : M.phase === "surface" ? Math.min(1, M.pt / ps) * 100 : 100) + "%", X("boss").hidden = !M.boss, X("bossL").textContent = M.phase === "mother" ? "Mothership core" : "Flagship hull", M.boss && (X("bossB").style.width = Math.max(0, M.boss.hp / M.boss.max * 100) + "%"), X("rollB").classList.toggle("cd", M.rollCd > 0), X("rollB").textContent = M.mode === "foot" ? "Jump" : "Roll", M.mode !== "hunt" && (X("way").textContent = ""), X("nv").style.width = M.nova * 100 + "%", X("fu").style.width = M.fuel * 100 + "%", X("burnB").classList.toggle("cd", M.fuel < .15 && !M.burning); { let t = M.secQ[0];
   X("novaB").classList.toggle("cd", !t && M.nova < 1), X("novaB").textContent = t ? t.type === "seeker" ? "Seeker" : "Cluster" : "Bomb", X("nvL").textContent = t ? "F: " + (t.type === "seeker" ? "Seeker missiles" : "Cluster bombs") + " \xD7" + t.n : M.nova >= 1 ? "F: Nova bomb ready" : "Nova bomb charging", X("pw").textContent = [M.spread > 0 && "Spread " + Math.ceil(M.spread) + "s", M.rapid > 0 && "Rapid " + Math.ceil(M.rapid) + "s"].filter(Boolean).join(" \xB7 ") } let e = Tc();
@@ -5083,7 +5083,7 @@ var vt = {};
 addEventListener("keydown", s => { if (svTkeyd(s)) return; if (s.code === "KeyG" && !s.repeat) { hf(); return } if (s.code === "Space" && v.on && v.asT) { s.preventDefault(), s.repeat || Ep(); return } if (v.on && v.asT && !s.repeat) { if (s.code === "KeyS" || s.code === "ArrowDown") { s.preventDefault(), Pc(); return } if (s.code === "KeyW" || s.code === "ArrowUp") { s.preventDefault(), Pc(!1); return } } if (s.code === "Space" && (M.mode === "foot" || v.on && v.foot.on)) { s.preventDefault(), gp(); return } if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(s.code) && M.mode === "play" && s.preventDefault(), vt[s.code] = !0, (s.code === "KeyF" || s.code === "KeyX") && Zc(), s.code === "KeyT") { let e = Object.keys(Nc);
   Wa(e[(e.indexOf(document.body.dataset.look) + 1) % e.length]) } s.code === "KeyC" && fp(), s.code === "KeyP" && Af(), (s.code === "ShiftLeft" || s.code === "ShiftRight" || s.code === "KeyQ") && up(), s.code === "Enter" && M.mode !== "play" && (svEarthOnly ? M.mode !== "hunt" && !Xc && !X("overlay").hidden && !/BUTTON|SUMMARY|A/.test(document.activeElement.tagName) && svPlay("ny") : Xa()) });
 addEventListener("keyup", s => vt[s.code] = !1);
-addEventListener("keydown", s => { s.code === "KeyL" && !s.repeat && !v.asT && lf(), /^(Key[WASD]|Arrow)/.test(s.code) && (dn.on = !1, M.mAim = !1, M.ptrT = -1e9) });
+addEventListener("keydown", s => { s.code === "KeyL" && !s.repeat && !v.asT && lf(), v.on && !v.asT && (s.code === "Comma" ? svA.step = -1 : s.code === "Period" && (svA.step = 1)), /^(Key[WASD]|Arrow)/.test(s.code) && (dn.on = !1, M.mAim = !1, M.ptrT = -1e9) });
 var ws = !1,
  jx = new $A,
  Fa = new le;
@@ -5098,7 +5098,7 @@ M.mAim = !1;
 M.ax = 0;
 M.ay = 0;
 M.lockT = 0;
-var af = () => (qe.updateMatrixWorld(), jx.setFromCamera(Fa, qe), jx.ray);
+var svFaq = Fa.clone(), af = () => (qe.updateMatrixWorld(), jx.setFromCamera(M.mAim && M.rawY !== void 0 ? svFaq.set(Fa.x, M.rawY) : Fa, qe), jx.ray);
 
 function lp(s, e, t, i) { let n = s.origin,
   o = s.direction; for (let r = e; r < t; r += i) { let a = n.x + o.x * r,
@@ -5114,7 +5114,7 @@ function hp(s, e, t) { let i = s.origin,
    l = Math.hypot(A, c, h); if (l > (v.city && a === b.E ? t * 3.4 : t) || l < 12) continue; let u = Math.acos(Ee((A * n.x + c * n.y + h * n.z) / l, -1, 1));
   (v.city && a === b.E && (u = Math.max(0, u - Math.min(.3, 70 / l)))), u < o && (o = u, r = a) } return r }
 var hM = s => { dn.on = !1; let e = xo.getBoundingClientRect();
- let t = M.flip && svPlane() ? -1 : 1, i = s.pointerType === "touch" ? .25 * t : 0; Fa.set((s.clientX - e.left) / e.width * 2 - 1, -((s.clientY - e.top) / e.height * 2 - 1) * t), xo.classList.toggle("fly", svPlane() && s.pointerType !== "touch"), M.mAim = s.pointerType !== "touch", M.mx = Ee(Fa.x * 1.15, -1, 1), M.my = Ee(Fa.y * 1.15 + i, -1, 1), M.touch = s.pointerType === "touch", M.tch = Ee((.72 - (s.clientY - e.top) / e.height) * 3, -1, 1), M.ptrT = performance.now(), M.tx = Ee(((s.clientX - e.left) / e.width * 2 - 1) * 1.15, -1, 1) * gt, M.ty = M.my * Xt * (M.flip && v.on && v.asT ? -1 : 1) };
+ let t = M.flip && svPlane() ? -1 : 1, i = s.pointerType === "touch" ? .25 * t : 0; Fa.set((s.clientX - e.left) / e.width * 2 - 1, -((s.clientY - e.top) / e.height * 2 - 1) * t), xo.classList.toggle("fly", svPlane() && s.pointerType !== "touch"), M.mAim = s.pointerType !== "touch", M.rawY = 1 - (s.clientY - e.top) / e.height * 2, M.mx = Ee(Fa.x * 1.15, -1, 1), M.my = Ee(Fa.y * 1.15 + i, -1, 1), M.touch = s.pointerType === "touch", M.tch = Ee((.72 - (s.clientY - e.top) / e.height) * 3, -1, 1), M.ptrT = performance.now(), M.tx = Ee(((s.clientX - e.left) / e.width * 2 - 1) * 1.15, -1, 1) * gt, M.ty = M.my * Xt * (M.flip && v.on && v.asT ? -1 : 1) };
 xo.addEventListener("pointermove", s => {
  (s.pointerType !== "touch" || ws) && hM(s) });
 xo.addEventListener("pointerdown", s => { if (s.button === 2) { Zc(); return } ws = !0, hM(s); try { xo.setPointerCapture(s.pointerId) } catch {} });
@@ -5182,10 +5182,10 @@ function cf() { Kt.on && (Kt.on = !1, X("tourCard").hidden = !0), v.on && wo(!1)
    S.material.opacity = .3, S.scale.setScalar(.7), S.position.set(0, 1.7, 1.3), l.add(S), a.ckLegs = [-.3, .3].map((O, T) => { let Q = new de;
     Q.position.set(O, .75, 0); let H = new K(new ct(.07, .07, .75, 6), f);
     H.position.y = -.37; let F = new K(new st(.3, .06, .45), f); return F.position.set(0, -.74, -.12), Q.add(H, F), Q.userData.ph = T ? 1 : -1, l.add(Q), Q }), a.ckWings = [-1, 1].map(O => { let T = new de;
-    T.position.set(O * .62, 1.5, 0); let Q = new K(new xt(.5, 10, 8), u); return Q.scale.set(.25, .7, 1), Q.position.y = -.2, T.add(Q), T.userData.sg = O, l.add(T), T }), l.scale.setScalar(1.15 / A), _e.add(l), a.chars.chicken = l } let h = "chicken"; try { h = localStorage.getItem("vanguard-pilot2") || "chicken" } catch {} dM(h) } Vc = !0, s.disabled = !1, s.textContent = svEarthOnly ? "Play New York" : "Launch", X("sfGo").disabled = X("tnGo").disabled = X("tsGo").disabled = !1, X("explorer").style.opacity = 1, svEarthOnly ? svHome() : uM(), window.__g.loaded = Object.keys(Gc).length + Object.keys(Pg).length, window.__g.trees = $n.length, M.mode === "menu" && (br(), X("banner").classList.remove("on")) })();
+    T.position.set(O * .62, 1.5, 0); let Q = new K(new xt(.5, 10, 8), u); return Q.scale.set(.25, .7, 1), Q.position.y = -.2, T.add(Q), T.userData.sg = O, l.add(T), T }), l.scale.setScalar(1.15 / A), _e.add(l), a.chars.chicken = l } let h = "chicken"; try { h = localStorage.getItem("vanguard-pilot2") || "chicken" } catch {} dM(h) } Vc = !0, s.disabled = !1, s.textContent = svEarthOnly ? "Fight the titan" : "Launch", X("sfGo").disabled = X("tnGo").disabled = X("tsGo").disabled = !1, X("explorer").style.opacity = 1, svEarthOnly ? svHome() : uM(), window.__g.loaded = Object.keys(Gc).length + Object.keys(Pg).length, window.__g.trees = $n.length, M.mode === "menu" && (br(), X("banner").classList.remove("on")) })();
 document.querySelectorAll("[data-look-btn]").forEach(s => s.addEventListener("click", () => Wa(s.dataset.lookBtn)));
 document.querySelectorAll("[data-pilot]").forEach(s => s.addEventListener("click", () => dM(s.dataset.pilot))); { let s = "real"; try { s = localStorage.getItem("vanguard-look") || "real" } catch {} Wa(s) } X("go").addEventListener("click", () => svEarthOnly ? svPlay("ny") : Xa()), X("sfGo").addEventListener("click", () => svPlay("sf")), X("tnGo").addEventListener("click", () => svPlay("ny", "titan")), X("tsGo").addEventListener("click", () => svPlay("sf", "titan")); { let s = document.createElement("button");
- s.type = "button", s.id = "asTB", s.hidden = !0, s.textContent = "Play as the titan", X("tourB").before(s), s.addEventListener("click", () => { hf(), s.blur() }) } X("landB").addEventListener("click", lf);
+ s.type = "button", s.id = "asTB", s.hidden = !0, s.textContent = "Play as the titan", X("tourB").before(s), s.addEventListener("click", () => { hf(), s.blur() }) } X("landB").addEventListener("click", lf), X("nukeB").addEventListener("click", svNuke);
 X("tourNext").addEventListener("click", Vu);
 X("tourLook").addEventListener("click", () => { let s = Object.keys(Nc);
  Wa(s[(s.indexOf(document.body.dataset.look) + 1) % s.length]) });
@@ -5205,7 +5205,7 @@ X("muteB").addEventListener("click", () => { Uu = !Uu, X("muteB").textContent = 
 document.addEventListener("visibilitychange", () => { document.hidden && M.mode === "play" && !M.paused && Af() });
 
 function dp(s) { if (M.lives--, M.lives <= 0) { _e.visible = !1, s === "foot" && (M.mode = "play"), AM(!1); return } let e = M.lives === 1 ? "Last life" : M.lives + " lives left"; if (M.shield = 100, M.inv = 3, M.roll = 0, vi.forEach(n => { n.on = !1, n.m.visible = !1 }), s === "foot") { fM(e); return } if (s === "hunt") { let n = v.foot;
-  v.foot = { on: !0, x: n.x, z: n.z, yaw: n.yaw, y: 0, vy: 0, air: !1, hp: 3, t: n.t, dead: 0, plane: n.plane || null }, M.shield = 60, M.nova = 1, _e.visible = !0, n.plane || (fe.visible = !1), lt("Life lost", e + " \xB7 back on your feet where you fell"), Te(300, .5, "triangle", .06, 600), mn(); return } [...ui].forEach(n => Oi(n, !0)), M.mode = "play", fe.position.set(0, 0, 0), fe.rotation.set(0, 0, 0), M.tx = M.ty = 0, fe.visible = !M.fp, Ms.visible = !M.fp, X("cock").hidden = !M.fp, _e.visible = !1; let t = ht().seq,
+  v.foot = { on: !0, x: n.x, z: n.z, yaw: n.yaw, y: 0, vy: 0, air: !1, hp: 3, t: n.t, dead: 0, fn: n.fn, ra: -1, plane: n.plane || null }, M.shield = 60, M.nova = 1, _e.visible = !0, n.plane || (fe.visible = !1), lt("Life lost", e + " \xB7 back on your feet where you fell"), Te(300, .5, "triangle", .06, 600), mn(); return } [...ui].forEach(n => Oi(n, !0)), M.mode = "play", fe.position.set(0, 0, 0), fe.rotation.set(0, 0, 0), M.tx = M.ty = 0, fe.visible = !M.fp, Ms.visible = !M.fp, X("cock").hidden = !M.fp, _e.visible = !1; let t = ht().seq,
   i = t[Math.min(M.step, t.length - 1)];
  i === "mother" && (M.keepSec = M.sec), i === "orbit" && (M.keepWave = Math.max(0, M.wave - 1)), M.boss = null, tn.visible = !1, Wc(i), lt("Life lost", e + " \xB7 picking up where you left off"), Te(300, .5, "triangle", .06, 600), mn() }
 var kG = Ri(64, 64, s => { s.fillStyle = "#fff", s.font = "bold 54px sans-serif", s.textAlign = "center", s.textBaseline = "middle", s.fillText("Z", 32, 34) }),
@@ -5246,7 +5246,7 @@ function gM(s) { _e.userData.limbs.forEach(e => e.rotation.x = ge.air ? e.userDa
 function Pc(s) { if (svTon()) return svTpunch(); if (v.on && v.asT) { Le.halt = s === void 0 ? !Le.halt : s; return } if (!(v.on && v.foot.on) || v.foot.dead) return; let e = v.foot;
  e.halt = s === void 0 ? !e.halt : s, Te(e.halt ? 220 : 440, .1, "sine", .04, e.halt ? 160 : 620) }
 
-function gp() { if (v.on && v.foot.on) { let s = v.foot;!s.air && !s.dead && !s.tank && (s.vy = 12, s.air = !0, Te(420, .18, "sine", .05, 760)); return } M.mode === "foot" && !ge.air && (ge.vy = 13.5, ge.air = !0, Te(420, .18, "sine", .05, 760)) }
+function gp() { if (v.on && v.foot.on) { if (v.foot.ch) return; let s = v.foot;!s.air && !s.dead && !s.tank && (s.vy = 12, s.air = !0, Te(420, .18, "sine", .05, 760)); return } M.mode === "foot" && !ge.air && (ge.vy = 13.5, ge.air = !0, Te(420, .18, "sine", .05, 760)) }
 
 function Vg() { if (!(M.inv > 0)) { ge.hp--, M.shield = ge.hp * 20, M.inv = 1.2, M.shake = bn ? 0 : .4; for (let s of ["flash", "glitch"]) X(s).classList.remove("on"), X(s).offsetWidth, X(s).classList.add("on");
   Te(140, .3, "sawtooth", .09, 50), ge.hp <= 0 && ZG() } }
@@ -6427,7 +6427,7 @@ function c8(s) { let e = svTitan(),
      x = h.r + L(8, a);
     l = h.x + Math.cos(d) * x, u = h.z + Math.sin(d) * x } while (!gn(l, u) && ++f < 30);
    gn(l, u) && A(l, u) } };
- if (v.city) { svWildReset(), IM(), IM(); return } o(v.clusters.length, 60, (r, a) => yi("aa", a8(), r, a, { r: 3.6, hp: 6, top: ei(r, a) + 7 })), o(Math.round(v.clusters.length * .6), 80, (r, a) => yi("tank", yM(1.5), r, a, { r: 4.5, hp: 7, dir: L(0, 6.28) })); for (let r = 0; r < 6; r++) IM() }
+ if (v.city) { svWildReset(), svNukeReset(), svPartsReset(), IM(), IM(); return } o(v.clusters.length, 60, (r, a) => yi("aa", a8(), r, a, { r: 3.6, hp: 6, top: ei(r, a) + 7 })), o(Math.round(v.clusters.length * .6), 80, (r, a) => yi("tank", yM(1.5), r, a, { r: 4.5, hp: 7, dir: L(0, 6.28) })); for (let r = 0; r < 6; r++) IM() }
 
 function Ku(s, e, t, i) { b.jump = { t: 0, dur: t, h: i, x0: b.x, z0: b.z, x1: Ee(s, -kt + 60, kt - 60), z1: Ee(e, -en + 60, en - 60) }, b.mode = "jump", b.swing = 0, Te(75, .8, "sawtooth", .08, 200) }
 
@@ -6499,7 +6499,7 @@ function RM0(s, e, t, i, n, o) { if (!b.on || svCTitan(s, e, t, i)) return; let 
    G < .62 && !b.lhGone && (b.lhGone = 1, D(C[C.length - 1]), r("Its armor is cracking", "Keep hitting it")), G < .42 && !b.wkGone && (b.wkGone = 1, D(C[C.length - 1]), r("The titan staggers", "It is weakening")), G < .3 && !b.hornGone && (b.hornGone = 1, a.head.children.filter(O => O.geometry && O.geometry.type === "ConeGeometry" && O.position.y > 8).slice(0, 4).forEach(D)), G < .2 && !b.finGone && (b.finGone = 1, a.body.children.filter(O => O.material && O.material.transparent).slice(0, 2).forEach(D), r("The titan is badly hurt", "Nearly there")) } let w = A.hp < A.max * .33 ? 2 : A.hp < A.max * .66 ? 1 : 0; if (w > b.stage && (b.stage = w, r(w === 1 ? "The titan is wounded" : "The titan is enraged", "It moves faster and its breath lasts longer"), Te(50, 2, "sawtooth", .1, 130), !v.asT))
    for (let G = 0; G < 3; G++) IM() } b.roarT = Math.max(0, (b.roarT || 0) - s), b.anger = Math.max(0, (b.anger || 0) - s * .8), b.hurtT = Math.max(0, (b.hurtT || 0) - s), a.body.rotation.x = .62 - Math.sin(Math.PI * b.hurtT / .4) * .2, a.head.rotation.z = Math.sin(b.hurtT * 40) * .12 * (b.hurtT > 0 ? 1 : 0); for (let p of [...b.falling || []]) { p.vy -= 40 * s, p.o.position.x += p.vx * s, p.o.position.y += p.vy * s, p.o.position.z += p.vz * s, p.o.rotation.x += p.sx * s, p.o.rotation.z += p.sz * s; let w = Math.max(ei(p.o.position.x, p.o.position.z), rt.WL);
   p.o.position.y <= w + 1 && (p.o.position.y = w + 1, it(p.o.position, 12102812, 9, .5, 2), b.falling.splice(b.falling.indexOf(p), 1)) } b.swT = (b.swT ?? 2) - s, !v.asT && !h && l < 95 && t < y + 175 && t > y - 30 && b.swT <= 0 && b.rise >= 1 && (!v.city || b.mad > 0) && (b.swT = 3.2, b.swing = .7, b.swHit = .34, b.face = Math.max(b.face, 1.2)), b.swHit > 0 && (b.swHit -= s, b.swHit <= 0 && !h && l < 88 && t < y + 180 && t > y - 30 && Wu("Swatted out of the sky", "Stay out of arm\u2019s reach, or roll through. A tank is waiting just ahead: run into it to drive")); { let p = g - b.yaw; for (; p > Math.PI;) p -= Math.PI * 2; for (; p < -Math.PI;) p += Math.PI * 2; let w = Math.abs(p) > 1.9;
-  b.tailT -= s, b.tail = Math.max(0, b.tail - s), !v.asT && b.tailT <= 0 && w && l < (h ? 120 : 165) && l > 30 && t < y + 95 && t > y - 40 && b.rise >= 1 && (!v.city || b.mad > 0) && (b.tailT = 3.4 - b.stage * .5, b.tail = .8, b.tailHit = .38, b.tailDir = p > 0 ? 1 : -1, Te(90, .5, "sawtooth", .07, 40)), b.tailHit > 0 && (b.tailHit -= s, b.tailHit <= 0 && w && l < (h ? 115 : 160) && t < y + 100 && t > y - 45 && (h ? M.inv <= 0 && (Kc(), r("Batted by its tail", "Keep out from behind it")) : Wu("Batted by its tail", "Keep out from behind it, or roll through. A tank is waiting just ahead: run into it to drive"))) } if (b.flash = Math.max(0, b.flash - s), a.skin.emissiveIntensity = b.flash > 0 ? .55 : 0, b.vol > 0 && !v.asT && (b.volT -= s, b.volT <= 0)) { b.volT = .16, b.vol--; let p = vi.find(w => !w.on); if (p) { let w = b.x + Math.sin(b.yaw) * 80,
+  b.tailT -= s, b.tail = Math.max(0, b.tail - s), !v.asT && b.tailT <= 0 && !svLb.lost.tail && w && l < (h ? 120 : 165) && l > 30 && t < y + 95 && t > y - 40 && b.rise >= 1 && (!v.city || b.mad > 0) && (b.tailT = 3.4 - b.stage * .5, b.tail = .8, b.tailHit = .38, b.tailDir = p > 0 ? 1 : -1, Te(90, .5, "sawtooth", .07, 40)), b.tailHit > 0 && (b.tailHit -= s, b.tailHit <= 0 && w && l < (h ? 115 : 160) && t < y + 100 && t > y - 45 && (h ? M.inv <= 0 && (Kc(), r("Batted by its tail", "Keep out from behind it")) : Wu("Batted by its tail", "Keep out from behind it, or roll through. A tank is waiting just ahead: run into it to drive"))) } if (b.flash = Math.max(0, b.flash - s), a.skin.emissiveIntensity = b.flash > 0 ? .55 : 0, b.vol > 0 && !v.asT && (b.volT -= s, b.volT <= 0)) { b.volT = .16, b.vol--; let p = vi.find(w => !w.on); if (p) { let w = b.x + Math.sin(b.yaw) * 80,
     G = b.z + Math.cos(b.yaw) * 80,
     C = y + 118,
     D = 125,
@@ -6599,7 +6599,7 @@ function DM(s) { v.planet = s; svCPre(s); yt.clear(), b.on = !1, v.asT = !1, Le.
 function qa(s, e) { if (svCGate(s, e)) return; if (Vc) { try { mo ||= new(window.AudioContext || window.webkitAudioContext), mo.resume() } catch {} if ([...ui].forEach(t => Oi(t, !0)), vi.forEach(t => { t.on = !1, t.m.visible = !1 }), Ti.forEach(t => { t.on = !1, t.m.visible = !1 }), js.splice(0).forEach(t => Je.remove(t)), DM(s), v.prev = M.phase, v.foot = { on: !1 }, _e.visible = !1, _e.rotation.y = 0, Object.assign(v, { on: !0, x: 0, z: 0, y: It(0, 0) + 45, yaw: L(0, 6.28), t: 0, found: !1, intel: 0, won: 0, ret: e, edge: 0, planet: s }), v.slice) { svCStart() } e || Object.assign(M, { lives: 3, score: 0, shield: 100, kills: 0, nova: 1, fuel: 1, secQ: [], spread: 0, rapid: 0 }), Object.assign(M, { mode: "hunt", inv: 2, roll: 0, paused: !1, boss: null, surfK: 0, motherK: 0 }), xs.visible = !0, yt.visible = !0, Fn.visible = $i.visible = tn.visible = !1, vr.forEach(t => t.visible = !1), Ka.visible = !1, ef.visible = !1, Ms.visible = !1, fe.visible = !M.fp, X("overlay").hidden = !0, X("map").hidden = !1, Je.background.set(v.sky), Je.fog.color.set(v.sky), Je.fog.far = v.vis, Xu.threshold = 1.05, qu.intensity = .95, lt(v.slice ? "Earth \xB7 the titan" : "Ground hunt \xB7 " + v.name, v.slice ? "San Francisco is ahead: fly through the Golden Gate. A titan is rising in the bay behind it. Climb high to cross oceans fast. Press G to play as the titan instead" : "Find the hidden base and destroy its command bunker"), Jc.color.set(v.slice ? 16763024 : 16773597), v.slice && (v.found = !0), v.cut = null, v.city && !v.asT && svCutStart("rise") } }
 
 function wo(s) { document.querySelector(".deck").classList.remove("titan"), X("shT").textContent = "Shields"; if (v.asT = !1, ka.value = 0, (qe.far !== 6e3 || qe.near !== .1) && (qe.far = 6e3, qe.near = .1, qe.updateProjectionMatrix()), fe.userData.s0 && fe.scale.setScalar(fe.userData.s0), Jc.color.set(16773597), b.on = !1, v.on = !1, v.foot = { on: !1 }, _e.visible = !1, _e.rotation.y = 0, Fc.forEach(e => e.visible = !1), yt.visible = !1, X("map").hidden = !0, Ka.visible = !0, ef.visible = !0, Ms.visible = !M.fp, is.splice(0).forEach(e => Je.remove(e.m)), vi.forEach(e => { e.on = !1, e.m.visible = !1 }), Ti.forEach(e => { e.on = !1, e.m.visible = !1 }), fe.position.set(0, 0, 0), fe.rotation.set(0, 0, 0), qe.position.set(0, 3.2, 15), s && v.ret) M.mode = "play", M.shield = Math.min(100, M.shield + 30), v.prev === "clear" ? (M.phase = "clear", M.pt = 2.6) : br();
- else if (s) { if (M.mode = "over", M.score > Es) { Es = M.score; try { localStorage.setItem("vanguard-best", Es) } catch {} } X("ovT").textContent = v.slice ? (v.city ? v.city.name + " is saved" : "The titan has fallen") : "Base destroyed", X("ovP").textContent = (v.city ? "The titan has gone back to the ocean. " + v.city.razed + (v.city.razed === 1 ? " building" : " buildings") + " lost, " : v.slice ? "You brought down the titan and saved Earth with " : "You found and destroyed the hidden base on " + v.name + " with ") + M.score.toLocaleString() + " points.", X("go").textContent = "Play New York", X("overlay").hidden = !1, mn() } }
+ else if (s) { if (M.mode = "over", M.score > Es) { Es = M.score; try { localStorage.setItem("vanguard-best", Es) } catch {} } X("ovT").textContent = v.slice ? (v.city ? v.city.name + " is saved" : "The titan has fallen") : "Base destroyed", X("ovP").textContent = (v.city ? "The titan has gone back to the ocean. " + v.city.razed + (v.city.razed === 1 ? " building" : " buildings") + " lost, " : v.slice ? "You brought down the titan and saved Earth with " : "You found and destroyed the hidden base on " + v.name + " with ") + M.score.toLocaleString() + " points.", X("go").textContent = "Fight the titan", X("overlay").hidden = !1, mn() } }
 
 function vM(s, e, t, i, n, o) { svBeastStep(s, e, t, i); if (v.slice && (RM(s, e, t, i, n * (v.foot.on ? 12 : 44), o * (v.foot.on ? 12 : 44)), v.rgT = (v.rgT || 0) - s, v.rgT <= 0)) { v.rgT = .7; let a = mp(e, i);
   a[0] !== v.slN && (v.slN = a[0], v.t > 3 && !v.won && lt(a[0], a[1])) } if (v.won) return;
@@ -6623,7 +6623,7 @@ function l8(s) { let e = v.objs.filter(r => r.kind === "scenery" && r.hp > 0 && 
   ki(a, 9999), o++ } t.n >= 2 && (it(dt.set(s.x, s.y + 6, s.z), 16767392, t.n === 2 ? 70 : 130, .9, 10), M.shake = bn ? 0 : Math.max(M.shake, t.n === 2 ? .6 : .9)) }
 
 function h8(s, e, t, i) { svCBlast(s, e, t), v.city && b.on && !v.asT && Math.hypot(s.x - b.x, s.z - b.z) < 34 + e && s.y < b.E.top + 6 && svCHitFx(s, 9); i && l8(s), it(s, 16756810, e * 2.4, .55, 4), M.shake = bn ? 0 : Math.max(M.shake, .35), Te(100, .6, "sawtooth", .08, 40); for (let n of [...v.objs])
-  if (n.hp > 0) { let o = Math.hypot(n.x - s.x, n.z - s.z);
+  if (v.city && n === b.E && !v.asT) svPartBlast(s, e, t); else if (n.hp > 0) { let o = Math.hypot(n.x - s.x, n.z - s.z);
    o < e + n.r && ki(n, Math.max(2, Math.round(t * (1 - .7 * o / (e + n.r))))) } }
 var ci = { falls: [], act: [], deb: null, rub: null, dn: 0, rn: 0, d: new Zt, c: new Oe };
 
@@ -6658,11 +6658,11 @@ function ki(s, e) { if (v.city && s === b.E && !v.asT) { if (b.ret || v.cut || b
 
 function ku(s) { M.misCd = Math.max(0, (M.misCd || 0) - s); for (let e of [...is]) { if (e.mis) { e.t += s; let n = e.m.position; if (e.t < e.ign) e.v.y -= 22 * s;
    else { let o = e.t - e.ign,
-     r = e.tg && e.tg.hp > 0 && v.objs.includes(e.tg) ? dt.set(e.tg.x, (e.tg.y + e.tg.top) / 2, e.tg.z) : dt.copy(e.pt),
+     r = e.tg && e.tg.hp > 0 && v.objs.includes(e.tg) ? v.city && e.tg === b.E && !v.asT ? svPartPt(e.pa) : dt.set(e.tg.x, (e.tg.y + e.tg.top) / 2, e.tg.z) : dt.copy(e.pt),
      a = Math.min(210, 70 + o * 240);!(e.tg && e.tg.hp > 0) && n.distanceTo(e.pt) < 12 && (e.t = 99), r.sub(n).normalize().multiplyScalar(a), e.v.lerp(r, Math.min(1, s * (3 + o * 5))), e.fl.scale.setScalar(2.6 + re() * 1.2), o < .12 && Te(520, .4, "sawtooth", .03, 120), e.sm = (e.sm || 0) - s, e.sm <= 0 && (e.sm = .035, it(dt.set(n.x - e.v.x * .012, n.y - e.v.y * .012, n.z - e.v.z * .012), re() < .25 ? 16756810 : 13158600, 2.4 + o * 1.2, .55, 0)) } e.m.lookAt(n.x + e.v.x, n.y + e.v.y, n.z + e.v.z) } else e.v.y -= (e.g || 42) * s;
   e.m.position.addScaledVector(e.v, s); let t = e.m.position,
    i = e.mis && e.t > 6 || !!v.city && (!e.mis || e.t > e.ign + .15) && svCAt(t.x, t.y, t.z, 1) >= 0; for (let n of v.objs)
-   if (n.hp > 0 && (!e.foe || n === b.E) && (n.kind !== "scenery" || e.mis && e.t > e.ign + .15) && Math.hypot(n.x - t.x, n.z - t.z) < n.r + 1.2 && t.y < n.top + 1.5 && (n.kind !== "flyer" || t.y > n.y - 3)) { i = !0; break }(i || t.y <= Math.max(It(t.x, t.z), v.sea ?? -1e9) + .5) && (e.foe ? (it(t, 16756810, 46, .5, 5), Te(100, .5, "sawtooth", .06, 40), v.asT && Math.hypot(t.x - b.x, t.z - b.z) < 62 && ki(b.E, e.dmg)) : h8(t, e.rad || 26, e.dmg || 16, e.mis), Je.remove(e.m), is.splice(is.indexOf(e), 1)) } }
+   if (n.hp > 0 && (!e.foe || n === b.E) && (n.kind !== "scenery" || e.mis && e.t > e.ign + .15) && (v.city && n === b.E && !v.asT ? svPartAt(t, 4) >= 0 : Math.hypot(n.x - t.x, n.z - t.z) < n.r + 1.2 && t.y < n.top + 1.5) && (n.kind !== "flyer" || t.y > n.y - 3)) { i = !0; break }(i || t.y <= Math.max(It(t.x, t.z), v.sea ?? -1e9) + .5) && (e.foe ? (it(t, 16756810, 46, .5, 5), Te(100, .5, "sawtooth", .06, 40), v.asT && Math.hypot(t.x - b.x, t.z - b.z) < 62 && ki(b.E, e.dmg)) : h8(t, e.rad || 26, e.dmg || 16, e.mis), Je.remove(e.m), is.splice(is.indexOf(e), 1)) } }
 
 function g8(s) { d8(s); for (let e of v.wrecks || [])
   if (e.fall) { e.vy -= 40 * s, e.x += e.vx * s, e.z += e.vz * s, e.y += e.vy * s, v.slice && ei(e.x, e.z) < -50 && (e.x -= e.vx * s, e.z -= e.vz * s, e.vx = e.vz = 0); let t = Math.max(It(e.x, e.z), v.sea ?? -1e9);
@@ -6681,24 +6681,24 @@ function Zu(s) { if (v.city) { g8(s), v.mapT -= s, v.mapT <= 0 && (v.mapT = .1, 
   t.save(), t.translate(a[0], a[1]), t.rotate(v.yaw), t.fillStyle = "#7dffb0", t.beginPath(), t.moveTo(0, -7), t.lineTo(5, 5), t.lineTo(-5, 5), t.closePath(), t.fill(), t.restore() } }
 
 function lf() { if (!v.on || v.won) return; if (v.foot.on) { let e = v.foot; if (e.tank) { let t = e.tank; e.gy = void 0, t.m.userData.beam && (t.m.userData.beam.visible = !0);
-   t.m.visible = !0, e.tank = null, e.noRide = 2.5, e.x += Math.cos(e.yaw) * 7, e.z += Math.sin(e.yaw) * 7, M.inv = Math.max(M.inv, 1), lt("Out of the tank", "Walk back into it to drive again. Your plane is " + (e.plane ? "at the green light" : "on its way")), Te(300, .3, "triangle", .05, 160) } else lt("Your plane is " + (e.plane ? "at the green light" : "on its way"), "Run to it to take off again"); return } let s = Math.max(It(v.x, v.z), v.sea ?? -1e9); if (It(v.x, v.z) < (v.sea ?? -1e9) + .5 || v.slice && ei(v.x, v.z) < -50) { lt("Cannot land here", "Find open ground"); return } if (v.y - s > (v.city ? 260 : 70)) { lt("Too high to land", "Come down below 70 m"); return } { let e = svFree(v.x, v.z, 5); It(e[0], e[1]) > (v.sea ?? -1e9) + .5 && ([v.x, v.z] = e), v.city && (svCOpen(), s = It(v.x, v.z)) } v.foot = { on: !0, x: v.x, z: v.z, yaw: v.yaw, y: Math.max(0, v.y - s), vy: 0, air: !0, hp: 3, t: 0, dead: 0, sv: 0, plane: { x: v.x - Math.sin(v.yaw) * 9, z: v.z + Math.cos(v.yaw) * 9, y: s + 1.4, t: 9 } }, svCRide(v.x, v.z, v.yaw), M.inv = 2, fe.visible = !1, _e.visible = !0, lt("Landed", "You are on foot. Your plane waits at the green light"), Te(300, .3, "triangle", .05, 160) }
+   t.m.visible = !0, e.tank = null, e.noRide = 2.5, e.x += Math.cos(e.yaw) * 7, e.z += Math.sin(e.yaw) * 7, M.inv = Math.max(M.inv, 1), lt("Out of the tank", "Walk back into it to drive again. Your plane is " + (e.plane ? "at the green light" : "on its way")), Te(300, .3, "triangle", .05, 160) } else lt("Your plane is " + (e.plane ? "at the green light" : "on its way"), "Run to it to take off again"); return } if (svEject()) return; let s = Math.max(It(v.x, v.z), v.sea ?? -1e9); if (It(v.x, v.z) < (v.sea ?? -1e9) + .5 || v.slice && ei(v.x, v.z) < -50) { lt("Cannot land here", "Find open ground"); return } if (v.y - s > (v.city ? 260 : 70)) { lt("Too high to land", "Come down below 70 m"); return } { let e = svFree(v.x, v.z, 5); It(e[0], e[1]) > (v.sea ?? -1e9) + .5 && ([v.x, v.z] = e), v.city && (svCOpen(), s = It(v.x, v.z)) } v.foot = { on: !0, x: v.x, z: v.z, yaw: v.yaw, y: Math.max(0, v.y - s), vy: 0, air: !0, hp: 3, t: 0, dead: 0, sv: 0, plane: { x: v.x - Math.sin(v.yaw) * 9, z: v.z + Math.cos(v.yaw) * 9, y: s + 1.4, t: 9 } }, svCRide(v.x, v.z, v.yaw), M.inv = 2, fe.visible = !1, _e.visible = !0, lt("Landed", "You are on foot. Your plane waits at the green light"), Te(300, .3, "triangle", .05, 160) }
 
 function Wu(s, e) { if (!v.on || v.asT || v.foot.on || v.won || M.inv > 0 || M.roll > 0) return !1; if (v.city) { if (b.ret) return !1; let t = Math.atan2(v.x - b.x, v.z - b.z); Ns(40), M.inv = 1.6, svRumble(1, 1, 320), v.x += Math.sin(t) * 26, v.z += Math.cos(t) * 26, v.y += 18, v.yaw = Math.PI - t, M.shield > 0 && lt("Hit by the titan", "Keep your distance and shoot from further out"); return !0 }
  M.shield = 0, M.shake = bn ? 0 : .8; for (let t of ["flash", "glitch"]) X(t).classList.remove("on"), X(t).offsetWidth, X(t).classList.add("on"); return fe.visible = !1, OM(s, e), !0 }
 
 function OM(s, e) { { let o = svFree(v.x, v.z, 6); !v.slice || ei(o[0], o[1]) > 0 ? [v.x, v.z] = o : 0 } let t = Math.max(It(v.x, v.z), v.sea ?? -1e9);
- ka.value = 0, qe.near !== .1 && (qe.near = .1, qe.updateProjectionMatrix()), fe.userData.s0 && fe.scale.setScalar(fe.userData.s0), v.foot = { on: !0, x: v.x, z: v.z, yaw: v.yaw, y: Math.max(0, v.y - t), vy: 0, air: !0, hp: 3, t: 0, dead: 0, plane: null }, M.shield = 60, M.inv = 2.5, M.nova = 1, fe.visible = !1, _e.visible = !0, v.foot.drop = !0; { let i = Xx();
+ ka.value = 0, qe.near !== .1 && (qe.near = .1, qe.updateProjectionMatrix()), fe.userData.s0 && fe.scale.setScalar(fe.userData.s0), v.foot = { on: !0, x: v.x, z: v.z, yaw: v.yaw, y: Math.max(0, v.y - t), vy: 0, air: !0, hp: 3, t: 0, dead: 0, plane: null }, M.shield = 60, M.inv = 2.5, M.nova = 1, fe.visible = !1, _e.visible = !0, v.foot.drop = !0, v.city && svChuteStart(0); { let i = Xx();
   i.position.set(v.x, v.y, v.z), i.rotation.set(0, -v.yaw, .2), yt.add(i), (v.wrecks ||= []).push({ m: i, x: v.x, y: v.y, z: v.z, vx: Math.sin(v.yaw) * 34, vz: -Math.cos(v.yaw) * 34, vy: 0, fall: !0, t: 0 }) } it(fe.position, 8257504, 30, 1, 14), lt(s || "Shot down over " + (v.slN || v.name.split(",")[0]), e || "A tank is waiting just ahead: run into it to drive. L gets you out again. A new plane will come for you"), Te(90, 1.2, "sawtooth", .08, 40) }
 
 function Kc() { let s = v.foot; if (!(M.inv > 0 || s.dead)) { if (s.tank) { if (s.tankHp--, M.inv = .5, M.shake = bn ? 0 : .3, Te(140, .3, "sawtooth", .09, 50), s.tankHp <= 0) { let e = s.tank;
     it(e.m.position, 16753210, 26, .8, 12), yt.remove(e.m), v.objs.splice(v.objs.indexOf(e), 1), s.tank = null, M.inv = 2, lt("Tank destroyed", "Back on foot") } return } s.hp--, M.shield = s.hp * 20, M.inv = 1.2, M.shake = bn ? 0 : .4; for (let e of ["flash", "glitch"]) X(e).classList.remove("on"), X(e).offsetWidth, X(e).classList.add("on"); if (Te(140, .3, "sawtooth", .09, 50), s.hp <= 0) { s.dead = 2.8; let e = _e.userData;
    ge.sleep = e.char === "chicken" || e.char === "robot", e.char === "robot" && e.act && e.act.Sitting && (e.act.Sitting.reset().fadeIn(.25).play(), e.cur && e.act[e.cur] && e.act[e.cur].fadeOut(.25), e.cur = "Sitting"), ge.sleep ? lt("Powering down", "Going to sleep") : (_e.visible = !1, it(_e.position, 16747050, 14, .7, 8)) } } }
 
-function p8(s) { let e = v.foot,
+function p8(s) { if (v.foot.ch) { svChuteStep(v.foot, s); return } let e = v.foot,
   t = v.planet,
   i = _e.userData;
  e.t += s, v.t += s, ge.t = e.t, ge.air = e.air; { let E = (vt.KeyD || vt.ArrowRight ? 1 : 0) - (vt.KeyA || vt.ArrowLeft ? 1 : 0);
-  } let n = Math.max(It(e.x, e.z), v.sea ?? -1e9),
+  } let n = v.city && !e.tank ? e.fn ?? svFloor(e.x, e.z, It(e.x, e.z) + e.y).y : Math.max(It(e.x, e.z), v.sea ?? -1e9),
   o = Math.sin(e.yaw),
   r = -Math.cos(e.yaw); if (e.dead > 0) { if (e.dead -= s, i.mx && i.mx.update(s), ge.sleep && (Fc.forEach((E, y) => { let I = ((2.8 - e.dead) * .6 + y / 3) % 1;
     E.visible = !0, E.position.set(e.x + .8 + I * 1.6, n + 3.4 + I * 3, e.z), E.scale.setScalar(.5 + I * 1.1), E.material.opacity = 1 - I }), i.char === "chicken")) { let E = Ee((2.8 - e.dead) / .9, 0, 1);
@@ -6707,8 +6707,8 @@ function p8(s) { let e = v.foot,
   c = Ee(e.x + o * A * s, -kt, kt),
   h = Ee(e.z + r * A * s, -en, en); if (e.tank) { [c, h] = svRam(e, c, h, A, s); v.city && ([c, h] = svCRam(c, h)) }
  else for (let E of v.objs)
-  if (E.hp > 0 && E.kind !== "flyer" && Math.hypot(E.x - c, E.z - h) < E.r * .7 + (e.tank ? 3 : .8) && e.y < 3) { if (e.tank && E.kind === "scenery") { ki(E, 99); break } if (e.tank) { c = e.x, h = e.z; break } [c, h] = svFree(c, h, .8, (A + 14) * s); break } if (v.city && !e.tank && ([c, h] = svCPush(c, h, .8, It(c, h) + e.y, 1)), v.slice && !e.tank && ei(c, h) < -50 && (c = e.x, h = e.z), e.x = c, e.z = h, !e.tank && e.y < 2.5 && !(e.noRide > 0)) { for (let E of v.objs)
-   if (E.kind === "ride" && Math.hypot(E.x - e.x, E.z - e.z) < 6.5) { e.tank = E, e.tankHp = 8, e.x = E.x, e.z = E.z, e.y = 0, e.vy = 0, e.air = !1, e.gy = void 0, e.sv = 0, M.tx = 0, lt("In the tank", "Push forward to drive, let go to stop, pull back to reverse. W and S do the same. Fire shells, missiles with B or F, get out with Y or L"), Te(120, .5, "sawtooth", .07, 60); break } } if (n = Math.max(It(e.x, e.z), v.sea ?? -1e9), e.vy -= 34 * s, e.y > 30 && (e.vy = Math.max(e.vy, -(26 + e.y * .3))), e.y += e.vy * s, e.y <= 0 && (e.y = 0, e.vy = 0, e.air = !1, e.drop)) { e.drop = !1; let E = Ee(e.x + o * 15, -kt + 10, kt - 10),
+  if (E.hp > 0 && E.kind !== "flyer" && Math.hypot(E.x - c, E.z - h) < E.r * .7 + (e.tank ? 3 : .8) && e.y < 3) { if (e.tank && E.kind === "scenery") { ki(E, 99); break } if (e.tank) { c = e.x, h = e.z; break } [c, h] = svFree(c, h, .8, (A + 14) * s); break } if (v.city && !e.tank && ([c, h] = svCPush(c, h, .8, (e.fn ?? It(c, h)) + e.y, 1), [c, h] = svEdge(e, c, h)), v.slice && !e.tank && ei(c, h) < -50 && (c = e.x, h = e.z), e.x = c, e.z = h, !e.tank && e.y < 2.5 && !(e.noRide > 0)) { for (let E of v.objs)
+   if (E.kind === "ride" && Math.hypot(E.x - e.x, E.z - e.z) < 6.5) { e.tank = E, e.tankHp = 8, e.x = E.x, e.z = E.z, e.y = 0, e.vy = 0, e.air = !1, e.gy = void 0, e.sv = 0, M.tx = 0, lt("In the tank", "Push forward to drive, let go to stop, pull back to reverse. W and S do the same. Fire shells, missiles with B or F, get out with Y or L"), Te(120, .5, "sawtooth", .07, 60); break } } if (n = v.city && !e.tank ? svFootFloor(e) : (e.fn = void 0, e.ra = -1, Math.max(It(e.x, e.z), v.sea ?? -1e9)), e.vy -= 34 * s, e.y > 30 && (e.vy = Math.max(e.vy, -(26 + e.y * .3))), e.y += e.vy * s, e.y <= 0 && (e.y = 0, e.vy = 0, e.air = !1, e.drop)) { e.drop = !1; let E = Ee(e.x + o * 15, -kt + 10, kt - 10),
    y = Ee(e.z + r * 15, -en + 10, en - 10); { let o = svFree(E, y, 6); (!v.slice || ei(o[0], o[1]) > 0) && ([E, y] = o) } let
    I = yi("ride", svTank(1), E, y, { r: 4.5, hp: 0 }),
    p = Math.max(It(E, y), v.sea ?? -1e9);
@@ -6721,7 +6721,7 @@ function p8(s) { let e = v.foot,
    w = Math.atan2(y, -I) - e.yaw;
   p < f && Math.abs(Math.atan2(Math.sin(w), Math.cos(w))) < .45 && (f = p, u = E) } let d = null; if (M.mAim) { let E = af();
   u = hp(E, e.tank ? .08 : .13, e.tank ? 420 : 200), d = lp(E, 8, e.tank ? 420 : 200, 5) } let x = new z(e.x + o * 1.2, n + e.y + 1.9, e.z + r * 1.2),
-  g = u ? new z(u.x, (u.y + u.top) / 2, u.z) : d || new z(e.x + o * 60, Math.max(It(e.x + o * 60, e.z + r * 60), v.sea ?? -1e9) + 2, e.z + r * 60); if (Cn.position.copy(g), Cn.scale.setScalar(Math.max(2.5, qe.position.distanceTo(g) * .055) * (u ? 1.25 : 1)), Cn.material.color.set(u ? 16734810 : 8257456), e.tgt = u, e.aimP = g, M.fireCd -= s, M.fireCd <= 0 && !v.won && (ws || vt.KeyJ))
+  g = u ? new z(u.x, (u.y + u.top) / 2, u.z) : d || new z(e.x + o * 60, Math.max(It(e.x + o * 60, e.z + r * 60), v.sea ?? -1e9) + 2, e.z + r * 60); svAim(g, s, u || (M.mAim && b.on && Math.hypot(b.x - v.x, b.z - v.z) < 420 ? b.E : null)), svA.on && (u = b.E); if (Cn.position.copy(g), Cn.scale.setScalar(Math.max(2.5, qe.position.distanceTo(g) * .055) * (u ? 1.25 : 1)), Cn.material.color.set(u ? 16734810 : 8257456), e.tgt = u, e.aimP = g, M.fireCd -= s, M.fireCd <= 0 && !v.won && (ws || vt.KeyJ))
   if (e.tank) { let E = new K(cp, new Fe({ color: 16765514 }));
    E.scale.setScalar(.5), x.y += 1.4, E.position.copy(x), Je.add(E); let y = g.clone().sub(x),
     I = Math.max(.25, y.length() / 130);
@@ -6729,7 +6729,7 @@ function p8(s) { let e = v.foot,
    E && (E.on = !0, E.m.visible = !0, E.t = 0, E.m.position.copy(x), E.hv = g.clone().sub(x).normalize().multiplyScalar(260), E.m.lookAt(x.clone().add(E.hv))), M.fireCd = .13, Te(980, .05, "square", .015, 520) } for (let E of Ti)
   if (E.on) { E.t += s, E.m.position.addScaledVector(E.hv, s); let y = E.m.position,
     I = E.t > .9 || y.y < It(y.x, y.z); if (!I && svCShot(y, 1)) I = !0; if (!I) { for (let p of v.objs)
-     if (p.hp > 0 && Math.hypot(p.x - y.x, p.z - y.z) < p.r + 1.5 && y.y < p.top + 1) { ki(p, 1), p === b.E && svCHitFx(y, 1), I = !0; break } } I && (E.t <= .9 && it(y, 16777215, 2, .12, 0), E.on = !1, E.m.visible = !1) } vM(s, e.x, n + 1.5, e.z, o, r), ku(s), M.nova = Math.min(1, M.nova + s / 4); for (let E of v.objs) { let y = Math.hypot(E.x - e.x, E.z - e.z); if (y < 220 && E.kind !== "scenery" && (E.found = !0), E.mx ??= E.hp, E.hp > 0 && E.hp < E.mx && (Gr(E, v.objs, E.x, E.top + 3.5, E.z, E.hp / E.mx, Math.max(4, E.top - E.y)), E.kind === "scenery" && (E.m.rotation.z = (1 - E.hp / E.mx) * .34)), E.kind === "tank" && (E.x += Math.sin(E.dir) * 5 * s, E.z -= Math.cos(E.dir) * 5 * s, (Math.abs(E.x) > kt - 50 || Math.abs(E.z) > en - 50 || v.sea !== null && It(E.x + Math.sin(E.dir) * 8, E.z - Math.cos(E.dir) * 8) < v.sea + 1) && (E.dir += Math.PI * L(.7, 1.3)), E.y = It(E.x, E.z), E.m.position.set(E.x, E.y - .2, E.z), E.m.rotation.y = -E.dir, E.top = E.y + 5), (E.kind === "aa" || E.kind === "tank") && y < 135 && !v.won && (E.shootT -= s, E.shootT <= 0)) { E.shootT = L(2.2, 3.4); let I = vi.find(p => !p.on); if (I) { let p = E.m.position.clone().setY(E.y + 4);
+     if (p.hp > 0 && (v.city && p === b.E ? svPartAt(y, 3) >= 0 : Math.hypot(p.x - y.x, p.z - y.z) < p.r + 1.5 && y.y < p.top + 1)) { v.city && p === b.E ? (svPartHit(y, 1), svCHitFx(y, 1)) : ki(p, 1), I = !0; break } } I && (E.t <= .9 && it(y, 16777215, 2, .12, 0), E.on = !1, E.m.visible = !1) } vM(s, e.x, n + 1.5, e.z, o, r), ku(s), M.nova = Math.min(1, M.nova + s / 4); for (let E of v.objs) { let y = Math.hypot(E.x - e.x, E.z - e.z); if (y < 220 && E.kind !== "scenery" && (E.found = !0), E.mx ??= E.hp, E.hp > 0 && E.hp < E.mx && (Gr(E, v.objs, E.x, E.top + 3.5, E.z, E.hp / E.mx, Math.max(4, E.top - E.y)), E.kind === "scenery" && (E.m.rotation.z = (1 - E.hp / E.mx) * .34)), E.kind === "tank" && (E.x += Math.sin(E.dir) * 5 * s, E.z -= Math.cos(E.dir) * 5 * s, (Math.abs(E.x) > kt - 50 || Math.abs(E.z) > en - 50 || v.sea !== null && It(E.x + Math.sin(E.dir) * 8, E.z - Math.cos(E.dir) * 8) < v.sea + 1) && (E.dir += Math.PI * L(.7, 1.3)), E.y = It(E.x, E.z), E.m.position.set(E.x, E.y - .2, E.z), E.m.rotation.y = -E.dir, E.top = E.y + 5), (E.kind === "aa" || E.kind === "tank") && y < 135 && !v.won && (E.shootT -= s, E.shootT <= 0)) { E.shootT = L(2.2, 3.4); let I = vi.find(p => !p.on); if (I) { let p = E.m.position.clone().setY(E.y + 4);
     I.on = !0, I.t = 0, I.m.visible = !0, I.m.material.color.set(16730682), I.m.position.copy(p), I.v.set(e.x + o * A * .6 - p.x, n + 1.5 - p.y, e.z + r * A * .6 - p.z).normalize().multiplyScalar(52) } } } for (let E of vi)
   if (E.on) { E.t = (E.t || 0) + s, E.m.position.addScaledVector(E.v, s); let y = E.m.position; if (E.t > 5 || y.y < It(y.x, y.z) - .5) { E.on = !1, E.m.visible = !1; continue } Math.hypot(y.x - e.x, y.z - e.z) < (e.tank ? 3.6 : 1.5) && Math.abs(y.y - (n + e.y + 1.5)) < (e.tank ? 3.5 : 1.8) && (E.on = !1, E.m.visible = !1, Kc()) } let m = Math.hypot(v.base.x - e.x, v.base.z - e.z); if (!v.found && m < 160 && v.base.hp > 0 && (v.found = !0, xs.visible = !0, lt("Hidden base located", "You can finish this on foot: shoot or grenade the bunker"), Te(520, .5, "triangle", .07, 1040)), v.intel = Math.max(0, v.intel - s), v.won > 0 && (v.won -= s, Math.floor(v.won * 6) !== Math.floor((v.won + s) * 6) && it(dt.set(v.base.x + L(-20, 20), v.base.y + L(2, 14), v.base.z + L(-20, 20)), Ai([16753210, 16777215]), L(14, 30), .5, 2), v.won <= 0)) { wo(!0); return } let B = 24; if (!e.plane && e.t > B) { let E = e.x + o * (e.tank ? 150 : 80),
    y = e.z + r * (e.tank ? 150 : 80);
@@ -6759,7 +6759,7 @@ function _g(s, e, t, i, n, o, r, a, A) { let c = new de,
  u.rotation.x = Math.PI / 2; let f = new K(new ni(.28, .9, 8), l);
  f.rotation.x = Math.PI / 2, f.position.z = 2.05, c.add(u, f); for (let x = 0; x < 4; x++) { let g = new K(new st(.06, .9, .7), l);
   g.position.set(Math.cos(x * 1.571) * .45, Math.sin(x * 1.571) * .45, -1.3), g.rotation.z = x * 1.571 + 1.571, c.add(g) } let d = new gi(new hi({ map: Zi, color: 16756810, transparent: !0, opacity: .95, blending: Jt, depthWrite: !1 }));
- d.scale.setScalar(.01), d.position.z = -2.2, c.add(d), c.position.set(s, e, t), Je.add(c), is.push({ m: c, mis: !0, fl: d, t: 0, ign: A, v: new z(i, n, o), tg: r, pt: a.clone(), rad: 20, dmg: 12 }), Te(180, .35, "sawtooth", .05, 60) }
+ d.scale.setScalar(.01), d.position.z = -2.2, c.add(d), c.position.set(s, e, t), Je.add(c), is.push({ m: c, mis: !0, fl: d, t: 0, ign: A, v: new z(i, n, o), tg: r, pt: a.clone(), pa: svA.on && r === b.E ? svA.i : -1, rad: 20, dmg: 12 }), Te(180, .35, "sawtooth", .05, 60) }
 var Le = { jets: [], dead: 0 };
 
 function hf() { if (!v.on || !v.slice || Kt.on) return; if (v.asT) { if (v.city) return; let e = v.planet;
@@ -6769,7 +6769,7 @@ function hf() { if (!v.on || !v.slice || Kt.on) return; if (v.asT) { if (v.city)
  s.hp = s.max = 600, Object.assign(b, { fly: [], rise: 1, mode: "walk", alt: 0, lastHp: 600, stage: 0, wy: b.yaw, vol: 0, face: 0, swing: 0, tail: 0, tailHit: 0, swHit: 0, anger: 0 }), Object.assign(Le, { t: 0, jets: [], tkT: 4, jetT: 9, razed: 0, goal: 8, done: new Set, dead: 0, slamCd: 0, leapCd: 0, halt: !1, scan: 0, swT: 0, tlT: 0, aim: new z, next: null }), Object.assign(M, { score: 0, kills: 0, inv: 2, shield: 100, tx: 0, ty: 0 }), v.city && (svCutEnd(), b.yaw = b.wy = Math.atan2((svC.key.face || svC.places[0].slice(2))[0] - b.x, (svC.key.face || svC.places[0].slice(2))[1] - b.z)), v.city && (svTstart(), v.y = b.y + 100), v.city ? lt("You are the titan", "Destroy 80% of " + svC.tz.n + ". " + (dn.on ? "Hold RT for breath, X punches, B lashes your tail" : "Hold click for breath, F punches, R lashes your tail")) : lt("You are the titan", "Steer with the mouse and walk through cities to wreck them. Hold the button to fire, Space leaps to the pointer, hold E to fly, F slams the ground"), Te(55, 2, "sawtooth", .09, 110) }
 
 function Lx(s) { let T = v.city, e = M.score,
-  t = Le.razed; if (v.asT = !1, Ti.forEach(i => i.m.scale.setScalar(1)), wo(!1), M.mode = "over", e > Es) { Es = e; try { localStorage.setItem("vanguard-best", Es) } catch {} } document.querySelector(".deck").classList.remove("titan"), T ? svTend(s) : (X("ovT").textContent = s ? "The world is yours" : "The titan has fallen", X("ovP").textContent = (s ? "You levelled " + t + " cities and nothing could stop you. " : "The planes and tanks brought you down after " + t + (t === 1 ? " city. " : " cities. ")) + e.toLocaleString() + " points."), X("go").textContent = "Play New York", X("overlay").hidden = !1, mn() }
+  t = Le.razed; if (v.asT = !1, Ti.forEach(i => i.m.scale.setScalar(1)), wo(!1), M.mode = "over", e > Es) { Es = e; try { localStorage.setItem("vanguard-best", Es) } catch {} } document.querySelector(".deck").classList.remove("titan"), T ? svTend(s) : (X("ovT").textContent = s ? "The world is yours" : "The titan has fallen", X("ovP").textContent = (s ? "You levelled " + t + " cities and nothing could stop you. " : "The planes and tanks brought you down after " + t + (t === 1 ? " city. " : " cities. ")) + e.toLocaleString() + " points."), X("go").textContent = "Fight the titan", X("overlay").hidden = !1, mn() }
 
 function m8(s) { if (v.city && b.mode === "walk") return svTwalk(s); b.wy = (b.wy ?? b.yaw) - (b.ps = svEase(b.ps || 0, svCurve(M.tx / gt), s, 3)) * .85 * s, b.yaw = b.wy; let e = Math.sin(b.yaw),
   t = Math.cos(b.yaw),
@@ -6872,7 +6872,7 @@ function M8(s) { if (v.cut) { svCutStep(s); return } svKeys(s); if (v.asT) retur
  v.t += s; let e = v.planet,
   t = v.sx = svEase(v.sx || 0, svCurve(M.tx / gt), s, 2.6),
   i = v.sy = svEase(v.sy || 0, svCurve(M.ty / Xt), s, 2.6);
- M.burning = (vt.KeyE || Tr) && M.fuel > (M.burning ? 0 : .15), M.fuel = Ee(M.fuel + (M.burning ? -s / 3.2 : s / 6), 0, 1), M.spd += ((M.burning ? 1.7 : 1) - M.spd) * Math.min(1, s * 4); { let R = (vt.KeyD || vt.ArrowRight ? 1 : 0) - (vt.KeyA || vt.ArrowLeft ? 1 : 0),
+ M.burning = (vt.KeyE || Tr) && M.fuel > (M.burning ? 0 : .15), M.fuel = Ee(M.fuel + (M.burning ? -s / 3.2 : s / 6), 0, 1), M.spd += ((M.burning ? svBurn : 1) - M.spd) * Math.min(1, s * 4); { let R = (vt.KeyD || vt.ArrowRight ? 1 : 0) - (vt.KeyA || vt.ArrowLeft ? 1 : 0),
    E = (vt.KeyW || vt.ArrowUp ? 1 : 0) - (vt.KeyS || vt.ArrowDown ? 1 : 0);
   M.tx = Ee(M.tx + R * 27 * s, -gt, gt), M.ty = Ee(M.ty + E * 20 * s, -Xt, Xt) } let n = Math.abs(v.x) > kt || Math.abs(v.z) > en,
   o = t * .5; if (n) { let R = Math.atan2(-v.x, v.z),
@@ -6883,11 +6883,11 @@ function M8(s) { if (v.cut) { svCutStep(s); return } svKeys(s); if (v.asT) retur
   A = Math.sin(v.yaw),
   c = -Math.cos(v.yaw);
  v.x += A * a * s, v.z += c * a * s; let h = Math.max(It(v.x, v.z), v.sea ?? -1e9);
- v.y = Ee(v.y + i * (v.slice ? 26 + 150 * r : 18) * s, h + 3.5, v.city ? 820 : v.slice ? 1500 : h + 130), svCFly(s), v.y <= h + 3.6 && i < -.3 && M.inv <= 0 && (Ns(12), v.y = h + 9), M.roll = Math.max(0, M.roll - s), M.rollCd = Math.max(0, M.rollCd - s), M.inv = Math.max(0, M.inv - s), M.bank += (Ee(-o * 1.35, -1, 1) - M.bank) * Math.min(1, s * 3.5), fe.position.set(v.x, v.y, v.z), fe.rotation.set(0, 0, 0), fe.rotateY(-v.yaw), fe.rotateX(i * .28), fe.rotateZ(M.bank + (M.roll > 0 ? (1 - M.roll / .65) * Math.PI * 2 : 0)), fe.visible = !M.fp && (M.inv <= 0 || Math.floor(v.t * 20) % 2 === 0); { let R = Math.max(0, (M.spd - 1) / .7);
+ v.y = Ee(v.y + i * (v.slice ? 26 + 150 * r : 18) * s, h + 3.5, v.city ? 820 : v.slice ? 1500 : h + 130), svCFly(s), v.y <= h + 3.6 && i < -.3 && M.inv <= 0 && (Ns(12), v.y = h + 9), M.roll = Math.max(0, M.roll - s), M.rollCd = Math.max(0, M.rollCd - s), M.inv = Math.max(0, M.inv - s), M.bank += (Ee(-o * 1.35, -1, 1) - M.bank) * Math.min(1, s * 3.5), fe.position.set(v.x, v.y, v.z), fe.rotation.set(0, 0, 0), fe.rotateY(-v.yaw), fe.rotateX(i * .28), fe.rotateZ(M.bank + (M.roll > 0 ? (1 - M.roll / .65) * Math.PI * 2 : 0)), fe.visible = !M.fp && (M.inv <= 0 || Math.floor(v.t * 20) % 2 === 0); { let R = Ee((M.spd - 1) / (svBurn - 1), 0, 1);
   svSweep(Math.max(R, r), s);
   fe.userData.eng.scale.setScalar(1.1 + R * 1.6), fe.userData.flames.forEach(E => { E.scale.set(1.3 + R * 1.6, 1.3 + R * 1.6, 1), E.material.color.setRGB(.31 + R * .69, .82 - R * .2, 1 - R * .7) }) } let l = M.shake > 0 ? (M.shake -= s, (re() - .5) * M.shake * 1.6) : 0; if (M.fp) qe.position.set(v.x + l, v.y + .5, v.z), qe.lookAt(v.x + A * 100, v.y + i * 30, v.z + c * 100), qe.rotateZ(M.bank * .5);
  else { if (v.slice) { r > .3 && !v.hiSaid && (v.hiSaid = 1, lt("Map view", "The higher you climb, the faster you cross the world. Dive to rejoin the fight")), r < .05 && (v.hiSaid = 0), fe.scale.setScalar((fe.userData.s0 ??= fe.scale.x) * (1 + r * 30)); let R = .1 + r * 24;
-   Math.abs(qe.near - R) > .02 && (qe.near = R, qe.updateProjectionMatrix()) } v.cy = v.t < .1 || v.cy === void 0 || Math.abs(v.cy - v.yaw) > 2 ? v.yaw : svEase(v.cy, v.yaw, s, 3.2); let y = Math.sin(v.cy), I = -Math.cos(v.cy); v.t > .1 && v.py !== void 0 && (qe.position.x += A * a * s, qe.position.z += c * a * s, qe.position.y += Ee(v.y - v.py, -9, 9)), v.py = v.y, dt.set(v.x - y * (10.6 + r * 640) + l, v.y + 2.9 + r * 900 + l, v.z - I * (10.6 + r * 640)), dt.y = Math.max(dt.y, It(dt.x, dt.z) + 1.4), v.t < .1 ? qe.position.copy(dt) : qe.position.lerp(dt, Math.min(1, s * 7)), qe.lookAt(v.x + y * (40 + r * 520), v.y + i * 3 - r * 220, v.z + I * (40 + r * 520)) } ka.value = M.fp ? 0 : r * 15e-6, Math.abs(qe.fov - (62 + (M.spd - 1) * 16)) > .1 && (qe.fov += (62 + (M.spd - 1) * 16 - qe.fov) * Math.min(1, s * 2.5), qe.updateProjectionMatrix()); let u = v.x + A * 120,
+   Math.abs(qe.near - R) > .02 && (qe.near = R, qe.updateProjectionMatrix()) } v.cy = v.t < .1 || v.cy === void 0 || Math.abs(v.cy - v.yaw) > 2 ? v.yaw : svEase(v.cy, v.yaw, s, 3.2); let y = Math.sin(v.cy), I = -Math.cos(v.cy); v.t > .1 && v.py !== void 0 && (qe.position.x += A * a * s, qe.position.z += c * a * s, qe.position.y += Ee(v.y - v.py, -9, 9)), v.py = v.y, dt.set(v.x - y * (10.6 + r * 640) + l, v.y + 2.9 + r * 900 + l, v.z - I * (10.6 + r * 640)), dt.y = Math.max(dt.y, It(dt.x, dt.z) + 1.4), v.t < .1 ? qe.position.copy(dt) : qe.position.lerp(dt, Math.min(1, s * 7)), qe.lookAt(v.x + y * (40 + r * 520), v.y + i * 3 - r * 220, v.z + I * (40 + r * 520)) } ka.value = M.fp ? 0 : r * 15e-6, Math.abs(qe.fov - (62 + (M.spd - 1) * 11)) > .1 && (qe.fov += (62 + (M.spd - 1) * 11 - qe.fov) * Math.min(1, s * 2.5), qe.updateProjectionMatrix()); let u = v.x + A * 120,
   f = v.z + c * 120,
   d = dt.set(u, Math.min(v.y + i * 40, Math.max(It(u, f) + 1.5, v.y - 14)), f).clone(); { let R = .34,
    E = null; for (let y of v.objs) { if (y.hp <= 0 || y.kind === "scenery") continue; let I = y.x - v.x,
@@ -6896,11 +6896,11 @@ function M8(s) { if (v.cut) { svCutStep(s); return } svKeys(s); if (v.asT) retur
     C = Math.abs(Math.atan2(Math.sin(G), Math.cos(G)));
    (v.city && y === b.E ? C * .5 : C) < R && (R = v.city && y === b.E ? C * .5 : C, E = y) } E && d.set(E.x, (E.y + E.top) / 2, E.z), v.lock = E } if (M.mAim && !M.fp) { let R = af(),
    E = hp(R, .04, 330 + r * 3300);
-  d.copy(E ? dt.set(E.x, (E.y + E.top) / 2, E.z) : lp(R, 25, 330 + r * 3600, 7 + r * 22)), v.lock = E } if ((v.aimV ||= new z).copy(d), M.nova = 1, Cn.position.copy(d), Cn.scale.setScalar(Math.max(5, qe.position.distanceTo(d) * .055) * (v.lock ? 1.25 : 1)), Cn.material.color.set(v.lock ? 16734810 : 8257456), M.fireCd -= s, (vt.Space || ws) && M.fireCd <= 0 && !v.won) { M.gun *= -1; let R = Ti.find(E => !E.on);
-  R && (R.on = !0, R.m.visible = !0, R.t = 0, R.m.position.set(v.x + Math.cos(v.yaw) * M.gun * 1.4, v.y, v.z + Math.sin(v.yaw) * M.gun * 1.4), R.hv = d.clone().sub(R.m.position).normalize().multiplyScalar(330), R.m.lookAt(R.m.position.clone().add(R.hv))), M.fireCd = .1, Te(880, .07, "square", .025, 440) } for (let R of Ti)
-  if (R.on) { R.t += s, R.m.position.addScaledVector(R.hv, s); let E = R.m.position,
+  d.copy(E ? dt.set(E.x, (E.y + E.top) / 2, E.z) : lp(R, 25, 330 + r * 3600, 7 + r * 22)), v.lock = E } svAim(d, s, v.lock || (M.mAim && !M.fp && b.on && Math.hypot(b.x - v.x, b.z - v.z) < 1100 ? b.E : null)), svA.on && (v.lock = b.E); if ((v.aimV ||= new z).copy(d), M.nova = 1, Cn.position.copy(d), Cn.scale.setScalar(Math.max(5, qe.position.distanceTo(d) * .055) * (v.lock ? 1.25 : 1)), Cn.material.color.set(v.lock ? 16734810 : 8257456), M.fireCd -= s, (vt.Space || ws) && M.fireCd <= 0 && !v.won) { M.gun *= -1; let R = Ti.find(E => !E.on);
+  R && (R.on = !0, R.m.visible = !0, R.t = 0, R.pt = svA.on ? svA.i : -1, R.m.position.set(v.x + Math.cos(v.yaw) * M.gun * 1.4, v.y, v.z + Math.sin(v.yaw) * M.gun * 1.4), R.hv = d.clone().sub(R.m.position).normalize().multiplyScalar(330), R.m.lookAt(R.m.position.clone().add(R.hv))), M.fireCd = .1, Te(880, .07, "square", .025, 440) } for (let R of Ti)
+  if (R.on) { svSteer(R, s), R.t += s, R.m.position.addScaledVector(R.hv, s); let E = R.m.position,
     y = R.t > (v.city ? 3 : 1.3) || E.y < It(E.x, E.z); if (!y && svCShot(E, 1)) y = !0; if (!y) { for (let I of v.objs)
-     if (I.hp > 0 && Math.hypot(I.x - E.x, I.z - E.z) < I.r + 1.5 && E.y < I.top + 1) { ki(I, 1), I === b.E && svCHitFx(E, 1), y = !0; break } } y && (R.t <= (v.city ? 3 : 1.3) && it(E, 16777215, 2.2, .12, 0), R.on = !1, R.m.visible = !1) } vM(s, v.x, v.y, v.z, A, c), ku(s); for (let R of v.objs) { let E = Math.hypot(R.x - v.x, R.z - v.z); if (R.mx ??= R.hp, R.hp > 0 && R.hp < R.mx && (Gr(R, v.objs, R.x, R.top + 3.5, R.z, R.hp / R.mx, Math.max(4, R.top - R.y)), R.kind === "scenery" && (R.m.rotation.z = (1 - R.hp / R.mx) * .34)), E < 300 && R.kind !== "scenery" && (R.found = !0), R.kind === "tank" && (R.x += Math.sin(R.dir) * 5 * s, R.z -= Math.cos(R.dir) * 5 * s, (Math.abs(R.x) > kt - 50 || Math.abs(R.z) > en - 50 || v.sea !== null && It(R.x + Math.sin(R.dir) * 8, R.z - Math.cos(R.dir) * 8) < v.sea + 1) && (R.dir += Math.PI * L(.7, 1.3)), R.y = It(R.x, R.z), R.m.position.set(R.x, R.y - .2, R.z), R.m.rotation.y = -R.dir, R.top = R.y + 5), (R.kind === "aa" || R.kind === "tank") && E < (R.kind === "aa" ? 250 : 170) && !v.won && (R.shootT -= s, R.shootT <= 0)) { R.shootT = R.kind === "aa" ? L(1.3, 2) : L(2.4, 3.4); let y = vi.find(I => !I.on); if (y) { let I = R.kind === "aa" ? 115 : 85,
+     if (I.hp > 0 && (v.city && I === b.E ? svPartAt(E, 3) >= 0 : Math.hypot(I.x - E.x, I.z - E.z) < I.r + 1.5 && E.y < I.top + 1)) { v.city && I === b.E ? (svPartHit(E, 1), svCHitFx(E, 1)) : ki(I, 1), y = !0; break } } y && (R.t <= (v.city ? 3 : 1.3) && it(E, 16777215, 2.2, .12, 0), R.on = !1, R.m.visible = !1) } vM(s, v.x, v.y, v.z, A, c), ku(s); for (let R of v.objs) { let E = Math.hypot(R.x - v.x, R.z - v.z); if (R.mx ??= R.hp, R.hp > 0 && R.hp < R.mx && (Gr(R, v.objs, R.x, R.top + 3.5, R.z, R.hp / R.mx, Math.max(4, R.top - R.y)), R.kind === "scenery" && (R.m.rotation.z = (1 - R.hp / R.mx) * .34)), E < 300 && R.kind !== "scenery" && (R.found = !0), R.kind === "tank" && (R.x += Math.sin(R.dir) * 5 * s, R.z -= Math.cos(R.dir) * 5 * s, (Math.abs(R.x) > kt - 50 || Math.abs(R.z) > en - 50 || v.sea !== null && It(R.x + Math.sin(R.dir) * 8, R.z - Math.cos(R.dir) * 8) < v.sea + 1) && (R.dir += Math.PI * L(.7, 1.3)), R.y = It(R.x, R.z), R.m.position.set(R.x, R.y - .2, R.z), R.m.rotation.y = -R.dir, R.top = R.y + 5), (R.kind === "aa" || R.kind === "tank") && E < (R.kind === "aa" ? 250 : 170) && !v.won && (R.shootT -= s, R.shootT <= 0)) { R.shootT = R.kind === "aa" ? L(1.3, 2) : L(2.4, 3.4); let y = vi.find(I => !I.on); if (y) { let I = R.kind === "aa" ? 115 : 85,
      p = E / I,
      w = R.m.position.clone().setY(R.y + 4);
     y.on = !0, y.t = 0, y.m.visible = !0, y.m.material.color.set(R.kind === "aa" ? 16730682 : 16753210), y.m.position.copy(w), y.v.set(v.x + A * a * p * .8 - w.x, v.y - w.y, v.z + c * a * p * .8 - w.z).normalize().multiplyScalar(I) } } if (R.hp > 0 && R.kind !== "flyer" && R.kind !== "kaiju" && E < R.r + 1.6 && v.y < R.top && M.inv <= 0 && !(M.roll > 0 && M.guard))
@@ -6909,7 +6909,7 @@ function M8(s) { if (v.cut) { svCutStep(s); return } svKeys(s); if (v.asT) retur
    R.m.scale.setScalar(E ? 3.2 : 1), E && (dt.set(v.x - R.m.position.x, v.y - R.m.position.y, v.z - R.m.position.z).normalize().multiplyScalar(54), R.v.lerp(dt, Math.min(1, s * 1.3))), R.t = (R.t || 0) + s, R.m.position.addScaledVector(R.v, s); let y = R.m.position; if (R.t > (E ? 9 : 4) || y.y < It(y.x, y.z)) { R.on = !1, R.m.visible = !1, R.m.scale.setScalar(1); continue } y.distanceTo(fe.position) < (E ? 4 : 2.6) && (R.m.scale.setScalar(1), R.on = !1, R.m.visible = !1, M.roll > 0 && M.guard ? (M.score += 25, it(y, 16777215, 3, .2, 0)) : Ns(12)) } let x = Math.hypot(v.base.x - v.x, v.base.z - v.z); if (!v.found && x < 230 && v.base.hp > 0 && (v.found = !0, xs.visible = !0, lt("Hidden base located", "Destroy the command bunker under the dome"), Te(520, .5, "triangle", .07, 1040)), v.intel = Math.max(0, v.intel - s), M.mode === "hunt" && (M.nova = Math.min(1, M.nova + s / 9)), v.won > 0 && (v.won -= s, Math.floor(v.won * 6) !== Math.floor((v.won + s) * 6) && it(dt.set(v.base.x + L(-20, 20), v.base.y + L(2, 14), v.base.z + L(-20, 20)), Ai([16753210, 16777215]), L(14, 30), .5, 2), v.won <= 0)) { wo(!0); return } mn(), X("sys").textContent = v.slice ? "Earth \xB7 " + (v.slN || "the open world") : v.name.split(",")[0] + " \xB7 ground hunt"; let g = Math.round(Ee(1 - x / 1500, 0, 1) * 100),
   m = Math.atan2(v.base.x - v.x, -(v.base.z - v.z)) - v.yaw,
   B = Math.atan2(Math.sin(m), Math.cos(m));
- X("ph").textContent = v.slice ? "Bring down the titan \xB7 " + Math.max(0, Math.round(v.base.hp / v.base.max * 100)) + "% \xB7 brood left " + v.objs.filter(R => R.kind === "aa" || R.kind === "tank" || R.kind === "flyer").length : v.found ? "Base in sight \xB7 bunker " + Math.max(0, Math.round(v.base.hp / v.base.max * 100)) + "%" : "Follow the red beam to the base \xB7 signal " + g + "%", X("leg").style.width = g + "%", X("boss").hidden = !v.found, v.found && (X("bossL").textContent = v.slice ? "The titan" : "Command bunker", X("bossB").style.width = Math.max(0, v.base.hp / v.base.max * 100) + "%"), X("atm").textContent = "Altitude " + Math.round(v.y - h) + " m", X("nvL").textContent = "F: missiles \xB7 unlimited", X("novaB").textContent !== "Missile" && (X("novaB").textContent = "Missile"), v.city && svWildHud(), mM(v.x, v.z, v.yaw, !1), Zu(s) }
+ X("ph").textContent = v.slice ? "Bring down the titan \xB7 " + Math.max(0, Math.round(v.base.hp / v.base.max * 100)) + "% \xB7 brood left " + v.objs.filter(R => R.kind === "aa" || R.kind === "tank" || R.kind === "flyer").length : v.found ? "Base in sight \xB7 bunker " + Math.max(0, Math.round(v.base.hp / v.base.max * 100)) + "%" : "Follow the red beam to the base \xB7 signal " + g + "%", X("leg").style.width = g + "%", X("boss").hidden = !v.found, v.found && (X("bossL").textContent = v.slice ? "The titan" : "Command bunker", X("bossB").style.width = Math.max(0, v.base.hp / v.base.max * 100) + "%"), X("atm").textContent = "Altitude " + Math.round(v.y - h) + " m", X("nvL").textContent = "F: missiles \xB7 unlimited", X("novaB").textContent !== "Missile" && (X("novaB").textContent = "Missile"), v.city && svWildHud(), mM(v.x, v.z, v.yaw, !1), v.city && (svNukeHud(), svAimHud()), Zu(s) }
 
 function Yx(s) { aM(s); for (let e of sf)
   if (e.on) { e.t += s; let t = e.t / e.d;
@@ -7046,11 +7046,11 @@ function y8() { let s = null; try { let A = navigator.getGamepads ? navigator.ge
   n = e(s.axes[2] || 0),
   o = e(s.axes[3] || 0),
   r = A => !!(s.buttons[A] && (s.buttons[A].pressed || s.buttons[A].value > .4)),
-  a = A => r(A) && !dn.b[A]; if ((t || i || n || o || s.buttons.some(A => A.pressed)) && !dn.on && (dn.on = !0, dn.said || (dn.said = 1, svTon() || lt("Controller ready", "Left stick steers, right stick aims. RT fires, B missile, A roll or jump, LT burner, X stop, Y land, Menu pauses. Pull back to climb"))), Xc && svEarthOnly) svCuPad(a, r, t, i, n, o); else if (Xc) { let A = c => { try { X("explorer").contentDocument.getElementById(c).click() } catch {} };
+  a = A => r(A) && !dn.b[A]; if ((t || i || n || o || s.buttons.some(A => A.pressed)) && !dn.on && (dn.on = !0, dn.said || (dn.said = 1, svTon() || lt("Controller ready", "Left stick steers, right stick aims. RT fires, B missile, A roll or jump, LT burner, X stop, Y land, Menu pauses. Right stick aims at any part of the titan"))), Xc && svEarthOnly) svCuPad(a, r, t, i, n, o); else if (Xc) { let A = c => { try { X("explorer").contentDocument.getElementById(c).click() } catch {} };
   a(0) || a(9) ? A("tour") : a(2) ? A("airB") : a(3) ? A("gndB") : a(1) && (svEarthOnly ? svHome() : A("reset")) } else if (M.mode !== "play" && M.mode !== "hunt" && M.mode !== "foot")svEarthOnly ? X("overlay").hidden || svCuPad(a, r, t, i, n, o) : (a(0) || a(9)) && Xa();
  else if (v.cut) dn.b = s.buttons.map((A, c) => r(c)); else if (M.paused) svCuPad(a, r, t, i, n, o); else if (a(9) && Af(), !M.paused && dn.on) { M.tx = svCurve(t) * gt, M.ty = svCurve(i) * gq * Xt, M.mx = t, M.my = i * gq; let gx = n || o ? n * .85 : t * .4, gy = n || o ? -o * .85 : (svPlane() ? i * gq * .4 : 0) + .08; Fa.x += (gx - Fa.x) * gk, Fa.y += (gy - Fa.y) * gk, dn.tm = gn0; let A = r(7) || r(5),
-   c = r(6) || r(4); if (A !== dn.fire && (dn.fire = A, ws = A), c !== dn.burn && (dn.burn = c, vt.KeyE = c), a(0) && up(), a(1) && Zc(), a(2) && v.asT && Pc(), a(3) && (svTon() ? bM() : !v.asT && lf()), Le.pHold = svTon() && r(2), a(8) && fp(), a(12)) { let h = Object.keys(Nc);
-   Wa(h[(h.indexOf(document.body.dataset.look) + 1) % h.length]) } dn.lx = t, dn.ly = -i, dn.rx = n, dn.ry = -o; if (a(13) && hf(), M.shake > dn.sh + .25) try { s.vibrationActuator && s.vibrationActuator.playEffect("dual-rumble", { duration: 200, strongMagnitude: Math.min(1, M.shake), weakMagnitude: .4 }) } catch {} dn.sh = Math.max(0, M.shake) } dn.b = s.buttons.map((A, c) => r(c)) }
+   c = r(6) || r(4); if (A !== dn.fire && (dn.fire = A, ws = A), c !== dn.burn && (dn.burn = c, vt.KeyE = c), a(0) && up(), a(1) && Zc(), a(2) && (v.asT ? Pc() : svNuke()), a(3) && (svTon() ? bM() : !v.asT && lf()), Le.pHold = svTon() && r(2), a(8) && fp(), a(12)) { let h = Object.keys(Nc);
+   Wa(h[(h.indexOf(document.body.dataset.look) + 1) % h.length]) } dn.lx = t, dn.ly = -i, dn.rx = n, dn.ry = -o; if (!v.asT && (a(14) && (svA.step = -1), a(15) && (svA.step = 1), a(11) && (svA.i = -1)), a(13) && hf(), M.shake > dn.sh + .25) try { s.vibrationActuator && s.vibrationActuator.playEffect("dual-rumble", { duration: 200, strongMagnitude: Math.min(1, M.shake), weakMagnitude: .4 }) } catch {} dn.sh = Math.max(0, M.shake) } dn.b = s.buttons.map((A, c) => r(c)) }
 
 function ep(s) { y8(), svCu.on && !Xc && !svCuMenu() && svCuHide(); let e = Math.min(.05, (s - Fx) / 1e3); if (Fx = s, Xc) { requestAnimationFrame(ep); return } M.paused || (SM(svTime(e)), C8(e)), svCull(e), svLight(e), Za.render(), requestAnimationFrame(ep) }
 /* ===== Dec 23 update: fighter, San Francisco, New York, city kit, shading, steering ===== */
@@ -7498,7 +7498,7 @@ function svFree(s, e, t, i = 1e9) { for (let n = 0; n < 3; n++)
 
 function svCamFoot(s, e) { let t = 1; for (let i of v.objs) { if (i.hp <= 0 || i.kind === "flyer" || i.top < s.y || Math.abs(i.x - e.x) > 40 || Math.abs(i.z - e.z) > 40) continue; let n = i.r * .92 + .4; if (Math.hypot(i.x - e.x, i.z - e.z) < n) continue; for (let o = .3; o <= 1; o += .1)
    if (Math.hypot(e.x + (s.x - e.x) * o - i.x, e.z + (s.z - e.z) * o - i.z) < n) { t = Math.min(t, Math.max(.3, o - .1)); break } }
- v.city && (t = Math.min(t, svCCam(s, { x: e.x, y: It(e.x, e.z) + 2.5 + (e.y || 0), z: e.z }))), v.ck = t < (v.ck ?? 1) ? svEase(v.ck ?? 1, t, 1 / 60, 14) : svEase(v.ck ?? 1, t, 1 / 60, 3), s.x = e.x + (s.x - e.x) * v.ck, s.z = e.z + (s.z - e.z) * v.ck, s.y -= (1 - v.ck) * .9; return s }
+ v.city && (t = Math.min(t, svCCam(s, { x: e.x, y: (e.fn ?? It(e.x, e.z)) + 2.5 + (e.y || 0), z: e.z }))), v.ck = t < (v.ck ?? 1) ? svEase(v.ck ?? 1, t, 1 / 60, 14) : svEase(v.ck ?? 1, t, 1 / 60, 3), s.x = e.x + (s.x - e.x) * v.ck, s.z = e.z + (s.z - e.z) * v.ck, s.y -= (1 - v.ck) * .9; return s }
 
 /* fewer draw calls: one group per material, far-off small things skipped, shadows only from nearby towers */
 function svGroups(s) { let e = s.geometry,
@@ -8155,7 +8155,7 @@ function svCPush(s, e, t, i, n = 0) { let o = svC; if (!o) return [s, e]; for (l
      l = c.r[1] * .8 + t,
      u = s - c.o[0],
      f = e - c.o[2];
-    Math.abs(u) < h && Math.abs(f) < l && (h - Math.abs(u) < l - Math.abs(f) ? s = c.o[0] + Math.sign(u || 1) * h : e = c.o[2] + Math.sign(f || 1) * l, a++); return } for (let c = o.first[A]; c >= 0; c = o.nxt[c]) { if (o.y0[c] / o.Q > i + 4) continue; let h = svCDist(o, c, s, e); if (h >= t) continue; let l = Math.hypot(svCn[0], svCn[1]) || 1,
+    Math.abs(u) < h && Math.abs(f) < l && (h - Math.abs(u) < l - Math.abs(f) ? s = c.o[0] + Math.sign(u || 1) * h : e = c.o[2] + Math.sign(f || 1) * l, a++); return } for (let c = o.first[A]; c >= 0; c = o.nxt[c]) { if (o.y0[c] / o.Q > i + 4 || Math.min(o.y1[c] / o.Q, o.top[A]) < i + n) continue; let h = svCDist(o, c, s, e); if (h >= t) continue; let l = Math.hypot(svCn[0], svCn[1]) || 1,
      u = t - h + .02;
     s += svCn[0] / l * u, e += svCn[1] / l * u, a++ } }); if (!a) break } return [s, e] }
 
@@ -9505,7 +9505,7 @@ function svQFx(s, e, t, i, n) { let o = Math.hypot(e - qe.position.x, t - qe.pos
 var svHs = 0,
  svHm = 0;
 
-function svTime(s) { svPtStep(s); if (svHm > 0) { svHm -= s; let e = X("hitm");
+function svTime(s) { svPtStep(s), svNukeStep(s), svPieceStep(s), svCrowdStep(s), svChuteTick(s); if (svHm > 0) { svHm -= s; let e = X("hitm");
    e && (e.style.opacity = Ee(svHm * 6, 0, 1)) } return svHs > 0 ? (svHs -= s, s * .06) : s }
 
 function svRumble(s, e, t) { try { let i = [...navigator.getGamepads()].find(n => n && n.connected && n.vibrationActuator);
@@ -9588,10 +9588,10 @@ function svCutStart(s) { let e = v.cut = { k: s, t: 0, x: b.x, z: b.z, yaw: b.ya
   t = document.querySelector(".deck");
  t && t.classList.add("cut"), X("cutT").textContent = s === "rise" ? svC.id === "ny" ? "New York Harbor" : "San Francisco Bay" : "", X("cutS").hidden = s !== "rise", fe.visible = !1, _e.visible = !1, Cn.visible = !1, xs.visible = !1, svSwell(), yt.add(svSw.m), svPtInit(), e.p0 = qe.position.clone(), e.k0 = !(vt.Space || ws || vt.Enter); if (s === "rise") { let i = svC.key.titan,
    n = svC.key.face || [svC.places[0][2], svC.places[0][3]];
-  b.x = e.x = i[0], b.z = e.z = i[1], e.cy = Math.atan2(n[0] - i[0], n[1] - i[1]), b.yaw = e.yaw = e.cy + Math.PI - .5, e.boats = svBoats(e.cy + 2.5), Te(38, 6, "sine", .16, 52) } else { svRoar(1, .7); let i = -1e9; for (let n = 0; n < 24; n++) { let o = n / 24 * 6.283,
+  b.x = e.x = i[0], b.z = e.z = i[1], e.cy = Math.atan2(n[0] - i[0], n[1] - i[1]), b.yaw = e.yaw = e.cy + Math.PI - .5, e.boats = svBoats(e.cy + 2.5), Te(38, 6, "sine", .16, 52) } else { b.E.bar && (b.E.bar.g.visible = !1); let i = -1e9; for (let n = 0; n < 24; n++) { let o = n / 24 * 6.283,
      r = b.x + Math.sin(o) * 330,
      a = b.z + Math.cos(o) * 330,
-     A = -Math.abs(svWrap(o - Math.atan2(e.p0.x - b.x, e.p0.z - b.z))) * .8 + Math.cos(o - b.yaw) * .5 + (ei(r, a) < -2 ? 2 : 0); for (let c = 0; c < 10; c++) svCAt(b.x + (r - b.x) * c / 9, 38, b.z + (a - b.z) * c / 9, 12) >= 0 && (A -= 1.5);
+     A = -Math.abs(svWrap(o - Math.atan2(e.p0.x - b.x, e.p0.z - b.z))) * .5 + Math.cos(o - b.yaw - .5) * 1.4 + (ei(r, a) < -2 ? 2 : 0); for (let c = 0; c < 10; c++) svCAt(b.x + (r - b.x) * c / 9, 38, b.z + (a - b.z) * c / 9, 12) >= 0 && (A -= 1.5);
     A > i && (i = A, e.az = o) } } Ti.concat(vi, sf).forEach(i => { i.on = !1, i.m.visible = !1 }), is.splice(0).forEach(i => Je.remove(i.m)) }
 
 function svCutEnd() { let s = v.cut,
@@ -9608,7 +9608,7 @@ function svKeyed(s, e) { let t = 0; for (; t < s.length - 2 && e >= s[t + 1][0];
 function svCutStep(s) { let e = v.cut,
   t = b.M.k,
   i = vt.Space || vt.Enter || vt.Escape || ws || dn.b && (dn.b[0] || dn.b[1] || dn.b[9] || dn.b[7]);
- e.t += s, svCNow.value += s; let n = e.t; if (!i) e.k0 = !0; if (e.k === "rise" && i && e.k0 && n > .7) { v.skip = 1, svCutEnd(); return } let o = e.k === "rise",
+ e.t += s, svCNow.value += s; let n = e.t; if (!i) e.k0 = !0; if (e.k === "land") { svLandStep(s, i && e.k0); return } if (i && e.k0 && n > (e.k === "rise" ? .7 : 3)) { v.skip = 1, svCutEnd(); return } let o = e.k === "rise",
   r = 0,
   a = 0,
   A, c, h, l; if (o) { r = svKeyed([
@@ -9643,31 +9643,36 @@ function svCutStep(s) { let e = v.cut,
     [6, 12],
     [9, 7],
     [12, 0]
-   ], n), rr: 50 + Math.max(0, n - 3.2) * 62, rw: 26 } } else { r = svKeyed([
-   [0, -34],
-   [1.8, -34],
-   [3.2, -70],
-   [5.2, -190],
-   [9, -220]
+   ], n), rr: 50 + Math.max(0, n - 3.2) * 62, rw: 26 } } else { /* beaten: it straightens up for one last roar, drops to all fours, and crawls out until the water closes over it */ r = svKeyed([
+   [0, -16],
+   [4.9, -16],
+   [6.6, -30],
+   [9.6, -78],
+   [13, -190],
+   [20, -230]
   ], n), a = svKeyed([
-   [0, 0],
-   [1.8, 0],
-   [4.4, .9],
-   [9, 1]
+   [0, .5],
+   [1.1, .42],
+   [1.9, -.1],
+   [4.2, -.12],
+   [5.5, .86],
+   [20, 1]
   ], n), l = { t: n, dome: svKeyed([
-    [3.4, 0],
-    [4.8, 16],
-    [6.4, 0],
-    [9, 0]
+    [9.4, 0],
+    [11, 15],
+    [12.6, 0],
+    [20, 0]
    ], n), w: 60, ring: svKeyed([
-    [2.4, 0],
-    [4, 15],
-    [7.5, 3],
-    [9, 0]
-   ], n), rr: 30 + Math.max(0, n - 2.4) * 55, rw: 24 };
-  let S = n > 1.5 ? Math.min(30, (n - 1.5) * 20) : 0;
-  b.x += Math.sin(b.yaw) * S * s, b.z += Math.cos(b.yaw) * S * s } b.y = r, t.root.position.set(b.x, r, b.z), o && (b.yaw = e.yaw + svWrap(e.cy - e.yaw) * zt(9.4, 12.4, n)), t.root.rotation.set(0, b.yaw, 0); let u = o ? n > 7.4 && n < 9.6 : n < 1.7;
- u && !e.ro && (e.ro = 1, svRoar(1.2, .72), svRumble(1, .8, 1500)), svKPose(t, s, { speed: o ? n > 9.4 && n < 12.3 ? 16 : 0 : n > 1.5 ? 24 : 0, look: o ? .3 * zt(6, 8, n) * (1 - zt(9, 10, n)) : n < 1.7 ? 1 : 0, pitch: o ? .42 * zt(6.6, 7.6, n) : 0, roar: u, dead: 0, step: () => {} }), svCrouch(t, a), svSwellSet(e.x, e.z, l); { /* water pours off whatever has just come up */
+    [4.8, 0],
+    [5.6, 9],
+    [8, 3],
+    [10.4, 12],
+    [13.4, 0]
+   ], n), rr: 30 + Math.max(0, n < 9 ? n - 4.8 : n - 9) * 50, rw: 24 };
+  let S = n > 5.6 ? Math.min(19, (n - 5.6) * 11) * (.72 + .28 * Math.sin(n * 3.1)) : 0;
+  b.x += Math.sin(b.yaw) * S * s, b.z += Math.cos(b.yaw) * S * s;
+  n > 5.1 && !e.hd && (e.hd = 1, svRumble(.9, .7, 500), Te(46, 1.4, "sawtooth", .14, 24), e.sh = 1), n > 8.1 && !e.wh && (e.wh = 1, svRoar(.5, .5)) } b.y = r, t.root.position.set(b.x, r, b.z), o && (b.yaw = e.yaw + svWrap(e.cy - e.yaw) * zt(9.4, 12.4, n)), t.root.rotation.set(0, b.yaw, 0); let u = o ? n > 7.4 && n < 9.6 : n > 1.7 && n < 4.4 || n > 8 && n < 9;
+ u && !e.ro && (e.ro = 1, o ? svRoar(1.2, .72) : (svRoar(1.3, .5), Te(34, 3.4, "sawtooth", .12, 20)), svRumble(1, .8, 1500)), svKPose(t, s, { speed: o ? n > 9.4 && n < 12.3 ? 16 : 0 : n > 5.6 ? 15 : 0, look: o ? .3 * zt(6, 8, n) * (1 - zt(9, 10, n)) : .75 * zt(6.4, 7.6, n) * (1 - zt(9, 10, n)), pitch: o ? .42 * zt(6.6, 7.6, n) : .62 * zt(1.5, 2.2, n) * (1 - zt(4, 5, n)) + .5 * zt(6, 7, n), roar: u, dead: 0, step: () => {} }), svCrouch(t, a), o || svCrawl(t, zt(5.2, 6.2, n)), svSwellSet(e.x, e.z, l); { /* water pours off whatever has just come up */
   t.root.updateMatrixWorld(!0); let S = svCv[2],
    O = o ? 1 - zt(7.5, 11, n) : 1; if (t.mesh)
    for (let T of ["head", "neck", "chest", "chest", "spine", "hips", "armL", "armR", "foreL", "foreR", "t0", "t2"]) { let Q = t.bones[T]; if (!Q) continue;
@@ -9718,20 +9723,37 @@ function svCutStep(s) { let e = v.cut,
    [5.4, 56],
    [7.8, 62],
    [12.6, 58]
-  ], n) } else { let S = e.az + n * .04;
-  A = svCv[0].set(e.x + Math.sin(S) * 330, 34 + n * 5, e.z + Math.cos(S) * 330), c = svCv[1].set(e.x + Math.sin(e.yaw) * n * 8, svKeyed([
+  ], n) } else { /* low and close under the roar, then back and up as it leaves */ let S = e.az + n * .035,
+   O = svKeyed([
+    [0, 300],
+    [1.6, 215],
+    [4.4, 190],
+    [7, 300],
+    [13, 380]
+   ], n);
+  A = svCv[0].set(b.x + Math.sin(S) * O, svKeyed([
+   [0, 40],
+   [1.8, 17],
+   [4.4, 19],
+   [8, 46],
+   [13, 74]
+  ], n), b.z + Math.cos(S) * O), c = svCv[1].set(b.x, svKeyed([
    [0, 84],
-   [2, 70],
-   [5, 14],
-   [9, 8]
-  ], n), e.z + Math.cos(e.yaw) * n * 8), h = 50 } { let S = Math.max(ei(A.x, A.z), svSeaH(Math.hypot(A.x - e.x, A.z - e.z), Math.atan2(A.z - e.z, A.x - e.x), l) * Ee((620 - Math.hypot(A.x - e.x, A.z - e.z)) / 90, 0, 1), 0) + 5;
+   [1.8, 98],
+   [4.2, 104],
+   [5.6, 52],
+   [8, 34],
+   [13, 4]
+  ], n), b.z), h = 50 } { let S = Math.max(ei(A.x, A.z), svSeaH(Math.hypot(A.x - e.x, A.z - e.z), Math.atan2(A.z - e.z, A.x - e.x), l) * Ee((620 - Math.hypot(A.x - e.x, A.z - e.z)) / 90, 0, 1), 0) + 5;
   A.y = Math.max(A.y, S); if (svCAt(A.x, A.y, A.z, 6) >= 0) { let O = svCPush(A.x, A.z, 8, A.y - 2);
    A.x = O[0], A.z = O[1] } } if (o) qe.position.copy(A);
  else { let S = zt(0, 1.1, n);
   qe.position.copy(e.p0).lerp(A, S) } let d = e.sh * e.sh * 3.2;
- qe.position.x += Math.sin(n * 41) * d * .5, qe.position.y += Math.sin(n * 53 + 1) * d * .5, qe.up.set(Math.sin(n * .9) * .012 * (bn ? 0 : 1), 1, 0), qe.lookAt(c.x, c.y + Math.sin(n * 47) * d * .4, c.z), Math.abs(qe.fov - h) > .05 && (qe.fov = h, qe.updateProjectionMatrix()), v.x = qe.position.x, v.z = qe.position.z, v.y = qe.position.y, v.yaw = Math.atan2(b.x - v.x, -(b.z - v.z)), n > (o ? 12.6 : 6.2) && svCutEnd() }
+ qe.position.x += Math.sin(n * 41) * d * .5, qe.position.y += Math.sin(n * 53 + 1) * d * .5, qe.up.set(Math.sin(n * .9) * .012 * (bn ? 0 : 1), 1, 0), qe.lookAt(c.x, c.y + Math.sin(n * 47) * d * .4, c.z), Math.abs(qe.fov - h) > .05 && (qe.fov = h, qe.updateProjectionMatrix()), v.x = qe.position.x, v.z = qe.position.z, v.y = qe.position.y, v.yaw = Math.atan2(b.x - v.x, -(b.z - v.z)), n > (o ? 12.6 : 13) && (o ? svLandStart() : svCutEnd()) }
 
 /* bent double under the water, then straight */
+function svCrawl(s, e) { if (!s.mesh || e <= 0) return; let t = s.bones, i = Math.sin(s.ph), n = Math.sin(s.t * 2.3); t.armL.rotation.x += (i * .55 - .15) * e, t.armR.rotation.x += (-i * .55 - .15) * e, t.foreL.rotation.x -= Math.max(0, i) * .5 * e, t.foreR.rotation.x -= Math.max(0, -i) * .5 * e, t.chest.rotation.z += i * .09 * e, t.hips.rotation.z -= i * .07 * e, t.head.rotation.z += n * .06 * e }
+
 function svCrouch(s, e) { if (!s.mesh || Math.abs(e) < .002) return; let t = s.bones;
  t.hips.position.y -= Math.max(0, e) * 14, t.hips.rotation.x += e * .85, t.spine.rotation.x += e * .22, t.chest.rotation.x += e * .18, t.neck.rotation.x -= e * .12, t.head.rotation.x -= e * .1; for (let i of ["L", "R"]) t["arm" + i].rotation.x -= e * .95, t["fore" + i].rotation.x -= e * .25, t["th" + i].rotation.x -= e * .85 }
 
@@ -9758,7 +9780,7 @@ function svCRide(s, e, t) { if (!v.city || v.objs.some(i => i.kind === "ride" &&
 var svEarthOnly = !0;
 
 
-function svPlay(s, e) { if (!Vc) return; svCty.as = e === "titan" ? 1 : 0, svCty.last = null; svCty.want = s, Xc = !1, X("explorer").style.display = "none", v.on && wo(!1), M.paused = !1, X("paused").hidden = !0, X("overlay").hidden = !0, X("overlay").classList.remove("home"), qa(Di.flatMap(e => e.planets).find(e => Bo(e.n) === "earth"), !1) }
+function svPlay(s, e) { if (!Vc) return; svCty.as = e === "titan" ? 1 : 0, svCty.last = svCty.next = null; svCty.want = s, Xc = !1, X("explorer").style.display = "none", v.on && wo(!1), M.paused = !1, X("paused").hidden = !0, X("overlay").hidden = !0, X("overlay").classList.remove("home"), qa(Di.flatMap(e => e.planets).find(e => Bo(e.n) === "earth"), !1) }
 
 function svHome() { Xc = !1, X("explorer").style.display = "none", X("ovT").textContent = "Titans of the Earth", X("ovP").textContent = "Something enormous is coming up out of the harbor. Fly in and drive it back, or be the titan and level the city yourself.", X("overlay").hidden = !1, X("overlay").classList.add("home"), svCuHide(), svCLoad("ny").catch(() => {}), svKWait() }
 
@@ -9783,7 +9805,7 @@ X("resB").addEventListener("click", () => M.paused && Af()), X("quitB").addEvent
 var svCu = { x: 0, y: 0, on: !1, menu: "", tm: 0, open: 0, hot: null, press: null, gone: 0, sel: null, rep: 0, from: "" };
 
 /* the open menu: where its items live, and where that page sits on the screen */
-function svCuMenu() { if (Xc) { let s = X("explorer"); try { let e = s.contentDocument; if (e && e.getElementById("journey")) { let t = s.getBoundingClientRect(); return { n: "map", doc: e, win: s.contentWindow, root: e.body, ox: t.left, oy: t.top, first: "journey" } } } catch {} return null } if (M.paused) return { n: "pause", doc: document, win: window, root: X("paused"), ox: 0, oy: 0, first: "resB" }; if (!X("overlay").hidden && M.mode !== "play" && M.mode !== "hunt" && M.mode !== "foot") return { n: X("overlay").classList.contains("home") ? "title" : "end", doc: document, win: window, root: X("overlay"), ox: 0, oy: 0, first: X("overlay").classList.contains("home") || !svCty.last ? "go" : svCty.last === "sf" ? "tsGo" : "tnGo" }; return null }
+function svCuMenu() { if (Xc) { let s = X("explorer"); try { let e = s.contentDocument; if (e && e.getElementById("journey")) { let t = s.getBoundingClientRect(); return { n: "map", doc: e, win: s.contentWindow, root: e.body, ox: t.left, oy: t.top, first: "journey" } } } catch {} return null } if (M.paused) return { n: "pause", doc: document, win: window, root: X("paused"), ox: 0, oy: 0, first: "resB" }; if (!X("overlay").hidden && M.mode !== "play" && M.mode !== "hunt" && M.mode !== "foot") return { n: X("overlay").classList.contains("home") ? "title" : "end", doc: document, win: window, root: X("overlay"), ox: 0, oy: 0, first: X("overlay").classList.contains("home") || !svCty.last ? "go" : svCty.next || (svCty.last === "sf" ? "tsGo" : "tnGo") }; return null }
 
 function svCuItems(s) { return [...s.root.querySelectorAll("button, summary, a[href]")].filter(e => !e.disabled).map(e => { let t = e.getBoundingClientRect(); return { e: e, l: t.left + s.ox, t: t.top + s.oy, r: t.right + s.ox, b: t.bottom + s.oy, x: (t.left + t.right) / 2 + s.ox, y: (t.top + t.bottom) / 2 + s.oy } }).filter(e => { if (e.r - e.l < 2 || e.b - e.t < 2) return !1; let t = s.doc.elementFromPoint(e.x - s.ox, e.y - s.oy); return t && (e.e === t || e.e.contains(t)) }) }
 
@@ -9804,7 +9826,7 @@ function svCuHide() { svCuHot(null), svCu.on = !1, svCu.menu = "", svCu.press = 
 /* s: just pressed, e: held down, then the two sticks */
 function svCuPad(s, e, t, i, n, o) { let r = svCuMenu(),
   a = performance.now(),
-  A = Math.min(.05, (a - svCu.tm) / 1e3); if (svCu.tm = a, !r) { svCuHide(), Xc && (s(1) ? svHome() : (s(0) || s(9) || s(2)) ? svPlay("ny") : s(3) && svPlay("sf")); return } let c = svCuItems(r); if (r.n !== svCu.menu) { let g = r.n === "title" && svCu.from === "map" ? "expGo" : r.first,
+  A = Math.min(.05, (a - svCu.tm) / 1e3); if (svCu.tm = a, !r) { svCuHide(), Xc && (s(1) ? svHome() : (s(0) || s(9) || s(2)) ? svPlay("ny") : s(3) && svPlay("sf")); return } r.n !== svCu.menu && r.n !== "map" && (X("overlay").scrollTop = 0, scrollY > 4 && document.querySelector(".deck").scrollIntoView({ block: "start" })); let c = svCuItems(r); if (r.n !== svCu.menu) { let g = r.n === "title" && svCu.from === "map" ? "expGo" : r.first,
    m = c.find(B => B.e.id === g) || c[0];
   svCuHide(), svCu.menu = svCu.from = r.n, svCu.open = a, svCu.rep = a + 300, m && (svCu.x = m.x, svCu.y = m.y, svCu.sel = m.e, svCu.px = (c.find(B => B.e.id === r.first) || m).x), r.n === "map" && svCuCapture(r) } if (!svCu.on && !dn.on) return;
  svCu.on = !0; let h = document.querySelector(".deck").getBoundingClientRect(),
@@ -9854,7 +9876,7 @@ function svCuScroll(s, e) { let t = s.doc.elementFromPoint(svCu.x - s.ox, svCu.y
 /* the mouse takes over again as soon as it moves */
 addEventListener("pointermove", s => { s.isTrusted && svCu.on && (Math.abs(s.movementX) + Math.abs(s.movementY) > 2) && (svCuHide(), dn.on = !1) }, !0);
 
-function svMsg(s) { if (s.vanguard === "home") { svHome(); return } if (s.planet && s.planet !== "earth" && s.vanguard !== "tour") return;
+function svMsg(s) { if (s.vanguard === "home") { svHome(); return } if (s.vanguard === "titan") { svPlay(s.city === "sf" ? "sf" : "ny", "titan"); return } if (s.planet && s.planet !== "earth" && s.vanguard !== "tour") return;
  svPlay(s.vanguard === "ground" ? "sf" : "ny") }
 
 
@@ -9879,7 +9901,7 @@ function svTkey(s, e) { return Math.floor(s / svTcell) + 200 + (Math.floor(e / s
 function svTreset() { let s = svC, e = svTzone(s);
  e.c = new Map(e.c0), e.got = 0, e.cnt = 0; for (let t = 0; t < s.ng; t++) s.dead[t] && svTbroke(s, t) }
 
-function svTstart() { svTreset();
+function svTstart() { svTreset(), svPartsReset();
  Object.assign(Le, { yo: 0, pi: -.3, bt: 0, sndT: 0, pq: 0, pT: 0, pHit: 0, pHold: !1, tl: 0, tp: 0, tDir: 1, tCd: 0, won: 0, hurtAt: -9, hp0: 600, camH: 245, kb: 0, go: 0, fq: 0, pct: 0, said: 0, w: null, end: new z }), b.swD = 1, b.bk = 0, b.brC = null, b.M.k.br = null }
 
 function svTbroke(s, e) { let t = s.tz; if (!t || !t.w[e]) return;
@@ -9971,7 +9993,7 @@ function svTstep(s) { v.t += s, Le.t += s, Le.fq = 0; let e = b.M, t = b.E, i = 
  Zu(s) }
 
 function svTend(s) { let e = svC, t = e.tz, i = Math.floor(Math.min(1, t.got / t.tot) * 100);
- svCty.last = e.id, X("ovT").textContent = s ? e.name + " has fallen" : "The titan is beaten", X("ovP").textContent = (s ? "You destroyed " + i + "% of " + t.n + ": " + t.cnt.toLocaleString() + " buildings in " + svTclock(Le.time || Le.t) + ". " : "The planes and tanks stopped you with " + i + "% of " + t.n + " destroyed. ") + M.score.toLocaleString() + " points." }
+ svCty.last = e.id; let n = svCty.fell ||= {}; s && (n[e.id] = 1); let o = s && !(n.ny && n.sf) ? e.id === "ny" ? "sf" : "ny" : null; svCty.next = o && (o === "sf" ? "tsGo" : "tnGo"), X("ovT").textContent = s ? n.ny && n.sf ? "Both cities have fallen" : e.name + " has fallen" : "The titan is beaten", X("ovP").textContent = (s ? "You destroyed " + i + "% of " + t.n + ": " + t.cnt.toLocaleString() + " buildings in " + svTclock(Le.time || Le.t) + ". " : "The planes and tanks stopped you with " + i + "% of " + t.n + " destroyed. ") + M.score.toLocaleString() + " points." + (o ? " " + (o === "sf" ? "San Francisco" : "New York") + " is still standing." : ""); if (n.ny && n.sf) svCty.fell = null }
 
 function svTmap(s, e, t) { if (!svC.tz) return; let i = svC.tz.p;
  s.strokeStyle = "#ffc24a", s.lineWidth = 2, s.beginPath(), i.forEach((n, o) => { let r = e(n[0], n[1]); o ? s.lineTo(r[0], r[1]) : s.moveTo(r[0], r[1]) }), s.closePath(), s.stroke(); if (v.asT && Le.w) { let n = e(Le.w.x, Le.w.z);
@@ -10006,11 +10028,12 @@ function svWildCell(s) { let e = svC.tz, t = null, i = 0; for (let [n, o] of e.c
 
 function svWildLeap(s, e, t) { let [i, n] = svWild.leap[t], o = Math.pow, r = svWildCell((c, h, l, u) => h < i || h > n ? 0 : o(c, .6) * (.4 + re()) * (t ? .3 + Math.min(1.6, Math.hypot(l - s, u - e) / 600) : 1)) || svWildCell((c, h) => h < 160 ? 0 : c / (h + 300)); if (!r) { b.jcd = 6; return }
  let a = r.x + L(-50, 50), A = r.z + L(-50, 50); ei(a, A) < 1 && (a = r.x, A = r.z);
- b.M.k.br = null, b.brC = null, b.brGo = 0, b.face = 0, b.swing = 0, b.tail = 0, b.punH = b.tlH = 0, b.jhp = b.E.hp, b.leaps++;
+ b.M.k.br = null, b.brC = null, b.brGo = 0, b.face = 0, b.swing = 0, b.tail = 0, b.punH = b.tlH = 0, b.jhp = b.E.hp, b.leaps++, Math.hypot(a - v.x, A - v.z) < 1500 && svCrowd(a, A, 24, 200, 420);
  let c = Math.hypot(a - b.x, A - b.z);
  Ku(a, A, Ee(c / 215, 1.9, 4.8), Ee(c * .3, 120, 300)), svFx("dust", b.x, Math.max(ei(b.x, b.z), 0) + 6, b.z, 26), svRoar(.8, t > 1 ? 1.15 : .9), lt(t > 1 ? "The titan is getting away" : "The titan leaps across the city", (svCWhere(a, A)[0] === svC.name ? "It is coming down across town" : "It is coming down in " + svCWhere(a, A)[0]) + ". Go after it") }
 
-function svWildStep(s, e, t, i, n, o) { let r = b.M.k, a = b.E.hp / b.E.max, A = a < .4 ? 2 : a < .7 ? 1 : 0;
+function svWildStep(s, e, t, i, n, o) { let r = b.M.k, a = b.E.hp / b.E.max, A = Math.min(2, (a < .4 ? 2 : a < .7 ? 1 : 0) + (b.ratT > 0 ? 1 : 0)), arms = !(svLb.lost.armL && svLb.lost.armR);
+ b.ratT = Math.max(0, (b.ratT || 0) - s);
  b.mad = Math.max(0, b.mad - s), b.smT = 9, r.br && !r.br.city || b.brGo || (b.face = 0), r.br && r.br.city || (b.brC = null);
  if (b.mode === "jump") { let u = b.jump; u.t += s; let f = Math.min(1, u.t / u.dur);
   b.x = qt(u.x0, u.x1, f), b.z = qt(u.z0, u.z1, f), b.alt = 4 * u.h * f * (1 - f), b.wy = Math.atan2(u.x1 - u.x0, u.z1 - u.z0), f >= 1 && (b.mode = "walk", b.alt = 0, Ju(n, o && b.mad > 0), svTcrush(b.x, b.z, 46), b.jcd = L(...svWild.rest[A]), b.cb = L(1, 2), b.gT = 0, b.pun = .6); return }
@@ -10023,8 +10046,8 @@ function svWildStep(s, e, t, i, n, o) { let r = b.M.k, a = b.E.hp / b.E.max, A =
  if (r.br) { b.brC && (b.wy = Math.atan2(b.brC.x - b.x, b.brC.z - b.z)); return }
  if (b.brGo || b.face > 0) return;
  if (b.gT <= 0 && (b.gT = 1.2, b.gc = svWildCell((u, f) => u / (f + 170))), b.cb <= 0) { let u = svWildCell((f, d) => d < 150 || d > 620 ? 0 : f * (.5 + re()) / (d + 200)); if (b.cb = L(...svWild.breath), u) { b.brC = { x: u.x, y: Math.max(ei(u.x, u.z), 0) + 34, z: u.z }, b.wy = Math.atan2(u.x - b.x, u.z - b.z), r.br = { t: 0, wind: 1.1, dur: 2.1, side: re() < .5 ? -1 : 1, wide: 130, track: 0, range: 900, w: 1.9, hitR: -1, city: 1 }, svRoar(.7, .95); return } }
- let c = svC, h = 0, l = 0; if (b.pun <= 0) svCNear(c, b.x + Math.sin(b.yaw) * 58, b.z + Math.cos(b.yaw) * 58, 44, u => { !c.dead[u] && c.top[u] - c.lo[u] > 5 && h++ }), b.pun = h ? svWild.punch : .3, h && (b.swing = .7, b.punH = .3, b.swD = -b.swD);
- if (b.tlc <= 0) svCNear(c, b.x, b.z, 128, u => { c.dead[u] || l++ }), b.tlc = l > 12 ? svWild.tail : 1.5, l > 12 && (b.tail = .8, b.tailDir = re() < .5 ? 1 : -1, b.tlH = .4, Te(90, .5, "sawtooth", .05, 40));
+ let c = svC, h = 0, l = 0; if (b.pun <= 0 && arms) svCNear(c, b.x + Math.sin(b.yaw) * 58, b.z + Math.cos(b.yaw) * 58, 44, u => { !c.dead[u] && c.top[u] - c.lo[u] > 5 && h++ }), b.pun = h ? svWild.punch : .3, h && (b.swing = .7, b.punH = .3, b.swD = svLb.lost.armL ? -1 : svLb.lost.armR ? 1 : -b.swD);
+ if (b.tlc <= 0 && !svLb.lost.tail) svCNear(c, b.x, b.z, 128, u => { c.dead[u] || l++ }), b.tlc = l > 12 ? svWild.tail : 1.5, l > 12 && (b.tail = .8, b.tailDir = re() < .5 ? 1 : -1, b.tlH = .4, Te(90, .5, "sawtooth", .05, 40));
  if (b.gc) { let u = b.gc.x - b.x, f = b.gc.z - b.z, d = Math.hypot(u, f) || 1, x = (ei(b.x, b.z) < 0 ? 58 : svWild.walk) * (b.swing > 0 ? .35 : 1); b.wy = Math.atan2(u, f), d > 34 ? (b.x += Math.sin(b.yaw) * x * s, b.z += Math.cos(b.yaw) * x * s) : b.gT = 0 } }
 
 // If it brings down 80% of the zone, the city is lost
@@ -10034,6 +10057,240 @@ function svWildLost(s) { let e = svC.tz; if (!e || b.ret || v.cut || v.asT) retu
 
 function svWildHud() { let s = svC.tz, e = s.got / s.tot;
  X("ph").textContent = "Titan " + Math.max(0, Math.round(b.E.hp / b.E.max * 100)) + "% \xB7 City lost " + Math.floor(e * 100) + "%, falls at 80%", X("leg").style.width = Math.min(100, e / svTgoal * 100) + "%" }
+
+
+// ---- The plane's nuclear bomb: two per fight, and the city pays for it too
+var svNk = { left: 2, r: 125, dmg: 150, range: 760, arm: 0, bomb: null, b: null, chk: 0, cost: 0, hit: !1, aim: null, ring: null };
+
+function svNukeReset() { svNk.bomb && Je.remove(svNk.bomb.m), svNk.b && Je.remove(svNk.b.g), svNk.ring && (svNk.ring.visible = !1), Object.assign(svNk, { left: 2, arm: 0, bomb: null, b: null, chk: 0, cost: 0, hit: !1, aim: null }); let s = X("nukeF"); s && (s.style.opacity = 0) }
+
+function svNukeOk() { return v.on && !!v.city && !v.asT && !v.foot.on && !v.cut && !M.paused && !b.ret && !b.lost && M.mode === "hunt" }
+
+// Under the titan when it is locked on, otherwise under the sight
+function svNukeAim() { let s = v.lock === b.E ? b : v.aimV; if (!s) return null; let e = s.x - v.x, t = s.z - v.z, i = Math.hypot(e, t) || 1, n = Math.min(1, svNk.range / i), o = v.x + e * n, r = v.z + t * n; return (svNk.aim ||= new z).set(o, Math.max(ei(o, r), 0), r) }
+
+// First press arms it and shows the price, second press drops it
+function svNuke() { if (!svNukeOk() || svNk.bomb || svNk.b) return; if (svNk.left <= 0) { lt("No bombs left", "Finish it with missiles and guns"); return } if (svNk.arm <= 0) { svNk.arm = 7, svNk.t0 = .35, svNk.chk = 0, Te(880, .12, "square", .04, 880), Te(660, .3, "square", .03, 660), svRumble(.2, .5, 150); return } if (svNk.t0 > 0) return;
+ let s = svNukeAim(); if (!s) return; svNk.left--, svNk.arm = 0, svNk.ring && (svNk.ring.visible = !1);
+ let e = new de, t = new pe({ color: 4212040, roughness: .45, metalness: .3 }), i = new pe({ color: 13935154, roughness: .5 }), n = new K(new ct(.62, .62, 3.4, 14), t), o = new K(new xt(.62, 14, 10), i), r = new K(new ct(.3, .62, 1.3, 14), t);
+ n.rotation.x = o.rotation.x = Math.PI / 2, r.rotation.x = -Math.PI / 2, o.position.z = 1.7, r.position.z = -2.3, e.add(n, o, r); for (let a = 0; a < 4; a++) { let A = new K(new st(.08, 1.7, 1), i); A.position.z = -2.4, A.rotation.z = a * Math.PI / 4 * 2 + .785, e.add(A) }
+ e.scale.setScalar(1.5), Je.add(e); let a = new z(v.x, v.y - 2.5, v.z), A = s.clone();
+ svNk.bomb = { m: e, a, z: A, t: 0, d: 2.1 + a.distanceTo(A) / 420, by: 0 }, lt("Bomb away", "Turn and get clear of the blast"), Te(1500, svNk.bomb.d, "sine", .05, 300) }
+
+/* the fire and the mushroom cloud are soft camera-facing puffs, placed by hand so the shape always reads */
+var svNkM = null;
+
+function svNukeMat(s) { if (!svNkM) { svPtInit(); svNkM = [0, 1, 2, 3].map(e => { let t = svPtM[0].clone(); return t.repeat.set(.5, .5), t.offset.set(e % 2 * .5, (e >> 1) * .5), t.needsUpdate = !0, t }) } return new gi(new hi({ map: svNkM[s % 4], transparent: !0, opacity: 0, depthWrite: !0, alphaTest: .16, fog: !1 })) }
+
+function svNukeBlast(s) { let e = new de, t = new gi(new hi({ map: Zi, color: 16777215, transparent: !0, opacity: 1, blending: Jt, depthWrite: !1, fog: !1 })), i = new gi(new hi({ map: Zi, color: 16750144, transparent: !0, opacity: .8, blending: Jt, depthWrite: !1, fog: !1 })), n = new K(new ct(1, 1, 1, 72, 1, !0), new Fe({ color: 16770480, transparent: !0, opacity: .3, blending: Jt, depthWrite: !1, side: ai, fog: !1 })), cl = [];
+ for (let o = 0; o < 74; o++) { let r = svNukeMat(o), k = o < 40 ? 0 : o < 58 ? 1 : 2, a = { m: r, k, a: o * 2.4, p: re() * 6.28, f: k === 1 ? (o - 40) / 18 : re(), s: L(.8, 1.25), c: L(.75, 1.15) }; r.material.rotation = L(0, 6.28), e.add(r), cl.push(a) }
+ e.add(t, i, n), e.position.copy(s), Je.add(e), svNk.b = { g: e, c: t, f: i, w: n, cl, p: s.clone(), t: 0, r: 0, hit: 0, e0: svC.tz.got, n0: svC.razed, em: 0 };
+ let o = X("nukeF"); o && (o.style.opacity = bn ? .3 : .8), Te(38, 4.5, "sawtooth", .2, 16), Te(90, 2.4, "square", .08, 24), svRumble(1, 1, 1200), M.shake = bn ? 0 : 1.2 }
+
+function svNukeStep(s) { if (!v.on || !v.city) { (svNk.b || svNk.bomb || svNk.arm > 0) && svNukeReset(); return } if (M.paused) return; let e = svNk.bomb; if (e) { e.t += s; let i = Math.min(1, e.t / e.d), n = e.m.position, o = n.clone();
+  n.set(qt(e.a.x, e.z.x, i), qt(e.a.y, e.z.y + 24, i * i), qt(e.a.z, e.z.z, i)), n.distanceToSquared(o) > 1e-4 && e.m.lookAt(n.x * 2 - o.x, n.y * 2 - o.y, n.z * 2 - o.z), e.by -= s, e.by <= 0 && (e.by = .16, svPuff("mist", 1, n.x, n.y, n.z, 1.6, 1)), i >= 1 && (Je.remove(e.m), svNk.bomb = null, svNukeBlast(e.z)) }
+ let t = svNk.b; if (!t) return; t.t += s; let i = t.t, n = svNk.r, o = t.p, r = Math.min(n, n * Math.pow(i / 1.15, .62)); if (r > t.r) { let a = svC, A = []; svCNear(a, o.x, o.z, r, (c, h) => { !a.dead[c] && h <= r && Math.hypot((a.x0[c] + a.x1[c]) / 2 - o.x, (a.z0[c] + a.z1[c]) / 2 - o.z) < n && A.push(c) }); for (let c of A) svCBreak(c, Math.atan2((a.x0[c] + a.x1[c]) / 2 - o.x, (a.z0[c] + a.z1[c]) / 2 - o.z), !0);
+  t.r = r;
+  for (let c of [...b.fly]) c.hp > 0 && Math.hypot(c.x - o.x, c.z - o.z) < r + 30 && ki(c, 99);
+  if (!(t.hit & 1) && b.on && !b.ret) { let c = Math.hypot(b.x - o.x, b.z - o.z), h = n + 45; if (c < Math.min(h, r + 45) && b.alt < 150) { t.hit |= 1; let l = Math.round(svNk.dmg * (1 - .65 * Math.max(0, c - 25) / (h - 25)) * (1 - b.alt / 300)); t.dm = l, svScorch(), ki(b.E, l) } }
+  if (!(t.hit & 2) && !v.foot.on && Math.hypot(v.x - o.x, v.y - o.y, v.z - o.z) < Math.min(n + 50, r + 50)) t.hit |= 2, M.inv = 0, Ns(65), lt("Caught in the blast", "Drop it from further out") }
+ let a = Math.min(1, i / .5), A = 34 + 50 * Math.pow(Math.min(1, i / 1.6), .5), H = 24 + 215 * (1 - Math.exp(-i / 2.1)), q = 20 + 74 * (1 - Math.exp(-i / 1.7)), y = Math.exp(-i / 1.15), u0 = Math.min(1, i / .22) * (1 - zt(5.2, 8.4, i));
+ t.c.scale.setScalar(A * 5.2), t.f.scale.setScalar(A * 8), t.c.position.y = t.f.position.y = Math.min(H, 20 + i * 50), t.c.material.opacity = Math.max(0, 1 - i / 1.7), t.f.material.opacity = Math.max(0, .8 - i / 3), t.f.material.color.setRGB(1.6, Math.max(.16, .8 - i * .25), Math.max(.03, .25 - i * .12)), t.w.scale.set(r * 1.12 + i * 40, 16 + 14 * a, r * 1.12 + i * 40), t.w.position.y = 10, t.w.material.opacity = Math.max(0, .26 - i / 4);
+ for (let c of t.cl) { let h = c.m, l = 0, u = 0, f = 1, d = y; if (c.k === 0) { let x = c.p - i * .9; l = q * (.62 + .42 * Math.cos(x)) * Math.sqrt(.35 + .65 * c.f), u = H + q * .42 * Math.sin(x), f = 34 + q * .72, d = y * (1.25 - .5 * Math.sin(x)) + .16 * Math.exp(-i / 3) * (1 - Math.sin(x)) } else if (c.k === 1) l = 7 + 12 * (1 - c.f) * (1 - c.f), u = c.f * H, f = 34 + 16 * (1 - c.f) + i * 3, d = y * .8;
+  else l = Math.min(150, r * (.75 + .3 * c.f) + i * 7), u = 10 + 9 * c.f, f = 44 + i * 9, d = y * .25; let x = c.a + i * .05, g = .3 * c.c;
+  h.position.set(Math.cos(x) * l, u, Math.sin(x) * l), h.scale.setScalar(f * c.s), h.material.rotation += s * .12 * (c.c - .95) * 5, h.material.color.setRGB(g * 1.06 + 2.6 * d, g * .95 + .95 * d, g * .86 + .2 * d), h.material.opacity = u0 * (c.k === 2 ? .5 : .85) }
+ let c = X("nukeF"); c && (c.style.opacity = Math.max(0, (bn ? .3 : .8) * (1 - i / .9)));
+ if (t.em -= s, i < 3 && t.em <= 0) { t.em = .09; let h = L(0, 6.28); svPuff("dust", 1, o.x + Math.cos(h) * r * .9, o.y + 8, o.z + Math.sin(h) * r * .9, 26, 22) }
+ if (!t.said && i > 2.2) { t.said = 1; let h = Math.max(1, Math.round((svC.tz.got - t.e0) / svC.tz.tot * 100)), l = svC.razed - t.n0; b.ret || b.lost || lt(t.dm ? "The titan is hit hard" : "The bomb missed the titan", (svC.tz.got > t.e0 ? "It cost " + h + "% of the city" : l + " buildings lost") + ". " + (svNk.left ? "One bomb left" : "No bombs left")); for (let u = 0; u < 7; u++) svFx("fire", o.x + L(-90, 90), o.y + 3, o.z + L(-90, 90), 11) }
+ i > 8.4 && (Je.remove(t.g), svNk.b = null) }
+
+function svNukeHud() { let e = X("nukeB"); e.hidden = !1, e.textContent = svNk.arm > 0 ? "Drop it" : "Nuke \xD7" + svNk.left, e.classList.toggle("cd", svNk.left <= 0), X("nvL").textContent = (dn.on ? "B missiles \xB7 X nuke" : "F missiles \xB7 N nuke") + " \xD7" + svNk.left;
+ let t = svNk.ring, C = svNk.lt; svNk.lt = v.t; if (svNk.arm <= 0 || !svNukeOk()) { svNk.arm = 0, t && (t.visible = !1); return } { let r = Ee(v.t - (C ?? v.t), 0, .1); svNk.arm -= r, svNk.t0 -= r } let i = svNukeAim(); if (!i) return; if (!t) { t = svNk.ring = new K(new ct(1, 1, 1, 80, 1, !0), new Fe({ color: 16729122, transparent: !0, opacity: .34, side: ai, depthWrite: !1, blending: Jt, fog: !1 })) } t.parent !== yt && yt.add(t);
+ t.visible = !0, t.position.set(i.x, i.y + 22, i.z), t.scale.set(svNk.r, 60, svNk.r); if (svNk.chk-- <= 0) { svNk.chk = 10; let n = 0, o = svC; svCNear(o, i.x, i.z, svNk.r, r => { !o.dead[r] && Math.hypot((o.x0[r] + o.x1[r]) / 2 - i.x, (o.z0[r] + o.z1[r]) / 2 - i.z) < svNk.r && (n += o.tz.w[r]) }), svNk.cost = n / o.tz.tot, svNk.hit = Math.hypot(b.x - i.x, b.z - i.z) < svNk.r + 45 }
+ let n = Math.round(svNk.cost * 100), o = (svC.tz.got / svC.tz.tot + svNk.cost) >= svTgoal; X("way").textContent = "NUKE ARMED \xB7 " + (svNk.hit ? "hits the titan" : "misses the titan") + " \xB7 " + (o ? "THE CITY WOULD FALL" : "costs " + (n < 1 ? "under 1" : n) + "% of the city") + " \xB7 " + (dn.on ? "X" : "N") + " again to drop" }
+
+addEventListener("keydown", s => { s.code === "KeyN" && !s.repeat && svNuke() });
+
+
+// ---- Aim at any part of the titan: head, arms, tail, legs. Limbs come off, wounds stay, headshots rattle it
+var svPt2 = null, // vertex data of the monster, sorted by bone
+ svA = { on: 0, i: -1, o: null, free: 0, step: 0, said: 0 },
+ svLb = { dmg: {}, lost: {}, head: 0, acc: {}, marks: [], pieces: [] },
+ svPd = { head: { n: "head", k: 2 }, body: { n: "body", k: 1 }, armL: { n: "left arm", k: .75, hp: 60 }, armR: { n: "right arm", k: .75, hp: 60 }, tail: { n: "tail", k: .75, hp: 75 }, legs: { n: "legs", k: .9 } },
+ svPb = { head: "head", jaw: "head", neck: "body", chest: "body", spine: "body", hips: "body", armL: "armL", foreL: "armL", handL: "armL", armR: "armR", foreR: "armR", handR: "armR", thL: "legs", shL: "legs", ftL: "legs", thR: "legs", shR: "legs", ftR: "legs", t0: "body", t1: "tail", t2: "tail", t3: "tail", t4: "tail", t5: "tail" },
+ svPmain = { head: "head", body: "chest", armL: "foreL", armR: "foreR", tail: "t2", legs: "shL" },
+ svPcyc = ["body", "head", "armL", "tail", "armR", "legs"];
+
+function svPartsInit() { let s = b.M && b.M.k; if (svPt2 || !s || !s.mesh) return svPt2; let e = s.mesh, t = e.geometry, i = t.attributes, n = e.skeleton, o = i.position.count, r = svPt2 = { dom: new Uint8Array(o), loc: new Float32Array(o * 3), by: n.bones.map(() => []), col: i.color.array.slice(), c: [], bones: n.bones, part: n.bones.map(A => svPb[A.name]), pos: n.bones.map(() => new z), idx: {} }, a = new z;
+ n.bones.forEach((A, c) => r.idx[A.name] = c); for (let A = 0; A < o; A++) { let c = 0, h = -1; for (let l = 0; l < 4; l++) { let u = i.skinWeight.getComponent(A, l); u > h && (h = u, c = i.skinIndex.getComponent(A, l)) } r.dom[A] = c, r.by[c].push(A), a.fromBufferAttribute(i.position, A).applyMatrix4(n.boneInverses[c]), a.toArray(r.loc, A * 3) }
+ r.c = r.by.map(A => { let c = [0, 0, 0], h = 0; for (let l of A) for (let u = 0; u < 3; u++) c[u] += r.loc[l * 3 + u] / A.length; for (let l of A) h += ((r.loc[l * 3] - c[0]) ** 2 + (r.loc[l * 3 + 1] - c[1]) ** 2 + (r.loc[l * 3 + 2] - c[2]) ** 2) / A.length; return { p: new z(...c), r: Math.sqrt(h) * 1.2 + 1.5 } }); return r }
+
+function svPartsReset() { let s = b.M && b.M.k; for (let e of svLb.marks) e.parent && e.parent.remove(e); for (let e of svLb.pieces) Je.remove(e.m), e.m.geometry.dispose(); Object.assign(svLb, { dmg: {}, lost: {}, head: 0, acc: {}, marks: [], pieces: [] }), svA.on = 0, svA.i = -1, svA.free = 0, svA.step = 0, b.stump = null, b.ratT = 0; if (!s || !s.mesh || !svPartsInit()) return;
+ svPt2.at = void 0; for (let e of svPt2.bones) e.scale.setScalar(1); let t = s.mesh.geometry.attributes.color; t.array.set(svPt2.col), t.needsUpdate = !0 }
+
+function svPartsPos() { let s = svPartsInit(); if (!s) return null; if (s.at !== v.t) { s.at = v.t, b.M.k.root.updateMatrixWorld(!0); for (let e = 0; e < s.bones.length; e++) s.pos[e].copy(s.c[e].p).applyMatrix4(s.bones[e].matrixWorld) } return s }
+
+function svPartPt(s) { let e = svPartsPos(); return e && s >= 0 && !svLb.lost[e.part[s]] ? dt.copy(e.pos[s]) : dt.set(b.E.x, (b.E.y + b.E.top) / 2, b.E.z) }
+
+// Which bone a point touches, or -1
+function svPartAt(s, e) { let t = svPartsPos(), i = -1, n = 1; if (!t) return Math.hypot(b.x - s.x, b.z - s.z) < 36 && s.y < b.E.top ? 0 : -1; for (let o = 0; o < t.bones.length; o++) { if (svLb.lost[t.part[o]]) continue; let r = t.pos[o].distanceTo(s) / (t.c[o].r + e);
+  r < n && (n = r, i = o) } return i }
+
+function svPartHit(s, e, t = svPartAt(s, 3)) { if (b.ret || b.lost || v.cut) return; if (t < 0 || !svPt2) { ki(b.E, e); return } let i = svPt2.part[t], n = svPd[i], o = svLb;
+ o.dmg[i] = (o.dmg[i] || 0) + e, o.acc[i] = (o.acc[i] || 0) + e, svVox(e > 3 ? 14 : 2, s.x, s.y, s.z, e > 3 ? 26 : 13, e > 3 ? 1.5 : .8), o.acc[i] >= 3 && (o.acc[i] = 0, svWound(t, s, e > 3 ? 9 : 5.5)), ki(b.E, e * n.k); if (b.ret) return;
+ if (i === "head" && (o.head += e) >= 45) { o.head = 0; svRattle() }
+ n.hp && !o.lost[i] && o.dmg[i] >= n.hp && svSever(i) }
+
+function svPartBlast(s, e, t) { let i = svPartsPos(), n = -1, o = 1e9; if (!i) { ki(b.E, t); return } for (let r = 0; r < i.bones.length; r++) { if (svLb.lost[i.part[r]]) continue; let a = i.pos[r].distanceTo(s) - i.c[r].r;
+  a < o && (o = a, n = r) } if (o > e) return; Math.hypot(s.x - b.x, s.z - b.z) >= 34 + e && svCHitFx(s, 9), svPartHit(s.clone(), Math.max(2, Math.round(t * (1 - .7 * Math.max(0, o) / e))), n) }
+
+// Enough shots to the head and it loses its nerve
+function svRattle() { b.stun = 1.7, b.stg = 0, b.M.k.br = null, b.brC = null, b.brGo = 0, b.roarT = 2.6, b.hurtT = .4, b.ratT = 22, b.jcd = Math.min(b.jcd, 2.4), svRoar(1, 1.25), svRumble(.8, .8, 400), M.shake = bn ? 0 : Math.max(M.shake, .4), lt("You rattled it", "Headshots hurt it most, but now it will leap around and be harder to hit") }
+
+/* scorched skin and glowing broken cubes where it was hit; they ride on the bone, so they move with the body */
+var svWg = null;
+
+function svWoundGeo() { if (svWg) return svWg; let s = (e, t, i) => { let n = [], o = [], r = new st(1, 1, 1).toNonIndexed(), a = r.attributes.position, A = r.attributes.normal; for (let c = 0; c < e; c++) { let h = L(.16, .36) * i, l = L(0, 6.28), u = Math.sqrt(re()) * t, f = Math.cos(l) * u, d = Math.sin(l) * u, x = L(-.12, .12); for (let g = 0; g < a.count; g++) n.push(a.getX(g) * h + f, a.getY(g) * h + d, a.getZ(g) * h + x), o.push(A.getX(g), A.getY(g), A.getZ(g)) } let c = new bt; return c.setAttribute("position", new Qt(new Float32Array(n), 3)), c.setAttribute("normal", new Qt(new Float32Array(o), 3)), c };
+ return svWg = { d: [0, 1, 2].map(() => s(15, .95, 1)), g: [0, 1, 2].map(() => s(8, .55, .95)), md: new pe({ color: 1512466, roughness: .95 }), mg: new Fe({ color: 16738082 }) } }
+
+function svWound(s, e, t) { let i = svPt2, n = svQ2.copy(e).applyMatrix4(svPtMx.copy(i.bones[s].matrixWorld).invert()), o = -1, r = 1e9, a = i.loc; for (let u of i.by[s]) { let f = (a[u * 3] - n.x) ** 2 + (a[u * 3 + 1] - n.y) ** 2 + (a[u * 3 + 2] - n.z) ** 2;
+  f < r && (r = f, o = u) } if (o < 0) return; let A = a[o * 3], c = a[o * 3 + 1], h = a[o * 3 + 2], l = b.M.k.mesh.geometry.attributes.color; for (let u of i.by[s]) { let f = Math.sqrt((a[u * 3] - A) ** 2 + (a[u * 3 + 1] - c) ** 2 + (a[u * 3 + 2] - h) ** 2) / (t * 1.7); if (f < 1) { let d = .22 + .78 * f * f; for (let x = 0; x < 3; x++) l.array[u * 4 + x] = Math.max(l.array[u * 4 + x] * d, i.col[u * 4 + x] * .1) } } l.needsUpdate = !0;
+ let u = svWoundGeo(), f = new de, d = Math.floor(re() * 3), x = svQ2.set(A, c, h).sub(i.c[s].p); /^t\d/.test(i.bones[s].name) && (x.z = 0), x.lengthSq() < .01 && x.set(0, 0, 1);
+ f.position.set(A, c, h), i.bones[s].add(f), f.quaternion.setFromUnitVectors(new z(0, 0, 1), x.clone().normalize()), f.rotateZ(L(0, 6.28)), f.scale.setScalar(t * L(.55, .85)); let m = new K(u.d[d], u.md), B = new K(u.g[d], u.mg); B.position.z = .07, f.add(m, B), svLb.marks.push(f); if (svLb.marks.length > 38) { let R = svLb.marks.shift(); R.parent && R.parent.remove(R) } }
+
+/* loose cubes: how the titan comes apart */
+var svVx = null;
+
+function svVoxInit() { if (svVx) return svVx; let s = 420, e = new Qn(new st(1, 1, 1), new Fe({ color: 16777215 }), s); e.frustumCulled = !1; for (let t = 0; t < s; t++) e.setMatrixAt(t, svPtMx.makeScale(0, 0, 0)), e.setColorAt(t, svVc.set(16777215)); return Je.add(e), svVx = { m: e, p: [], n: s, i: 0 } }
+var svVc = new Oe, svVq = new z;
+
+function svVox(s, e, t, i, n, o, r = 0) { let a = svVoxInit(); for (let A = 0; A < s; A++) { let c = a.i++ % a.n, h = re();
+  a.p[c] = { x: e + L(-r, r), y: t + L(-r, r), z: i + L(-r, r), vx: L(-n, n), vy: L(n * .2, n * 1.5), vz: L(-n, n), t: 0, l: L(.9, 2.1), s: o * L(.5, 1.5), a: L(0, 6), w: L(-6, 6) }, a.m.setColorAt(c, h < .45 ? svVc.setRGB(2.2, .75, .16) : h < .6 ? svVc.setRGB(1.6, 1.3, .7) : svVc.setRGB(.13, .12, .09)) } a.m.instanceColor.needsUpdate = !0 }
+
+function svVoxStep(s) { let e = svVx; if (!e) return; let t = !1; for (let i = 0; i < e.n; i++) { let n = e.p[i]; if (!n) continue; t = !0, n.t += s; if (n.t > n.l) { e.p[i] = null, e.m.setMatrixAt(i, svPtMx.makeScale(0, 0, 0)); continue } n.vy -= 46 * s, n.x += n.vx * s, n.y += n.vy * s, n.z += n.vz * s; let o = n.s * Math.min(1, (n.l - n.t) * 2.2);
+  n.a += n.w * s, svPtMx.makeRotationY(n.a), svPtMx.scale(svVq.setScalar(o)), svPtMx.setPosition(n.x, n.y, n.z), e.m.setMatrixAt(i, svPtMx) } t && (e.m.instanceMatrix.needsUpdate = !0) }
+
+/* cut a limb loose: copy its posed triangles into a falling piece, and close the stump by collapsing the bone */
+function svSever(s) { let e = svPartsPos(), t = b.M.k.mesh, i = svLb; if (!e || i.lost[s]) return; let n = s === "tail" ? "t1" : s, o = t.geometry, r = o.index.array, a = o.attributes, A = e.idx[n], c = new z().setFromMatrixPosition(e.bones[A].matrixWorld), h = new Map, l = [], u = [], f = [], d = new z; t.updateMatrixWorld(!0);
+ let x = m => { let B = h.get(m); return B === void 0 && (B = l.length / 3, h.set(m, B), d.fromBufferAttribute(a.position, m), t.applyBoneTransform(m, d), d.applyMatrix4(t.matrixWorld).sub(c), l.push(d.x, d.y, d.z), u.push(a.color.array[m * 4], a.color.array[m * 4 + 1], a.color.array[m * 4 + 2], 1)), B };
+ for (let m = 0; m < r.length; m += 3) e.part[e.dom[r[m]]] === s && e.part[e.dom[r[m + 1]]] === s && e.part[e.dom[r[m + 2]]] === s && f.push(x(r[m]), x(r[m + 1]), x(r[m + 2]));
+ let g = new bt; g.setAttribute("position", new Qt(new Float32Array(l), 3)), g.setAttribute("color", new Qt(new Float32Array(u), 4)), g.setIndex(f), g.computeVertexNormals(); let m = svHide(); m.color.copy(b.M.k.mats[0].color), m.side = ai; let B = new K(g, m); B.position.copy(c), B.castShadow = !0, B.frustumCulled = !1, Je.add(B);
+ let R = new z(c.x - b.x, 0, c.z - b.z).normalize(), E = s === "tail"; i.pieces.push({ m: B, v: new z(R.x * 26, E ? 20 : 34, R.z * 26), ax: new z(L(-1, 1), L(-.4, .4), L(-1, 1)).normalize(), w: E ? .7 : 2.2, t: 0, down: 0, r: E ? 9 : 8, len: E ? 52 : 22 });
+ i.lost[s] = 1; for (let y of i.marks.filter(y => { let I = y.parent; return I && svPb[I.name] === s })) y.parent.remove(y), i.marks.splice(i.marks.indexOf(y), 1);
+ e.bones[A].scale.setScalar(.001); let y = E ? "t0" : "chest"; for (let I = 0; I < 5; I++) svWound(e.idx[y], new z(c.x + L(-5, 5), c.y + L(-6, 6), c.z + L(-5, 5)), 8);
+ svVox(110, c.x, c.y, c.z, 34, 2.1, 8), svFx("boom", c.x, c.y, c.z, .8), bn || (svHs = .16), svRumble(1, 1, 500), svRoar(1, 1.1), b.roarT = 2.6, b.stun = Math.max(b.stun, 1.5), M.shake = bn ? 0 : Math.max(M.shake, .6), M.score += 1500, b.stump = [...(b.stump || []), { b: A, t: 14 }], ki(b.E, 12);
+ b.ret || lt(E ? "You shot its tail off" : "You shot its " + svPd[s].n + " off", E ? "No more tail lashes" : i.lost.armL && i.lost.armR ? "Both arms are gone. It cannot punch any more" : "It has one arm left to punch with"); svA.i >= 0 && e.part[svA.i] === s && (svA.i = -1, svA.free = 0) }
+
+function svPieceStep(s) { if (M.paused) return; svVoxStep(s); for (let e of [...svLb.pieces]) { let t = e.m.position; e.t += s; if (!e.down) { e.v.y -= 62 * s, t.addScaledVector(e.v, s), e.m.rotateOnWorldAxis(e.ax, e.w * s), re() < s * 20 && svVox(1, t.x, t.y, t.z, 8, 1.2, e.len * .4); let i = Math.max(ei(t.x, t.z), 0) + e.r; t.y <= i && (t.y = i, e.down = 1, e.t = 0, v.city && svTcrush2(t.x, t.z, e.len * .6), svFx("dust", t.x, i, t.z, 24), Te(50, .9, "sawtooth", .1, 24), M.shake = bn ? 0 : Math.max(M.shake, .25)) }
+  else if (e.t > 5) { let i = Math.min(1, (e.t - 5) / 1.6); re() < s * 50 && svVox(3, t.x, t.y + 4, t.z, 12, 1.7, e.len * .5 * (1 - i)), e.m.scale.setScalar(Math.max(.001, 1 - i)), i >= 1 && (Je.remove(e.m), e.m.geometry.dispose(), svLb.pieces.splice(svLb.pieces.indexOf(e), 1)) } }
+ if (b.stump && svPt2) for (let e of b.stump) { e.t -= s, e.s = (e.s || 0) - s; if (e.t > 0 && e.s <= 0) { e.s = .22; let t = svQ2.setFromMatrixPosition(svPt2.bones[e.b].matrixWorld); svPuff("smoke", 1, t.x, t.y, t.z, 6, 8), svVox(1, t.x, t.y, t.z, 9, 1.1, 3) } } }
+
+function svTcrush2(s, e, t) { let i = svC, n = []; svCNear(i, s, e, t, o => { i.dead[o] || n.push(o) }); for (let o of n) svCBreak(o, L(0, 6.28), !0) }
+
+/* the sight: right stick or mouse moves it over the body, d-pad left and right step from part to part */
+function svAim(s, e, t) { let i = svA; if (!v.city || v.asT || t !== b.E || b.ret || b.lost || !svPartsPos()) { i.on = 0; return } let n = svPt2, o = i.o ||= new z, r = v.foot.on, a = c => svLb.lost[n.part[c]];
+ (i.i < 0 || a(i.i)) && (i.i = n.idx.chest, i.free = 0); let A = (c, h) => { let l = -1, u = 1e9; for (let f = 0; f < n.bones.length; f++) { if (a(f)) continue; let d = svVq.copy(n.pos[f]).sub(c), x = Math.max(0, d.dot(h)), g = d.addScaledVector(h, -x).length() - n.c[f].r;
+   g < u && (u = g, l = f) } return [l, u] };
+ if (M.mAim && (r || !M.fp)) { let c = af(), h = A(c.origin, c.direction); if (h[1] > 12) { i.on = 0, i.i = -1, s.copy(lp(c, 25, r ? 420 : 900, 9)); return } i.on = 1, i.i = h[0]; let l = n.pos[i.i], u = svVq.copy(l).sub(c.origin).dot(c.direction); s.copy(c.direction).multiplyScalar(u).add(c.origin); let f = s.distanceTo(l), d = n.c[i.i].r * .7; f > d && s.sub(l).multiplyScalar(d / f).add(l); i.free = 0; return }
+ i.on = 1; let c = r ? 0 : dn.on ? dn.rx || 0 : 0, h = r ? 0 : dn.on ? dn.ry || 0 : 0; if (i.step) { let l = svPcyc.filter(f => !svLb.lost[f]), u = n.part[i.i]; i.i = n.idx[svPmain[l[(l.indexOf(u) + i.step + l.length) % l.length]]], i.step = 0, i.free = 0, Te(760, .05, "sine", .04, 900) }
+ if (c || h) { let l = svVq.copy(qe.position); i.free <= 0 && o.copy(n.pos[i.i]).sub(dt.set(b.x, b.y + b.alt, b.z)); i.free = .25; let u = Math.atan2(b.x - l.x, b.z - l.z), f = 120 * e;
+  o.x += -Math.cos(u) * c * f, o.z += Math.sin(u) * c * f, o.y = Ee(o.y + h * f, 2, 185); let d = Math.hypot(o.x, o.z); d > 175 && (o.x *= 175 / d, o.z *= 175 / d); let x = new z(b.x + o.x, b.y + b.alt + o.y, b.z + o.z), g = x.clone().sub(l).normalize(), m = A(l.clone(), g); i.i = m[0], m[1] > 12 ? (i.on = 0, s.copy(x)) : s.copy(x) }
+ else { i.free = Math.max(0, i.free - e), s.copy(n.pos[i.i]) } }
+
+function svSteer(s, e) { if (!(s.pt >= 0) || !v.city || v.asT || b.ret || !svPt2 || svLb.lost[svPt2.part[s.pt]]) return; let t = svVq.copy(svPartsPos().pos[s.pt]).sub(s.m.position), i = t.length(); if (i < 14 || t.dot(s.hv) < 0) return; let n = s.hv.length(); s.hv.addScaledVector(t, n / i * Math.min(1, e * 4)).setLength(n) }
+
+function svAimHud() { let s = svA, e = X("bossL"); if (!svPt2) return; let t = Object.keys(svLb.lost).map(i => svPd[i].n); let i = s.on && s.i >= 0 ? svPt2.part[s.i] : ""; e.textContent = "The titan" + (i ? " \xB7 aiming at the " + svPd[i].n + (svPd[i].hp ? " " + Math.max(1, Math.round((1 - (svLb.dmg[i] || 0) / svPd[i].hp) * 100)) + "%" : i === "head" ? ", double damage" : "") : "") + (t.length ? " \xB7 lost " + t.join(", ") : "");
+ i && (Cn.scale.multiplyScalar(.72), Cn.material.color.set(i === "head" ? 16734810 : i === "body" ? 16752720 : 16765514)); if (i && !s.said && v.t > 9) s.said = 1, lt("Pick your shot", M.mAim ? "Point at its head, arms or tail. Keep hitting a limb and it comes off" : dn.on ? "Right stick moves your aim over its body, d-pad left and right step to the next part" : "Point the mouse at its head, arms or tail") }
+
+function svScorch() { if (!svPartsPos()) return; for (let s of ["chest", "chest", "spine", "hips", "neck", "shL", "shR", "thL", "armR", "armL", "t0"]) { let e = svPt2.idx[s]; svLb.lost[svPt2.part[e]] || svWound(e, new z().copy(svPt2.pos[e]).add(svQ1.set(L(-30, 30), L(-14, 14), L(-30, 30))), L(7, 12)) } let s = svPt2.pos[svPt2.idx.chest]; svVox(90, s.x, s.y, s.z, 34, 2.2, 22) }
+
+var svBurn = 3; // burner speed, times cruising speed
+
+// ---- The first leap into the city, and the tiny crowds that run from it
+var svCw = null;
+
+function svCrowdInit() { if (svCw) return svCw; let s = [], e = [], t = (h, l, u, f, d) => { let x = new st(h, l, u).toNonIndexed(), g = x.attributes.position; for (let m = 0; m < g.count; m++) s.push(g.getX(m) + d, g.getY(m) + f, g.getZ(m)), e.push(x.attributes.normal.getX(m), x.attributes.normal.getY(m), x.attributes.normal.getZ(m)) };
+ t(.5, .75, .3, 1.0, 0), t(.18, .66, .22, .33, .14), t(.18, .66, .22, .33, -.14), t(.28, .3, .28, 1.55, 0); let i = new bt;
+ i.setAttribute("position", new Qt(new Float32Array(s), 3)), i.setAttribute("normal", new Qt(new Float32Array(e), 3)); let n = new Qn(i, new pe({ roughness: .9, emissive: 16777215, emissiveIntensity: .1 }), 760), o = new Oe, r = [14209220, 3029042, 9058338, 2771320, 13138468, 5263440, 15658734, 1973790, 7112060, 12433259];
+ n.frustumCulled = !1; for (let a = 0; a < 760; a++) n.setColorAt(a, o.set(r[a % r.length]).offsetHSL(0, 0, L(-.06, .06))), n.setMatrixAt(a, svPtMx.makeScale(0, 0, 0)); return svCw = { m: n, p: [], t: 0, on: 0 } }
+
+function svClear(s, e, t = 1.2) { let i = ei(s, e); return i > .6 && svCAt(s, i + 2, e, t) < 0 }
+
+function svSees(s, e, t) { let i = ei(s, e) + 1; for (let n = 1; n < 9; n++) { let o = n / 9; if (svCAt(qt(s, t[0], o), qt(i, t[1], o), qt(e, t[2], o), 0) >= 0) return !1 } return !0 }
+
+// People in the open around a point, all running away from it
+function svCrowd(s, e, t, i, n = 760, see = null) { let o = svCrowdInit(); o.p.length = 0; for (let r = 0; r < n * 9 && o.p.length < n; r++) { let a = L(0, 6.28), A = t + (i - t) * Math.sqrt(re()), c = s + Math.sin(a) * A, h = e + Math.cos(a) * A; if (!svClear(c, h) || see && !svSees(c, h, see)) continue; let l = 1 + Math.floor(re() * 5); for (let u = 0; u < l && o.p.length < n; u++) { let f = c + L(-3, 3), d = h + L(-3, 3); svClear(f, d, .7) && o.p.push({ x: f, z: d, y: ei(f, d), a: Math.atan2(f - s, d - e) + L(-.5, .5), v: L(6, 11), w: L(0, .7), ph: L(0, 6), k: r % 4, s: L(1.7, 2.2) }) } }
+ return Object.assign(o, { cx: s, cz: e, t: 0, on: 1, f: 0 }), o.m.count = o.p.length, yt.add(o.m), o.p.length }
+
+function svCrowdStep(s) { let e = svCw; if (!e || !e.on || M.paused) return; if (!v.on || !v.city || e.m.parent !== yt) { e.on = 0; return } e.t += s, e.f++; if (e.t > 24) { e.on = 0, yt.remove(e.m); return } let t = svC && b.on ? b : null, i = Math.min(1, (24 - e.t) / 3);
+ for (let n = 0; n < e.p.length; n++) { let o = e.p[n]; if (!o.dead && e.t > o.w) { if ((n + e.f) % 5 === 0) { let r = t && b.alt < 40 && Math.hypot(o.x - b.x, o.z - b.z) < 150 ? [b.x, b.z] : [e.cx, e.cz], a = Math.atan2(o.x - r[0], o.z - r[1]), A = null; for (let c of [0, .5, -.5, 1.1, -1.1, 1.7, -1.7, 2.6]) { let h = a + (o.k & 1 ? c : -c) + Math.sin(n * 1.7) * .25; if (svClear(o.x + Math.sin(h) * 3.4, o.z + Math.cos(h) * 3.4, .7)) { A = h; break } } o.go = A !== null, A !== null && (o.a += svWrap(A - o.a) * .7), o.y = ei(o.x, o.z), o.go || t && b.alt < 10 && Math.hypot(o.x - b.x, o.z - b.z) < 22 && (o.dead = 1) }
+   o.go !== !1 && (o.x += Math.sin(o.a) * o.v * s, o.z += Math.cos(o.a) * o.v * s) } let r = e.t > o.w && o.go !== !1 ? Math.abs(Math.sin(e.t * 11 + o.ph)) * .28 : 0;
+  o.dead ? svPtMx.makeScale(0, 0, 0) : (svPtMx.makeRotationY(o.a), svPtMx.scale(svVq.setScalar(o.s * i)), svPtMx.setPosition(o.x, o.y + r, o.z)), e.m.setMatrixAt(n, svPtMx) } e.m.instanceMatrix.needsUpdate = !0 }
+
+// An open patch near the city's edge that a high camera can see into
+function svLandSpot() { let s = svC.key.titan, e = svC.key.face || [svC.places[0][2], svC.places[0][3]], t = svC.trees, i = null, n = -1e9; for (let o = 0; o < 60; o++) { let r = L(.5, 1.3), a = s[0] + (e[0] - s[0]) * r + L(-240, 240), A = s[1] + (e[1] - s[1]) * r + L(-240, 240); if (ei(a, A) < 1.5) continue; let c = []; for (let h = 0; h < 40; h++) { let l = h * 2.4, u = 12 + h * 2.6, f = a + Math.sin(l) * u, d = A + Math.cos(l) * u; svClear(f, d) && c.push([f, d]) } if (c.length < 12) continue; let h = 0; for (let l = 0; l < t.length; l += 2) Math.abs(t[l] / svC.Q - a) < 90 && Math.abs(t[l + 1] / svC.Q - A) < 90 && h++;
+  for (let l = 0; l < 10; l++) { let u = l / 10 * 6.283, f = a + Math.sin(u) * 135, d = A + Math.cos(u) * 135, x = 0; for (let g of c) { let m = 1; for (let B = 1; B < 7 && m; B++) { let R = B / 7; svCAt(g[0] + (f - g[0]) * R, 3 + 121 * R, g[1] + (d - g[1]) * R, 0) >= 0 && (m = 0) } x += m } let g = 0; for (let m = 1; m < 9; m++) svCAt(a + Math.sin(u) * 44 * m, 190, A + Math.cos(u) * 44 * m, 14) >= 0 && (g += 6); for (let m of svC.lm) { let B = m.o[0] - a, R = m.o[2] - A; B * Math.sin(u) + R * Math.cos(u) > 0 && Math.abs(B * Math.cos(u) - R * Math.sin(u)) < 70 && Math.hypot(B, R) < 420 && (g += 14) } let m = x - Math.min(24, h * .25) - g; m > n && (n = m, i = { x: a, z: A, az: u, vis: x, trees: h }) } } return i }
+
+function svLandStart() { let s = v.cut, e = svLandSpot(); if (!e) { svCutEnd(); return } Object.assign(s, { k: "land", t: 0, k0: !1, lx: e.x, lz: e.z, ly: ei(e.x, e.z), laz: e.az, x0: b.x, z0: b.z, y0: b.y, hit: 0, sh: 0 }), b.yaw = Math.atan2(e.x - b.x, e.z - b.z), yt.remove(svSw.m), s.boats.forEach(t => { t.m.visible = !1 }), svCrowd(e.x, e.z, 12, 170, 760, [e.x + Math.sin(e.az) * 135, ei(e.x, e.z) + 121, e.z + Math.cos(e.az) * 135]), svRoar(.8, .95), Te(60, 1.8, "sawtooth", .08, 130) }
+
+function svLandStep(s, e) { let t = v.cut, i = b.M.k, n = t.t += s, o = 2.5, r = Math.min(1, n / o), a = r * r * (3 - 2 * r); svCNow.value += s; if (e && n > .5 || n > 6.4) { b.x = t.lx, b.z = t.lz, t.hit || svTcrush2(t.lx, t.lz, 44), t.k = "rise", e && (v.skip = 1), svCutEnd(); return }
+ let A = svWrap(t.laz - b.yaw) > 0 ? 1 : -1; b.x = qt(t.x0, t.lx, r), b.z = qt(t.z0, t.lz, r); let c = 330 * 4 * r * (1 - r); b.y = qt(t.y0, t.ly, a) + c; if (r >= 1 && !t.hit) { t.hit = 1, svTcrush2(t.lx, t.lz, 44), Ju(9e3), t.sh = bn ? 0 : 1.25, svRumble(1, 1, 900), Te(36, 2.4, "sawtooth", .2, 18); for (let l = 0; l < 14; l++) { let u = l / 14 * 6.28; svPuff("dust", 5, t.lx + Math.cos(u) * 34, t.ly + 4, t.lz + Math.sin(u) * 34, 19, 34) } }
+ let h = n > 3.5 && n < 5.6; h && !t.ro2 && (t.ro2 = 1, svRoar(1.2, .8)); r >= 1 && (b.yaw += svWrap(t.laz + .5 * A - b.yaw) * Math.min(1, s * 3)), i.root.position.set(b.x, b.y, b.z), i.root.rotation.set(0, b.yaw, 0), svKPose(i, s, { speed: 0, air: r < .94, look: 0, pitch: h ? .4 : -.2, roar: h, step: () => {} }), svCrouch(i, r < 1 ? .15 : .75 * (1 - zt(2.7, 3.5, n))), Object.assign(b.E, { x: b.x, z: b.z, y: b.y, top: b.y + 160 });
+ t.sh *= Math.exp(-s * 2.2); let l = t.laz + n * .03, u = svKeyed([[0, 128], [2, 150], [3.3, 320], [6.4, 372]], n), f = svKeyed([[0, 118], [2, 128], [3.3, 190], [6.4, 205]], n), d = t.sh * 5; qe.position.set(t.lx + Math.sin(l) * u + Math.sin(n * 47) * d, t.ly + f + Math.sin(n * 59) * d, t.lz + Math.cos(l) * u), qe.up.set(0, 1, 0), qe.lookAt(t.lx, t.ly + svKeyed([[0, 2], [1.9, 6], [3.4, 62], [6.4, 74]], n), t.lz), Math.abs(qe.fov - 46) > .05 && (qe.fov = 46, qe.updateProjectionMatrix()), v.x = qe.position.x, v.z = qe.position.z, v.y = qe.position.y, X("cutT").textContent = svC.name }
+
+
+// ---- Bailing out: a parachute, a marker where you will land, roofs you can stand on, and edges that hold you
+var svChG = null, svChM = null, svEdM = null, svChX = [];
+
+// Highest roof under a point that is not above y; a is the outline it belongs to
+function svRoofAt(s, e, t) { let i = svC, n = { y: -1e9, a: -1 }; i && svCNear(i, s, e, .2, o => { if (i.dead[o] || i.first[o] < 0) return; for (let r = i.first[o]; r >= 0; r = i.nxt[r]) { let a = Math.min(i.y1[r] / i.Q, i.top[o]); a > n.y && a <= t && svCDist(i, r, s, e) < 0 && (n.y = a, n.a = r) } }); return n }
+
+function svFloor(s, e, t) { let i = Math.max(It(s, e), v.sea ?? -1e9), n = svRoofAt(s, e, t + 1.3); return n.y > i ? n : { y: i, a: -1 } }
+
+// Where someone could stand at this spot: roof or street, null over water and on the landmarks
+function svDeckTop(s, e) { let t = svRoofAt(s, e, 1e9), i = ei(s, e); return t.a >= 0 ? t.y : i > .8 && svClear(s, e, 1.5) ? Math.max(i, It(s, e)) : null }
+
+function svFootFloor(e) { let t = e.fn ?? Math.max(It(e.x, e.z), v.sea ?? -1e9), i = t + e.y, n = svFloor(e.x, e.z, i); (e.air || t - n.y > 1) && (e.y = Math.max(0, i - n.y), e.y > .3 && (e.air = !0)), e.fn = n.y, n.a !== e.ra && (e.ra = n.a, svEdgeShow(n.a, n.y), n.a >= 0 && !e.rs && (e.rs = 1, lt("On the roof", "The edge holds you. Jump to go over it: falling does no damage"))); return n.y }
+
+function svEdge(e, c, h) { if (!v.city || e.tank || e.air || !(e.ra >= 0)) return [c, h]; let t = (a, A) => { let l = Math.hypot(a - e.x, A - e.z); if (l < 1e-5) return !0; let u = 1.1 / l; return svRoofAt(a + (a - e.x) * u, A + (A - e.z) * u, e.fn + 1.3).y > e.fn - 1.2 }; return t(c, h) ? [c, h] : t(c, e.z) ? [c, e.z] : t(e.x, h) ? [e.x, h] : [e.x, e.z] }
+
+function svEdgeShow(s, e) { svEdM && (yt.remove(svEdM), svEdM.children.forEach(o => o.geometry.dispose()), svEdM = null); if (!(s >= 0)) return; let t = svC, i = t.off[s], n = t.cnt[s], o = [], r = [], a = (h, l, u, f, d, x, g) => { let m = u - h, B = f - l, R = Math.hypot(m, B); if (R < .3) return; let E = new st(R + g, x, g).toNonIndexed(); E.rotateY(-Math.atan2(B, m)), E.translate((h + u) / 2, d + x / 2, (l + f) / 2); return E.attributes.position.array };
+ for (let h = 0; h < n; h++) { let l = i + h, u = i + (h + 1) % n, f = [t.pts[l * 2] / t.Q, t.pts[l * 2 + 1] / t.Q, t.pts[u * 2] / t.Q, t.pts[u * 2 + 1] / t.Q], d = a(...f, e - .1, .75, .34), x = a(...f, e + .65, .1, .42); d && (o.push(...d), r.push(...x)) }
+ let A = h => { let l = new bt; return l.setAttribute("position", new Qt(new Float32Array(h), 3)), l.computeVertexNormals(), l }; svEdM = new de, svEdM.add(new K(A(o), new pe({ color: 11906209, roughness: .9 })), new K(A(r), new Fe({ color: 8257456 }))), yt.add(svEdM) }
+
+function svChuteRig() { if (svChG) return svChG; let s = new de, e = 14, t = 9, i = [], n = [], o = [], r = new Oe, a = []; for (let l = 0; l < e; l++) for (let u = 0; u < 6; u++) for (let f = 0; f < t; f++) { let d = (x, g) => { let m = (l + x / 6) / e * 6.28319, B = g / t * 1.35, R = .92 + .08 * Math.sin(x / 6 * Math.PI) + (g === t ? -.05 * (1 - Math.sin(x / 6 * Math.PI)) : 0), E = Math.sin(B) * 4.4 * R; return [Math.sin(m) * E, Math.cos(B) * 3.5 * R, Math.cos(m) * E] }, x = d(u, f), g = d(u + 1, f), m = d(u + 1, f + 1), B = d(u, f + 1); i.push(...x, ...B, ...m, ...x, ...m, ...g), r.set(l % 2 ? 16119285 : 16737843); for (let R = 0; R < 6; R++) n.push(r.r, r.g, r.b) }
+ let A = new bt; A.setAttribute("position", new Qt(new Float32Array(i), 3)), A.setAttribute("color", new Qt(new Float32Array(n), 3)), A.computeVertexNormals(); let c = new K(A, new pe({ vertexColors: !0, roughness: .8, side: ai })); c.castShadow = !0;
+ let h = new pe({ color: 15132390, roughness: 1 }); for (let l = 0; l < e; l++) { let u = l / e * 6.28319, f = new z(Math.sin(u) * 4.05, .75, Math.cos(u) * 4.05), d = new z(Math.sign(f.x || 1) * .28, -4.7, 0), x = new K(new ct(.018, .018, f.distanceTo(d), 4), h); x.position.copy(f).add(d).multiplyScalar(.5), x.quaternion.setFromUnitVectors(new z(0, 1, 0), f.clone().sub(d).normalize()), a.push(x) }
+ let l = new de; l.add(c, ...a), l.position.y = 6.6, s.add(l), s.userData.top = l, s.visible = !1, _e.add(s); return svChG = s }
+
+function svChuteMark() { if (svChM) return svChM; let s = new de, e = new Fe({ color: 8257456, transparent: !0, opacity: .8, depthWrite: !1, side: ai, fog: !1 }), t = new K(new ct(3.4, 3.4, .5, 48, 1, !0), e), i = new K(new ct(1.1, 1.1, .5, 32, 1, !0), e), n = new K(new ct(.5, .5, 90, 12, 1, !0), new Fe({ color: 8257456, transparent: !0, opacity: .28, blending: Jt, depthWrite: !1, side: ai, fog: !1 })); n.position.y = 45, s.add(t, i, n); return svChM = s }
+
+function svChuteSpot(s, e) { for (let t = 0; t < 1700; t += t < 200 ? 8 : 30) for (let i = 0; i < 16; i++) { let n = s + Math.sin(i * .3927 + t) * t, o = e + Math.cos(i * .3927 + t) * t; if (Math.abs(n) < rt.HX - 60 && Math.abs(o) < rt.HZ - 60 && ei(n, o) > 1 && svClear(n, o, 4)) return [n, o] } let t = svC.places[0]; return [t[2], t[3]] }
+
+// s = 1 when you chose to eject, 0 when you were shot down
+function svChuteStart(s) { let e = v.foot, t = Math.max(v.y, It(v.x, v.z) + 10), i = svChuteSpot(v.x + Math.sin(v.yaw) * Math.min(90, t * .4), v.z - Math.cos(v.yaw) * Math.min(90, t * .4)), n = svDeckTop(...i) ?? ei(...i); e.x = v.x, e.z = v.z, e.y = 0, e.fn = void 0, e.ra = -1, e.air = !0;
+ let o = Math.max(20, t - n); e.ch = { t: 0, own: s, x0: v.x, z0: v.z, y0: t, y: t, tx: i[0], tz: i[1], ty: n, dur: Ee(o / 15, 3.6, 8), vy: 34, op: 0 }, svChuteRig().visible = !0, svChG.userData.top.scale.set(.1, .35, .1), yt.add(svChuteMark()), svChM.visible = !0, _e.visible = !0, M.inv = 30; if (s) { let r = Xx(); r.position.set(v.x, v.y, v.z), r.rotation.set(0, -v.yaw, 0), yt.add(r), svChX.push({ m: r, t: 0, vx: Math.sin(v.yaw), vz: -Math.cos(v.yaw) }) } Te(240, .5, "sawtooth", .08, 900) }
+
+function svChuteStep(e, s) { let t = e.ch, i = t.own ? 1 : 0; e.t += s, v.t += s, M.inv = 2; { let g = (vt.KeyD || vt.ArrowRight ? 1 : 0) - (vt.KeyA || vt.ArrowLeft ? 1 : 0), m = (vt.KeyW || vt.ArrowUp ? 1 : 0) - (vt.KeyS || vt.ArrowDown ? 1 : 0); g || m || (dn.on ? (g = dn.lx || 0, m = dn.ly || 0) : M.ptrT > 0 && (g = svCurve(M.tx / gt), m = 0)); if (Math.hypot(g, m) > .08) { let B = 46 * s, R = Math.cos(e.yaw), E = Math.sin(e.yaw), y = t.gx = (t.gx ?? t.tx) + (R * g + E * m) * B, I = t.gz = (t.gz ?? t.tz) + (E * g - R * m) * B; let p = Math.hypot(y - e.x, I - e.z), w = Math.max(30, (t.y - t.ty) * 1.1); p > w && (y = t.gx = e.x + (y - e.x) / p * w, I = t.gz = e.z + (I - e.z) / p * w); let G = Math.abs(y) < rt.HX - 60 && Math.abs(I) < rt.HZ - 60 ? svDeckTop(y, I) : null; G !== null && G < t.y - 3 && (t.tx = y, t.tz = I, t.ty = G, t.mv = 1) } else t.gx = t.tx, t.gz = t.tz }
+ (ws || vt.Space) && t.t > 1.5 && (s *= 1.7); t.t += s; let n = t.t > .75, o = Math.max(.12, t.dur - t.t); t.op = n ? svEase(t.op, 1, s, 5) : 0;
+ // sideways glide first, straight down at the end
+ let r = t.y - t.ty, a = Math.min(1, s * Math.min(3.2, 2.4 / Math.max(.75, o * .62))); n && (e.x += (t.tx - e.x) * a, e.z += (t.tz - e.z) * a); n || (e.x += Math.sin(e.yaw) * 16 * s, e.z -= Math.cos(e.yaw) * 16 * s);
+ n ? t.vy = svEase(t.vy, -Math.max(9, r / o), s, 2.6) : t.vy -= 52 * s; t.y += t.vy * s; let A = Math.hypot(t.tx - e.x, t.tz - e.z); { let g = svRoofAt(e.x, e.z, 1e9); A > 2.5 && g.a >= 0 && t.y < g.y + 5 && (t.y = Math.max(t.y, Math.min(g.y + 5, t.y + 70 * s)), t.vy = Math.max(t.vy, 0)), A > 2.5 && r < 7 && (t.vy = Math.max(t.vy, -2)) }
+ let c = svChG.userData.top, h = t.op + Math.sin(Math.min(1, t.op) * Math.PI) * .22; c.scale.set(Math.max(.1, h), .35 + .65 * t.op, Math.max(.1, h)); n && !t.pop && (t.pop = 1, Te(120, .5, "sawtooth", .09, 60), svRumble(.4, .3, 160), lt("Parachute open", "Coming down in " + svCWhere(t.tx, t.tz)[0] + ". " + (dn.on ? "Left stick" : "W A S D") + " moves the landing spot"));
+ c.visible = n, _e.visible = !0, _e.position.set(e.x, t.y, e.z), _e.rotation.set(Math.sin(t.t * 1.6) * .1 * t.op, -e.yaw, Math.sin(t.t * 1.15 + 1) * .14 * t.op), n || (_e.rotation.x = -t.t * 1.2), ge.air = !0, ge.t = e.t, svGait(s, 0, 0);
+ let l = svChM; l.position.set(t.tx, t.ty + .3, t.tz); let u = Math.max(1, qe.position.distanceTo(l.position) / 60), f = 1 + .12 * Math.sin(e.t * 6); l.children[0].scale.set(u * f, u, u * f), l.children[1].scale.set(u / f, u, u / f), l.children[2].scale.set(u, 1, u);
+ fe.visible = !1, Cn.visible = !1, v.x = e.x, v.z = e.z, v.y = t.y + 1.7, v.yaw = e.yaw, fe.position.set(e.x, t.y + 1.7, e.z); { let g = Math.max(0, 1 - t.t / 1.6), m = e.yaw + 2.5 * g * g + .3, B = 17 + 4 * t.op, R = 7 + 9 * t.op * Math.min(1, r / 60); dt.set(e.x - Math.sin(m) * B, t.y + R, e.z + Math.cos(m) * B); let E = svCCam(dt, { x: e.x, y: t.y + 3, z: e.z }); dt.set(e.x + (dt.x - e.x) * E, t.y + 3 + (dt.y - t.y - 3) * E, e.z + (dt.z - e.z) * E), dt.y = Math.max(dt.y, It(dt.x, dt.z) + 1.5), t.t < s * 1.5 ? qe.position.copy(dt) : qe.position.lerp(dt, Math.min(1, s * 5)), qe.position.y += t.vy * s * .8; qe.position.y = Math.max(qe.position.y, It(qe.position.x, qe.position.z) + 1), svCAt(qe.position.x, qe.position.y, qe.position.z, .9) >= 0 && qe.position.copy(dt); let y = n ? Ee((t.t - 1.2) / 1.5, 0, 1) * Math.min(.3, 7 / (1 + Math.hypot(A, r))) : 0; dt.set(qt(e.x, t.tx, y), qt(t.y + 4, t.ty, y), qt(e.z, t.tz, y)), (t.lk ||= dt.clone()).lerp(dt, Math.min(1, s * 6)), qe.lookAt(t.lk), Math.abs(qe.fov - 62) > .1 && (qe.fov += (62 - qe.fov) * Math.min(1, s * 3), qe.updateProjectionMatrix()) }
+ vM(s, e.x, t.y + 1.5, e.z, 0, 0), ku(s); if (!v.foot.on || e.ch !== t) return; mn(), X("sys").textContent = "Earth \xB7 " + (v.slN || "the open world"), X("ph").textContent = "Parachute \xB7 " + Math.max(0, Math.round((t.y - t.ty) * 2)) + " m to go", v.city && svWildHud !== void 0 && (X("leg").style.width = Math.min(100, svC.tz.got / svC.tz.tot / svTgoal * 100) + "%"), mM(e.x, e.z, e.yaw, !0), X("atm").textContent = "Landing in " + svCWhere(t.tx, t.tz)[0], Zu(s);
+ if (n && A < 4 && t.y <= t.ty + .25 || t.t > 26) svChuteLand(e) }
+
+function svChuteLand(e) { let t = e.ch; e.ch = null, e.x = t.tx, e.z = t.tz, e.y = 0, e.vy = 0, e.air = !1, e.fn = t.ty, e.ra = -1, e.t = 0, M.inv = 2, Cn.visible = !0, svChM.visible = !1, _e.rotation.set(0, -e.yaw, 0); let i = svChG.userData.top.clone(); svChG.visible = !1, i.position.set(e.x, t.ty + 6, e.z), yt.add(i), svChX.push({ m: i, t: 0, c: 1, y: t.ty, a: e.yaw }), svFx("dust", e.x, t.ty + 1, e.z, 3), Te(110, .25, "triangle", .08, 60), svRumble(.4, .2, 140), v.x = e.x, v.z = e.z; let n = svRoofAt(e.x, e.z, t.ty + 1).a >= 0; n || svCRide(e.x, e.z, e.yaw); if (n) e.drop = !1;
+ if (t.own) { let o = null; for (let r = 12; r < 260 && !o; r += 8) for (let a = 0; a < 16 && !o; a++) { let A = e.x + Math.sin(a * .3927) * r, c = e.z + Math.cos(a * .3927) * r; svClear(A, c, 5) && (o = [A, c]) } o && (e.plane = { x: o[0], z: o[1], y: It(...o) + 1.4, t: 0 }) }
+ lt("Down safe in " + svCWhere(e.x, e.z)[0], t.own ? "Your plane is at the green light" : n ? "Jump off the roof, falling does no damage. A new plane is on its way" : "A tank is close by. A new plane is on its way") }
+
+function svChuteTick(s) { if (M.paused) return; let e = v.on && v.foot.on; svChG && !(e && v.foot.ch) && (svChG.visible = !1), svChM && !(e && v.foot.ch) && (svChM.visible = !1), svEdM && !(e && v.foot.ra >= 0 && !v.foot.ch) && svEdgeShow(-1);
+ for (let t of [...svChX]) { t.t += s; if (t.c) { let i = Math.min(1, t.t / 1.3), n = i * i * (3 - 2 * i); t.m.position.y = t.y + 6 * (1 - n) + .2, t.m.scale.set(1 + .15 * n, 1 - .93 * n, 1 + .15 * n), t.m.position.x -= Math.sin(t.a) * 3.4 * s * (1 - i), t.m.position.z += Math.cos(t.a) * 3.4 * s * (1 - i), t.m.children.forEach((o, r) => { r && (o.visible = i < .5) }), t.t > 7 && t.m.scale.multiplyScalar(.9) } else { let i = 60 + t.t * 40; t.m.position.x += t.vx * i * s, t.m.position.z += t.vz * i * s, t.m.position.y += (4 + t.t * 16) * s, t.m.rotation.z += s * .35, t.m.rotation.x = .25 * Math.min(1, t.t) } t.t > (t.c ? 8 : 4) && (t.m.parent && t.m.parent.remove(t.m), svChX.splice(svChX.indexOf(t), 1)) } }
+
+function svEject() { let s = v.y - Math.max(It(v.x, v.z), v.sea ?? -1e9); if (!v.city || s < 16 && ei(v.x, v.z) > 1) return !1; v.foot = { on: !0, x: v.x, z: v.z, yaw: v.yaw, y: s, vy: 0, air: !0, hp: 3, t: 0, dead: 0, sv: 0, plane: null }, fe.visible = !1, ka.value = 0, fe.userData.s0 && fe.scale.setScalar(fe.userData.s0), svChuteStart(1), lt("Ejected", "The marker shows where you will land"); return !0 }
 
 /* ===== Graphics upgrade: physically styled sky, volumetric clouds, water and lava surfaces, contact shadows, sun rays, colour grading =====
    Self-contained. It wraps svSky and svLight, swaps svDome's material, adds one pass before bloom and keeps Je.environment set. */
@@ -10345,7 +10602,7 @@ X("banner").classList.remove("on");
 mn();
 requestAnimationFrame(ep);
 gG();
-window.__g = { svTex, get C() { return svC }, CT: svCty, svCBreak, svCAt, svCNearObjs, svCHurt, svCPush, svFx: (...s) => svFx(...s), get svK() { return { B: svB, R: svR, k: svKOne } }, PAD: dn, TP: Le, tPunch: svTpunch, tTail: svTtail, tView: svTview, titanPlay: hf, titanJump: Ep, titanBigSlam: bM, hDown: Wu, titanLeap: Ku, huntBomb: TM, footStop: Pc, TI: b, demoTower: CM, gx, gxPost, svQ, svCull, svSF, svNY, svLight, RR: Rr, comp: Za, cutStart: svCutStart, cutEnd: svCutEnd, puff: svPuff, get pt() { return svPt }, play: svPlay, home: svHome, get b() { return b }, WILD: svWild, wildLeap: svWildLeap, fix: s => { for (let e = 0; e < s; e++) SM(svTime(1 / 60)) }, dome: svDome, sun: Jc, SL: rt, PT: ns, ll: _n, coast: qc, regionAt: mp, BEND: ka, hBombs: is, sliceXZ: Wt, hhE: ei, landE: gn, hLand: lf, rvx: Eo, rvy: Fu, T: Kt, tourStart: xp, tourNext: Vu, tourEnd: ff, ebolts: vi, camera: qe, lasers: Ti, aim: Ms, hRet: Cn, structMesh: Yc, cityOf: ko, huntBuild: DM, st: M, enemies: ui, start: Xa, kill: Oi, next: ja, nova: Zc, ship: fe, spawn: Ei, step: s => { for (let e = 0; e < s; e++) SM(1 / 30) }, hFootHit: Kc, SYSTEMS: Di, showExplorer: cf, hpBar: Gr, bars: bc, footHit: Vg, runner: _e, F: ge, footJump: gp, hurt: Ns, H: v, huntStart: qa, hHit: ki, hh: It, enter: Wc, setPlanet: br, mother: $i, drop: zu, bombs: Ya, pickups: js, skip: () => { M.pt = 999 }, SYSTEMS: Di };
+window.__g = { svTex, get C() { return svC }, CT: svCty, svCBreak, svCAt, svCNearObjs, svCHurt, svCPush, svFx: (...s) => svFx(...s), get svK() { return { B: svB, R: svR, k: svKOne } }, PAD: dn, TP: Le, tPunch: svTpunch, tTail: svTtail, tView: svTview, titanPlay: hf, titanJump: Ep, titanBigSlam: bM, hDown: Wu, titanLeap: Ku, huntBomb: TM, footStop: Pc, TI: b, demoTower: CM, gx, gxPost, svQ, svCull, svSF, svNY, svLight, RR: Rr, comp: Za, cutStart: svCutStart, cutEnd: svCutEnd, puff: svPuff, get pt() { return svPt }, play: svPlay, home: svHome, get b() { return b }, NUKE: svNk, vt, AIM: svA, jump: gp, hurt: Ns, roofAt: svRoofAt, eject: svEject, top: svDeckTop, get CROWD() { return svCw }, landStart: svLandStart, LB: svLb, get PT2() { return svPt2 }, sever: svSever, partHit: svPartHit, partsPos: svPartsPos, rattle: svRattle, nuke: svNuke, WILD: svWild, wildLeap: svWildLeap, fix: s => { for (let e = 0; e < s; e++) SM(svTime(1 / 60)) }, dome: svDome, sun: Jc, SL: rt, PT: ns, ll: _n, coast: qc, regionAt: mp, BEND: ka, hBombs: is, sliceXZ: Wt, hhE: ei, landE: gn, hLand: lf, rvx: Eo, rvy: Fu, T: Kt, tourStart: xp, tourNext: Vu, tourEnd: ff, ebolts: vi, camera: qe, lasers: Ti, aim: Ms, hRet: Cn, structMesh: Yc, cityOf: ko, huntBuild: DM, st: M, enemies: ui, start: Xa, kill: Oi, next: ja, nova: Zc, ship: fe, spawn: Ei, step: s => { for (let e = 0; e < s; e++) SM(1 / 30) }, hFootHit: Kc, SYSTEMS: Di, showExplorer: cf, hpBar: Gr, bars: bc, footHit: Vg, runner: _e, F: ge, footJump: gp, hurt: Ns, H: v, huntStart: qa, hHit: ki, hh: It, enter: Wc, setPlanet: br, mother: $i, drop: zu, bombs: Ya, pickups: js, skip: () => { M.pt = 999 }, SYSTEMS: Di };
 })();
 /*! Bundled license information:
 
