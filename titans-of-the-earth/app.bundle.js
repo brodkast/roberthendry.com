@@ -7021,13 +7021,13 @@ function y8() { let s = null; try { let A = navigator.getGamepads ? navigator.ge
   n = e(s.axes[2] || 0),
   o = e(s.axes[3] || 0),
   r = A => !!(s.buttons[A] && (s.buttons[A].pressed || s.buttons[A].value > .4)),
-  a = A => r(A) && !dn.b[A]; if ((t || i || n || o || s.buttons.some(A => A.pressed)) && !dn.on && (dn.on = !0, dn.said || (dn.said = 1, lt("Controller ready", "Left stick steers, right stick aims. RT fires, B missile, A roll or jump, LT burner, X stop, Y land, Menu pauses. Pull back to climb"))), Xc) { let A = c => { try { X("explorer").contentDocument.getElementById(c).click() } catch {} };
-  a(0) || a(9) ? A("tour") : a(2) ? A("airB") : a(3) ? A("gndB") : a(1) && (svEarthOnly ? svHome() : A("reset")) } else if (M.mode !== "play" && M.mode !== "hunt" && M.mode !== "foot")svEarthOnly ? X("overlay").hidden || svMenuPad(a, t, i) : (a(0) || a(9)) && Xa();
- else if (v.cut) dn.b = s.buttons.map((A, c) => r(c)); else if (M.paused) svPzPad(a, t, i); else if (a(9) && Af(), !M.paused && dn.on) { M.tx = svCurve(t) * gt, M.ty = svCurve(i) * gq * Xt, M.mx = t, M.my = i * gq; let gx = n || o ? n * .85 : t * .4, gy = n || o ? -o * .85 : (svPlane() ? i * gq * .4 : 0) + .08; Fa.x += (gx - Fa.x) * gk, Fa.y += (gy - Fa.y) * gk, dn.tm = gn0; let A = r(7) || r(5),
+  a = A => r(A) && !dn.b[A]; if ((t || i || n || o || s.buttons.some(A => A.pressed)) && !dn.on && (dn.on = !0, dn.said || (dn.said = 1, lt("Controller ready", "Left stick steers, right stick aims. RT fires, B missile, A roll or jump, LT burner, X stop, Y land, Menu pauses. Pull back to climb"))), Xc && svEarthOnly) svCuPad(a, r, t, i, n, o); else if (Xc) { let A = c => { try { X("explorer").contentDocument.getElementById(c).click() } catch {} };
+  a(0) || a(9) ? A("tour") : a(2) ? A("airB") : a(3) ? A("gndB") : a(1) && (svEarthOnly ? svHome() : A("reset")) } else if (M.mode !== "play" && M.mode !== "hunt" && M.mode !== "foot")svEarthOnly ? X("overlay").hidden || svCuPad(a, r, t, i, n, o) : (a(0) || a(9)) && Xa();
+ else if (v.cut) dn.b = s.buttons.map((A, c) => r(c)); else if (M.paused) svCuPad(a, r, t, i, n, o); else if (a(9) && Af(), !M.paused && dn.on) { M.tx = svCurve(t) * gt, M.ty = svCurve(i) * gq * Xt, M.mx = t, M.my = i * gq; let gx = n || o ? n * .85 : t * .4, gy = n || o ? -o * .85 : (svPlane() ? i * gq * .4 : 0) + .08; Fa.x += (gx - Fa.x) * gk, Fa.y += (gy - Fa.y) * gk, dn.tm = gn0; let A = r(7) || r(5),
    c = r(6) || r(4); if (A !== dn.fire && (dn.fire = A, ws = A), c !== dn.burn && (dn.burn = c, vt.KeyE = c), a(0) && up(), a(1) && Zc(), a(2) && v.asT && Pc(), a(3) && !v.asT && lf(), a(8) && fp(), a(12)) { let h = Object.keys(Nc);
    Wa(h[(h.indexOf(document.body.dataset.look) + 1) % h.length]) } dn.lx = t, dn.ly = -i; if (a(13) && hf(), M.shake > dn.sh + .25) try { s.vibrationActuator && s.vibrationActuator.playEffect("dual-rumble", { duration: 200, strongMagnitude: Math.min(1, M.shake), weakMagnitude: .4 }) } catch {} dn.sh = Math.max(0, M.shake) } dn.b = s.buttons.map((A, c) => r(c)) }
 
-function ep(s) { y8(); let e = Math.min(.05, (s - Fx) / 1e3); if (Fx = s, Xc) { requestAnimationFrame(ep); return } M.paused || (SM(svTime(e)), C8(e)), svCull(e), svLight(e), Za.render(), requestAnimationFrame(ep) }
+function ep(s) { y8(), svCu.on && !Xc && !svCuMenu() && svCuHide(); let e = Math.min(.05, (s - Fx) / 1e3); if (Fx = s, Xc) { requestAnimationFrame(ep); return } M.paused || (SM(svTime(e)), C8(e)), svCull(e), svLight(e), Za.render(), requestAnimationFrame(ep) }
 /* ===== Dec 23 update: fighter, San Francisco, New York, city kit, shading, steering ===== */
 var svClean = (s, d) => { try { return localStorage.getItem(s) ?? d } catch { return d } };
 M.flip = svClean("vanguard-flip", "1") !== "0";
@@ -9730,49 +9730,104 @@ function svCRide(s, e, t) { if (!v.city || v.objs.some(i => i.kind === "ride" &&
 
 /* ---------- choosing a level ---------- */
 /* Every other world is switched off for now. Set this to false to bring them all back. */
-var svEarthOnly = !0,
- svPick = 0;
+var svEarthOnly = !0;
+
 
 function svPlay(s) { if (!Vc) return; svCty.want = s, Xc = !1, X("explorer").style.display = "none", v.on && wo(!1), M.paused = !1, X("paused").hidden = !0, X("overlay").hidden = !0, X("overlay").classList.remove("home"), qa(Di.flatMap(e => e.planets).find(e => Bo(e.n) === "earth"), !1) }
 
-function svHome() { Xc = !1, X("explorer").style.display = "none", X("ovT").textContent = "Titans of the Earth", X("ovP").textContent = "Something enormous is coming up out of the harbor. Fly in, break its will, and drive it back into the ocean before it levels the city.", X("overlay").hidden = !1, X("overlay").classList.add("home"), svPickSet(0), svCLoad("ny").catch(() => {}), svKWait() }
+function svHome() { Xc = !1, X("explorer").style.display = "none", X("ovT").textContent = "Titans of the Earth", X("ovP").textContent = "Something enormous is coming up out of the harbor. Fly in, break its will, and drive it back into the ocean before it levels the city.", X("overlay").hidden = !1, X("overlay").classList.add("home"), svCuHide(), svCLoad("ny").catch(() => {}), svKWait() }
 
 /* ---------- the pause menu ---------- */
-var svPz = 0;
-
-function svPzSet(s) { svPz = s, [X("resB"), X("quitB")].forEach((e, t) => e.classList.toggle("sel", t === s && dn.on)) }
-
 /* runs each time the pause state flips */
-function svPzShow() { M.paused ? (svPzSet(0), ws = !1, dn.fire = !1, dn.burn = !1, vt.KeyE = !1, X("resB").focus({ preventScroll: !0 })) : document.activeElement && document.activeElement.blur() }
+function svPzShow() { M.paused ? (ws = !1, dn.fire = !1, dn.burn = !1, vt.KeyE = !1, X("resB").focus({ preventScroll: !0 })) : document.activeElement && document.activeElement.blur() }
 
 /* leave the level for the title page */
 function svQuit() { if (!M.paused) return; M.paused = !1, X("paused").hidden = !0, X("pauseB").textContent = "Pause", v.cut && svCutEnd(), v.on && wo(!1), ge.objs.splice(0).forEach(s => Je.remove(s.m)), [...ui].forEach(s => Oi(s, !0)), _e.visible = !1, M.mode = "menu", document.activeElement && document.activeElement.blur(), svHome() }
 
-/* controller: stick or d-pad to choose, A to press, B or Menu to carry on */
-function svPzPad(s, e, t) { let i = Math.abs(t) > .55 ? Math.sign(t) : Math.abs(e) > .55 ? Math.sign(e) : 0,
-  n = s(13) || s(15) || i > 0 && !dn.mv,
-  o = s(12) || s(14) || i < 0 && !dn.mv;
- dn.mv = i, (n || o) && svPzSet(n ? 1 : 0), s(1) || s(9) ? Af() : s(0) && (svPz ? svQuit() : Af()) }
-
 /* keys: Esc pauses like P does; while paused, only the menu listens */
 addEventListener("keydown", s => { let e = M.mode === "play" || M.mode === "hunt" || M.mode === "foot"; if (Xc || !e || s.repeat && !M.paused) return; if (s.code === "Escape" && (M.paused || !v.cut)) { s.stopImmediatePropagation(), s.repeat || Af(); return } if (!M.paused || s.code === "KeyP") return;
  s.stopImmediatePropagation(); if (/^(Arrow|Key[WASD]$)/.test(s.code)) { s.preventDefault(); let t = /Down|Right|KeyS|KeyD/.test(s.code) ? 1 : 0;
-  svPzSet(t), X(t ? "quitB" : "resB").focus({ preventScroll: !0 }) } }, !0);
+  X(t ? "quitB" : "resB").focus({ preventScroll: !0 }) } }, !0);
 
 X("resB").addEventListener("click", () => M.paused && Af()), X("quitB").addEventListener("click", svQuit);
 
-function svPickSet(s) { svPick = s; for (let [e, t] of [
-   ["go", 0],
-   ["sfGo", 1],
-   ["expGo", 2]
-  ]) { let i = X(e);
-  i && (i.classList.toggle("sel", t === s && dn.on)) } }
+/* ---------- the menu cursor: a pointer the controller moves, on every menu ---------- */
+/* Title, pause and end menus: the stick or d-pad steps the focus from item to item, row by row, and one item is always lit.
+   Star map: the stick moves a free pointer, so planets can be picked too; the d-pad still jumps between buttons, the right stick zooms.
+   A presses, B goes back. */
+var svCu = { x: 0, y: 0, on: !1, menu: "", tm: 0, open: 0, hot: null, press: null, gone: 0, sel: null, rep: 0, from: "" };
 
-function svMenuPad(s, e, t) { let i = Math.abs(e) > .55 ? Math.sign(e) : 0,
-  n = Math.abs(t) > .55 ? Math.sign(t) : 0,
-  o = s(15) || s(13) || (i > 0 || n > 0) && !dn.mv,
-  r = s(14) || s(12) || (i < 0 || n < 0) && !dn.mv;
- dn.mv = i || n, svPickSet(Ee(svPick + (o ? 1 : 0) - (r ? 1 : 0), 0, 2)), (s(0) || s(9)) && X(["go", "sfGo", "expGo"][svPick]).click() }
+/* the open menu: where its items live, and where that page sits on the screen */
+function svCuMenu() { if (Xc) { let s = X("explorer"); try { let e = s.contentDocument; if (e && e.getElementById("journey")) { let t = s.getBoundingClientRect(); return { n: "map", doc: e, win: s.contentWindow, root: e.body, ox: t.left, oy: t.top, first: "journey" } } } catch {} return null } if (M.paused) return { n: "pause", doc: document, win: window, root: X("paused"), ox: 0, oy: 0, first: "resB" }; if (!X("overlay").hidden && M.mode !== "play" && M.mode !== "hunt" && M.mode !== "foot") return { n: X("overlay").classList.contains("home") ? "title" : "end", doc: document, win: window, root: X("overlay"), ox: 0, oy: 0, first: "go" }; return null }
+
+function svCuItems(s) { return [...s.root.querySelectorAll("button, summary, a[href]")].filter(e => !e.disabled).map(e => { let t = e.getBoundingClientRect(); return { e: e, l: t.left + s.ox, t: t.top + s.oy, r: t.right + s.ox, b: t.bottom + s.oy, x: (t.left + t.right) / 2 + s.ox, y: (t.top + t.bottom) / 2 + s.oy } }).filter(e => { if (e.r - e.l < 2 || e.b - e.t < 2) return !1; let t = s.doc.elementFromPoint(e.x - s.ox, e.y - s.oy); return t && (e.e === t || e.e.contains(t)) }) }
+
+function svCuHot(s) { let e = svCu.hot; if (e === s) return;
+ e && e.classList.remove("cur"), svCu.hot = s, s && s.classList.add("cur"), s && s.ownerDocument === document ? s.focus({ preventScroll: !0 }) : document.activeElement && document.activeElement !== document.body && document.activeElement.blur() }
+
+/* hand the star map the same pointer events a mouse would */
+function svCuSend(s, e, t, i, n) { let o = { bubbles: !0, cancelable: !0, view: s.win, clientX: svCu.x - s.ox, clientY: svCu.y - s.oy, movementX: i || 0, movementY: n || 0, pointerId: 77, pointerType: "mouse", isPrimary: !0, button: t === "pointermove" ? -1 : 0, buttons: svCu.press && t !== "pointerup" ? 1 : 0, pressure: svCu.press && t !== "pointerup" ? .5 : 0 };
+ e.dispatchEvent(new s.win.PointerEvent(t, o)) }
+
+/* a made-up pointer cannot be captured, so skip that step for it */
+function svCuCapture(s) { let e = s.win.Element.prototype; if (e.svCap) return;
+ e.svCap = 1; for (let t of ["setPointerCapture", "releasePointerCapture"]) { let i = e[t];
+  e[t] = function(n) { if (n !== 77) return i.call(this, n) } } }
+
+function svCuHide() { svCuHot(null), svCu.on = !1, svCu.menu = "", svCu.press = null, svCu.sel = null, X("menuCur").hidden = !0, X("padHint").hidden = !0 }
+
+/* s: just pressed, e: held down, then the two sticks */
+function svCuPad(s, e, t, i, n, o) { let r = svCuMenu(),
+  a = performance.now(),
+  A = Math.min(.05, (a - svCu.tm) / 1e3); if (svCu.tm = a, !r) { svCuHide(), Xc && (s(1) ? svHome() : (s(0) || s(9) || s(2)) ? svPlay("ny") : s(3) && svPlay("sf")); return } let c = svCuItems(r); if (r.n !== svCu.menu) { let g = r.n === "title" && svCu.from === "map" ? "expGo" : r.first,
+   m = c.find(B => B.e.id === g) || c[0];
+  svCuHide(), svCu.menu = svCu.from = r.n, svCu.open = a, svCu.rep = a + 300, m && (svCu.x = m.x, svCu.y = m.y, svCu.sel = m.e, svCu.px = (c.find(B => B.e.id === r.first) || m).x), r.n === "map" && svCuCapture(r) } if (!svCu.on && !dn.on) return;
+ svCu.on = !0; let h = document.querySelector(".deck").getBoundingClientRect(),
+  l = svCu.x,
+  u = svCu.y,
+  f = Math.hypot(t, i); if (r.n !== "map") { svCuFocus(r, c, s, e, t, i, n, o, a, h); return } if (f > 0) { let g = Math.min(1, f) * (svCu.hot ? 430 : 820) * A;
+  svCu.x += t * g, svCu.y += i * g } let d = [s(14) ? -1 : s(15) ? 1 : 0, s(12) ? -1 : s(13) ? 1 : 0]; if (d[0] || d[1]) { let g = null,
+   m = 1e9; for (let B of c) { if (B.e === svCu.hot) continue; let R = B.x - svCu.x,
+     E = B.y - svCu.y,
+     y = R * d[0] + E * d[1],
+     I = Math.abs(d[0] ? E : R); if (y < 6 || d[0] && I > 60) continue; let p = y + I * (d[0] ? 3 : .6);
+    p < m && (m = p, g = B) } g && (svCu.x = g.x, svCu.y = g.y) }
+ svCu.x = Ee(svCu.x, Math.max(h.left, 0) + 4, Math.min(h.right, innerWidth) - 6), svCu.y = Ee(svCu.y, Math.max(h.top, 0) + 4, Math.min(h.bottom, innerHeight) - 6); let x = c.find(g => svCu.x >= g.l - 3 && svCu.x <= g.r + 3 && svCu.y >= g.t - 3 && svCu.y <= g.b + 3); if (svCuHot(x && !svCu.press ? x.e : null), r.n === "map") { let g = r.doc.elementFromPoint(svCu.x - r.ox, svCu.y - r.oy),
+   m = svCu.x - l,
+   B = svCu.y - u; if (svCu.press) { (m || B) && (svCu.gone += Math.hypot(m, B)) > 5 && svCuSend(r, svCu.press, "pointermove", m, B), e(0) || (svCuSend(r, svCu.press, "pointerup"), svCu.press = null) } else if (g && !x) { svCuSend(r, g, "pointermove", m, B), s(0) && /CANVAS/.test(g.tagName) && (svCu.press = g, svCu.gone = 0, svCuSend(r, g, "pointerdown")) } } { let g = X("menuCur");
+  g.hidden = !1, g.className = (x ? "hot" : "") + (e(0) ? " down" : ""), g.style.transform = "translate(" + (svCu.x - h.left) + "px," + (svCu.y - h.top) + "px)" } if (Math.abs(o) > .1) svCuScroll(r, o * A); if (svCuHint("map"), s(1)) { svHome(); return } if (s(2) || s(3)) { svPlay(s(2) ? "ny" : "sf"); return }
+ if (s(0) && x && a - svCu.open > 150) svCuClick(x.e) }
+
+function svCuClick(s) { Te(620, .07, "sine", .04, 760), s.click() }
+
+/* B backs out one level: open help closes first, then the end card goes to the title */
+function svCuBack(s) { let e = document.querySelector(".how[open]"); if (e) { e.open = !1, svCu.sel = e.querySelector("summary"), Te(360, .06, "sine", .035, 280); return } s === "end" && (Te(360, .06, "sine", .035, 280), svHome()) }
+
+function svCuHint(s) { let e = X("padHint"),
+  t = s + (document.querySelector(".how[open]") ? "+" : ""); if (e.hidden = !1, e.dataset.k === t) return;
+ e.dataset.k = t, e.innerHTML = "<i class=a>A</i>Select" + (s === "map" ? "<i class=b>B</i>Back<span>Left stick moves the pointer, right stick zooms</span>" : s === "pause" ? "<i class=b>B</i>Resume" : s === "end" || t.endsWith("+") ? "<i class=b>B</i>Back" : "") }
+
+/* step the focus: left and right stay in the row, up and down go to the closest item in the next row */
+function svCuFocus(s, e, t, i, n, o, r, a, A, c) { let h = [t(14) ? -1 : t(15) ? 1 : 0, t(12) ? -1 : t(13) ? 1 : 0],
+  l = Math.max(Math.abs(n), Math.abs(o)); if (l < .35) svCu.held = 0;
+ else if (l > .55 && A > svCu.rep && (!svCu.held || A > svCu.held)) { svCu.held = A + (svCu.held ? 170 : 380), h = Math.abs(n) > Math.abs(o) ? [Math.sign(n), 0] : [0, Math.sign(o)] }
+ let u = e.find(d => d.e === svCu.sel) || e.find(d => d.e.id === s.first) || e[0]; if (!u) return; if (h[0] || h[1]) { let d = null,
+   x = 1e9; for (let g of e) { if (g === u) continue; let m = g.x - u.x,
+     B = g.y - u.y,
+     R = Math.abs(B) < 18,
+     E = h[0] ? R && m * h[0] > 0 ? Math.abs(m) : 1e9 : !R && B * h[1] > 0 ? Math.abs(B) * 20 + Math.abs(g.x - svCu.px) : 1e9;
+    E < x && (x = E, d = g) } d && (u = d, h[0] && (svCu.px = d.x), Te(480, .04, "sine", .025, 520)) }
+ svCu.sel = u.e, svCu.x = u.l + 4, svCu.y = u.y, svCuHot(u.e); let f = X("menuCur");
+ f.hidden = !1, f.className = "side" + (i(0) ? " down" : ""), f.style.transform = "translate(" + (u.l - c.left) + "px," + (u.y - c.top) + "px)"; if (Math.abs(a) > .1) { let d = document.querySelector(".how[open] .keys");
+  d && (d.scrollTop += a * 11) } svCuHint(s.n); if (s.n === "pause" && (t(1) || t(9))) { Af(); return } if (t(1)) { svCuBack(s.n); return }
+ /* a short wait, so a shot fired as the level ends does not press a button */
+ if ((t(0) || t(9)) && A - svCu.open > (s.n === "end" ? 700 : 150)) svCuClick(u.e) }
+
+function svCuScroll(s, e) { let t = s.doc.elementFromPoint(svCu.x - s.ox, svCu.y - s.oy); if (t && t.tagName === "CANVAS") { t.dispatchEvent(new s.win.WheelEvent("wheel", { bubbles: !0, cancelable: !0, deltaY: e * 900, clientX: svCu.x - s.ox, clientY: svCu.y - s.oy })); return } for (; t && t !== s.doc.body; t = t.parentElement)
+  if (t.scrollHeight > t.clientHeight + 4 && /auto|scroll/.test(s.win.getComputedStyle(t).overflowY)) { t.scrollTop += e * 700; return } }
+
+/* the mouse takes over again as soon as it moves */
+addEventListener("pointermove", s => { s.isTrusted && svCu.on && (Math.abs(s.movementX) + Math.abs(s.movementY) > 2) && (svCuHide(), dn.on = !1) }, !0);
 
 function svMsg(s) { if (s.vanguard === "home") { svHome(); return } if (s.planet && s.planet !== "earth" && s.vanguard !== "tour") return;
  svPlay(s.vanguard === "ground" ? "sf" : "ny") }
