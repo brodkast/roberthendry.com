@@ -102,6 +102,11 @@
         if(!e){var best=null,ba=1/0,c=el.querySelectorAll(SEM);for(var k=0;k<c.length&&k<600;k++){var b=c[k].getBoundingClientRect();if(b.width&&x>=b.left&&x<=b.right&&y>=b.top&&y<=b.bottom){var ar=b.width*b.height;if(ar<ba){ba=ar;best=c[k]}}}e=best||el}
         if(e.namespaceURI==='http://www.w3.org/2000/svg')e=e.ownerSVGElement||e;
         tag=KIND[e.tagName.toUpperCase()]||e.tagName.toUpperCase();
+        if(!desc){var im=e.tagName==='IMG'?e:(e.tagName==='FIGURE'||e.tagName==='PICTURE'||e.tagName==='A')?e.querySelector('img'):null;
+          if(!im&&el.tagName==='IMG')im=el;
+          var al=im?(im.getAttribute('alt')||'').trim():'';
+          if(!al&&e.getAttribute&&(e.getAttribute('role')==='img'))al=(e.getAttribute('aria-label')||'').trim();
+          if(al){desc=al;if(im)tag='IMAGE'}}
       }
       function frame(){
         var r=latest,p=r&&r.probabilities,t=performance.now();
