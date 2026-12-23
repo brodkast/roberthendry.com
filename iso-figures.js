@@ -180,7 +180,7 @@ const FIG = {
       return p; } },
   'aiva-nav': { label: 'Isometric line drawing of generative UI: a chat bubble beside an empty canvas. Interface cards drop into the canvas one at a time and lock into a screen. On hover, the cards burst back out.',
     cap: 'A blank canvas. The interface is drawn when you ask for it.',
-    introDur: 2.4, delay: 1.2, noSweep: true,
+    introDur: 2.4, delay: 1.2, breathe: 0,
     build(t, u, e = 1) { const p = [box(-4, -4, 120, 74, -5, 0, { r: 11 })];
       p.push(box(4, 24, 34, 46, 0, 12, { r: 5 }), box(8, 46, 14, 51, 0, 5, { r: 1.5 }),
         line([[9, 31, 12.1], [29, 31, 12.1]]), line([[9, 38, 12.1], [23, 38, 12.1]]));
@@ -198,14 +198,15 @@ const FIG = {
       p.push(box(0, 0, 110, 62, 0, 3, { r: 7 }), line([[10, 12, 3.1], [100, 12, 3.1]]), line([[10, 20, 3.1], [70, 20, 3.1]]));
       hs.forEach((h, i) => p.push(box(10 + i * 16, 32, 20 + i * 16, 52, 3, 3 + h * g, { r: 2, hi: i === 5 })));
       return p; } },
-  'accessibility-patent': { label: 'A reader bar passing over a document, and beside it a copy of the document with raised tags.',
+  'accessibility-patent': { label: 'Isometric line drawing of the patented system: a reader bar passes over a document, and beside it an accessible copy of the document carries raised tags that slowly grow and shrink.',
     cap: 'Read the document the way a screen reader would, then hand back a tagged copy.',
-    build(t) { const xs = lerp(7, 43, ease(t)), rows = [[10, 62], [18, 64], [26, 50], [34, 64], [42, 40]], p = [box(0, 0, 50, 72, 0, 3, { r: 6 })];
+    breathe: 0, spin: 18, /* the tags breathe on their own, very slowly (one cycle about 20 s) */
+    build(t, u, e = 1, ang = 0) { const xs = lerp(7, 43, ease(t)), rows = [[10, 62], [18, 64], [26, 50], [34, 64], [42, 40]], p = [box(0, 0, 50, 72, 0, 3, { r: 6 })];
       rows.forEach(([x, y]) => p.push(line([[x, 8, 3.1], [x, y, 3.1]])));
       p.push(line([[xs, -3, 0.1], [xs, -3, 7]], 'dash'), line([[xs, 75, 0.1], [xs, 75, 7]], 'dash'), box(xs - 1.8, -4, xs + 1.8, 76, 7, 10, { r: 1.5, hi: 1 }));
       p.push(line([[25, 72, 0.1], [25, 86, 0.1], [91, 86, 0.1], [91, 72, 0.1]], 'dash'), box(66, 0, 116, 72, 0, 3, { r: 6 }));
       rows.forEach(([x, y]) => p.push(line([[66 + x, 8, 3.1], [66 + x, y, 3.1]])));
-      [[73, 8, 79, 22], [89, 30, 95, 48], [105, 10, 111, 26]].forEach(([a, b, c, d], i) => p.push(box(a, b, c, d, 3, 4 + 6 * ease((t - i * 0.22) / 0.4), { r: 2 })));
+      [[73, 8, 79, 22], [89, 30, 95, 48], [105, 10, 111, 26]].forEach(([a, b, c, d], i) => { const br = 3.5 + 2.5 * Math.sin(ang * Math.PI / 180 + i * 2.1); p.push(box(a, b, c, d, 3, 4 + Math.max(6 * ease((t - i * 0.22) / 0.4), br), { r: 2 })); });
       return p; } },
 };
 
@@ -287,7 +288,7 @@ function mount(stage, fig, intro, pose) {
   }
   if (pose) { draw(pose[0], pose[1] ?? uRest); return bag.dispose; }
   const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, ID = intro && fig.introDur && !RM ? fig.introDur : 0;
-  const NS = !!fig.noSweep, ts = spring(ID && !NS ? 1 : 0), us = spring(ID && !NS ? 0.85 : uRest); let inside = false, played = !intro;
+  const NS = fig.noSweep ?? true, BR = RM ? 0 : (fig.breathe ?? 0.25), BP = fig.breathePeriod ?? 22, ts = spring(ID && !NS ? 1 : 0), us = spring(ID && !NS ? 0.85 : uRest); let inside = false, played = !intro;
   let reps = ID && !NS ? 1 : 0; /* intro figures replay once, 2 s after the first run settles */
   const SW = 2.4, sweep = (c) => 0.12 + 0.83 * ease(clamp(c / SW, 0, 1)); /* after load, the hover pose plays on its own: a pointer-like pass from left to right */
   if (ID) clock = -(fig.delay ?? 0.5); /* start half a second after the page is ready */
@@ -296,10 +297,10 @@ function mount(stage, fig, intro, pose) {
     if (inside) reps = 0;
     if (reps && played && clock - ID > SW + 2) { reps--; clock = 0; played = false; }
     const e = ID ? clamp(clock / ID, 0, 1) : 1, c2 = ID ? clock - ID : clock - 0.5;
-    if (NS && !inside) { ts.t = 0; us.t = uRest; if (e >= 1) played = true; }
+    if (NS && !inside) { if (e >= 1 && !played) { played = true; clock = ID; } const bc = played ? clock - ID : 0; ts.t = BR * (0.5 - 0.5 * Math.cos(2 * Math.PI * bc / BP)); us.t = uRest; }
     else if (!inside) { const on = !played && c2 < SW && (ID || c2 > 0); ts.t = on ? 1 : 0; us.t = on ? (c2 > 0 ? sweep(c2) : 0.12) : uRest; if (c2 >= SW) played = true; }
     const a = stepS(ts, dt), b = stepS(us, dt); draw(clamp(ts.x, 0, 1), clamp(us.x, 0, 1), e);
-    return a || b || !played || e < 1 || reps > 0 || (fig.spin && !RM0 && !(fig.stopAt && clock > fig.stopAt));
+    return a || b || !played || e < 1 || reps > 0 || (NS && BR > 0) || (fig.spin && !RM0 && !(fig.stopAt && clock > fig.stopAt));
   });
   bag.add(loop.unregister);
   bag.add(pointer(stage, { move([x]) { inside = true; played = true; ts.t = 1; us.t = clamp((x - 60) / 280, 0, 1); loop.wake(); }, leave() { inside = false; loop.wake(); } }));

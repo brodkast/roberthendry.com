@@ -173,8 +173,10 @@
 
 /* what is being fought with, once over the alert line */
 .mood-hud .hud-at {
-  margin-top: 1px;
-  max-width: 34ch;
+  margin-top: 2px;
+  font-size: 15px;
+  letter-spacing: .02em;
+  max-width: 40ch;
   white-space: normal;
   line-height: 1.3;
   opacity: 1;

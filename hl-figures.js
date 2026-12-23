@@ -10,7 +10,7 @@
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function mount(el) {
     var f = (window.OH_FIGS && OH_FIGS[el.dataset.hl]) || (window.Hairline && Hairline[el.dataset.hl]); if (!f || el.dataset.on) return; el.dataset.on = '1';
-    try { f(el, { play: !RM, intensity: 0.6 }); el.classList.add('hl-in'); if (el._pre) el._pre.done(1400); }
+    try { var hd = f(el, { play: !RM, intensity: 0.6 }); if (hd && hd.update && !RM) setTimeout(function () { try { hd.update({ play: false }); } catch (e) {} }, 9000); /* one pass of the tour, then rest: no replays */ el.classList.add('hl-in'); if (el._pre) el._pre.done(1400); }
     catch (e) { el.hidden = true; console.error(e); } /* the default plane stays */
   }
   function go(el) {
