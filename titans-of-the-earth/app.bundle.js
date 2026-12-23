@@ -6421,13 +6421,13 @@ function A8() { let s = new de,
 function c8(s) { let e = svTitan(),
   t = yi("bunker", new de, 0, 0, { r: 34, hp: v.city ? svEasy.hp : 420, max: v.city ? svEasy.hp : 420 });
  yt.add(e.root), e.root.rotation.order = "YXZ"; let [i, n] = v.city ? svC.key.titan : [svSF[0] + 146, svSF[1] - 74];
- t.x = i, t.z = n, Object.assign(b, { on: !0, M: e, E: t, x: i, z: n, y: rt.WL - 2, yaw: 0, rise: 0, ph: 0, atk: 6, vol: 0, volT: 0, face: 0, dead: 0, flash: 0, lastHp: v.city ? svEasy.hp : 420, ret: null, stun: 0, stg: 0, brGo: 0, stage: 0, fly: [], stompT: 0, said: 0, spT: 5, spSaid: 0, nb: null, goal: null, scan: 0, smT: 2, swing: 0, wy: 0, hurtT: 0, anger: 0, roarT: 0, wounds: [], falling: [], shed: 0, lhGone: 0, wkGone: 0, hornGone: 0, finGone: 0, swT: 2, swHit: 0, mode: "walk", jump: null, alt: 0, tilt: 0, flyT: 0, flyCd: 14, evT: 5, chase: !1, tailT: 3, tail: 0, tailHit: 0, thT: 0, leapSaid: 0 }), v.hiSaid = 0, v.base = t; let o = (r, a, A) => { for (let c = 0; c < r; c++) { let h = v.clusters[c % v.clusters.length],
+ t.x = i, t.z = n, Object.assign(b, { on: !0, M: e, E: t, x: i, z: n, y: rt.WL - 2, yaw: 0, rise: 0, ph: 0, atk: 6, vol: 0, volT: 0, face: 0, dead: 0, flash: 0, lastHp: v.city ? svEasy.hp : 420, ret: null, stun: 0, stg: 0, brGo: 0, stage: 0, fly: [], stompT: 0, said: 0, spT: 5, spSaid: 0, nb: null, goal: null, scan: 0, smT: 2, swing: 0, wy: 0, hurtT: 0, anger: 0, roarT: 0, wounds: [], falling: [], shed: 0, lhGone: 0, wkGone: 0, hornGone: 0, finGone: 0, swT: 2, swHit: 0, mode: "walk", jump: null, mad: 0, alt: 0, tilt: 0, flyT: 0, flyCd: 14, evT: 5, chase: !1, tailT: 3, tail: 0, tailHit: 0, thT: 0, leapSaid: 0 }), v.hiSaid = 0, v.base = t; let o = (r, a, A) => { for (let c = 0; c < r; c++) { let h = v.clusters[c % v.clusters.length],
     l, u, f = 0;
    do { let d = L(0, 6.28),
      x = h.r + L(8, a);
     l = h.x + Math.cos(d) * x, u = h.z + Math.sin(d) * x } while (!gn(l, u) && ++f < 30);
    gn(l, u) && A(l, u) } };
- if (v.city) { IM(), IM(); return } o(v.clusters.length, 60, (r, a) => yi("aa", a8(), r, a, { r: 3.6, hp: 6, top: ei(r, a) + 7 })), o(Math.round(v.clusters.length * .6), 80, (r, a) => yi("tank", yM(1.5), r, a, { r: 4.5, hp: 7, dir: L(0, 6.28) })); for (let r = 0; r < 6; r++) IM() }
+ if (v.city) { svWildReset(), IM(), IM(); return } o(v.clusters.length, 60, (r, a) => yi("aa", a8(), r, a, { r: 3.6, hp: 6, top: ei(r, a) + 7 })), o(Math.round(v.clusters.length * .6), 80, (r, a) => yi("tank", yM(1.5), r, a, { r: 4.5, hp: 7, dir: L(0, 6.28) })); for (let r = 0; r < 6; r++) IM() }
 
 function Ku(s, e, t, i) { b.jump = { t: 0, dur: t, h: i, x0: b.x, z0: b.z, x1: Ee(s, -kt + 60, kt - 60), z1: Ee(e, -en + 60, en - 60) }, b.mode = "jump", b.swing = 0, Te(75, .8, "sawtooth", .08, 200) }
 
@@ -6439,7 +6439,7 @@ function IM() { if (b.fly.filter(t => t.hp > 0).length >= 12) return; let s = A8
  s.scale.setScalar(1.7); let e = yi("flyer", s, b.x, b.z, { r: 6, hp: 4, found: !0, a: L(0, 6.28), alt: 160 + L(-20, 30), shootT: L(1, 3), vx: 0, vz: 0, hunt: 0 });
  b.fly.push(e) }
 
-function RM(...s) { svCStep(s[0]), RM0(...s), svTanim(s[0]), svTitanPose(s[0], s[1], s[2], s[3]) }
+function RM(...s) { svCStep(s[0]), v.city && !v.asT && (Le.fq = 0), RM0(...s), svTanim(s[0]); let e = b.brC; e && !v.asT ? svTitanPose(s[0], e.x, e.y, e.z) : svTitanPose(s[0], s[1], s[2], s[3]); v.city && b.on && svWildLost(s[0]) }
 
 function RM0(s, e, t, i, n, o) { if (!b.on || svCTitan(s, e, t, i)) return; let r = v.asT ? () => {} : lt,
   a = b.M,
@@ -6447,12 +6447,13 @@ function RM0(s, e, t, i, n, o) { if (!b.on || svCTitan(s, e, t, i)) return; let 
   c = v.objs.includes(A),
   h = v.foot && v.foot.on,
   l = Math.hypot(e - b.x, i - b.z); if (!c && !b.dead && (b.dead = .001, Te(60, 2.4, "sawtooth", .1, 24)), b.dead) { b.dead += s; let p = Math.min(1, b.dead / 4);
-  b.alt = Math.max(0, (b.alt || 0) - 170 * s), a.root.rotation.x = p * p * 1.35, a.root.position.y = b.y + b.alt - p * 18, a.jaw.rotation.x = .5, a.gillMat.color.setScalar(Math.max(0, 1 - p)), a.eyeMat.color.setScalar(Math.max(0, 1 - p)); return } b.rise = Math.min(1, b.rise + s / (v.asT ? 9 : 15)); let u = b.rise * b.rise * (3 - 2 * b.rise);!b.said && v.t > 1.5 && (b.said = 1, r("The titan rises", "It is coming up out of the water"), Te(55, 2.2, "sawtooth", .09, 110)), b.atk -= s, !v.asT && b.atk <= 0 && !(b.stun > 0) && l < (b.mode === "fly" ? 1300 : (b.anger || 0) > 0 ? 880 : 620) && b.rise >= 1 && (b.atk = (b.mode === "fly" ? L(2.4, 3.6) : L(5.5, 8.5)) - b.stage, b.brGo = 1, b.face = 3.4); let f = v.asT ? (b.pspd || 0) * .5 : (19 + b.stage * 5) * (b.face > 0 ? .15 : 1) * (b.rise < 1 ? .35 : 1) * (b.swing > 0 ? .3 : 1) * (b.stun > 0 ? 0 : v.city ? 1.35 : 1); if (b.face -= s, b.scan = (b.scan ?? 0) - s, b.scan <= 0) { b.scan = .5; let p = 230,
+  b.alt = Math.max(0, (b.alt || 0) - 170 * s), a.root.rotation.x = p * p * 1.35, a.root.position.y = b.y + b.alt - p * 18, a.jaw.rotation.x = .5, a.gillMat.color.setScalar(Math.max(0, 1 - p)), a.eyeMat.color.setScalar(Math.max(0, 1 - p)); return } b.rise = Math.min(1, b.rise + s / (v.asT ? 9 : 15)); let u = b.rise * b.rise * (3 - 2 * b.rise);!b.said && v.t > 1.5 && (b.said = 1, r("The titan rises", "It is coming up out of the water"), Te(55, 2.2, "sawtooth", .09, 110)), b.atk -= s, !v.asT && (!v.city || b.mad > 0 && b.mode === "walk" && !b.M.k.br && !b.lost) && b.atk <= 0 && !(b.stun > 0) && l < (b.mode === "fly" ? 1300 : (b.anger || 0) > 0 ? 880 : 620) && b.rise >= 1 && (b.atk = (b.mode === "fly" ? L(2.4, 3.6) : L(5.5, 8.5)) - b.stage, b.brGo = 1, b.face = 3.4); let f = v.asT ? (b.pspd || 0) * .5 : (19 + b.stage * 5) * (b.face > 0 ? .15 : 1) * (b.rise < 1 ? .35 : 1) * (b.swing > 0 ? .3 : 1) * (b.stun > 0 ? 0 : v.city ? 1.35 : 1); if (b.face -= s, b.scan = (b.scan ?? 0) - s, b.scan <= 0 && !v.city) { b.scan = .5; let p = 230,
    w = null; for (let G of v.city ? svCNearObjs(b.x, b.z, p, 12) : v.objs)
    if (G.kind === "scenery" && G.hp < 1e3 && G.top - G.y > 12) { let C = Math.hypot(G.x - b.x, G.z - b.z);
     C < p && (p = C, w = G) } if (b.nb = w, !w) { let G = null,
     C = 1e9; for (let D of v.clusters || []) { let S = D.left || 0; for (let T of v.objs) T.kind === "scenery" && T.hp < 1e3 && T.top - T.y > 12 && Math.hypot(T.x - D.x, T.z - D.z) < D.r && S++; let O = Math.hypot(D.x - b.x, D.z - b.z);
     S > 2 && O < C && (C = O, G = D) } G !== b.goal && G && b.rise >= 1 && r("The titan is heading for " + (G.n || "another city"), "Stop it before it gets there"), b.goal = G } } if (v.asT) m8(s);
+ else if (v.city) svWildStep(s, e, t, i, l, h);
  else { let p = b.nb ? b.nb.x : b.goal ? b.goal.x : e,
    w = b.nb ? b.nb.z : b.goal ? b.goal.z : i,
    G = p - b.x,
@@ -6482,7 +6483,7 @@ function RM0(s, e, t, i, n, o) { if (!b.on || svCTitan(s, e, t, i)) return; let 
   p.th.rotation.x = -w * .42, p.sn.rotation.x = Math.max(0, w) * .6 + .08 }); { let p = b.swing > 0 ? Math.sin(Math.PI * (1 - b.swing / .7)) : 0;
   a.arms.forEach(w => { w.sh.rotation.x = -E * w.s * .32 + (b.face > 0 ? -.4 : 0) - p * 1.5 - b.tilt * 1.5, w.fa.rotation.x = -.25 - (b.face > 0 ? .5 : 0) - p * .5 }) } { let p = b.tail > 0 ? Math.sin(Math.PI * (1 - b.tail / .8)) * (b.tailDir || 1) : 0;
   a.tail.forEach((w, G) => { w.rotation.y = Math.sin(b.ph * .8 - G * .6) * .14 + p * (G < 2 ? .5 : .3) }) } let I = g - b.yaw; for (; I > Math.PI;) I -= Math.PI * 2; for (; I < -Math.PI;) I += Math.PI * 2; if (a.neck.rotation.y += (Ee(I, -.7, .7) - a.neck.rotation.y) * Math.min(1, s * 2), a.head.rotation.x = Ee(-(t - (y + 120)) / Math.max(60, l) * .9, -.6, .5), a.jaw.rotation.x += ((b.vol > 0 ? .55 : .08 + Math.sin(v.t * .8) * .04) - a.jaw.rotation.x) * Math.min(1, s * 5), a.lamp.material.color.setScalar(.6 + .4 * Math.sin(v.t * 3)), a.gillMat.color.setRGB(.29, 1, .82).multiplyScalar(.7 + .3 * Math.sin(v.t * 2.2) + (b.vol > 0 ? .6 : 0)), A.x = b.x, A.z = b.z, A.y = y, A.top = y + 160, A.m.position.set(b.x, y + 85, b.z), xs.position.set(b.x, y + 300, b.z), xs.visible = !0, v.found = !0, A.hp < b.lastHp) { let p = b.lastHp - A.hp;
-  b.flash = .14, b.lastHp = A.hp, b.hurtT = .4, b.anger = Math.min(12, (b.anger || 0) + p), b.face <= 0 && (b.face = 2.4), b.atk = Math.min(b.atk, 1.1), (b.roarT || 0) <= 0 && (b.roarT = 2.2, Te(62, 1.1, "sawtooth", .09, 140)); { let G = (e - b.x) / (l || 1),
+  b.flash = .14, b.lastHp = A.hp, b.hurtT = .4, b.anger = Math.min(12, (b.anger || 0) + p), b.face <= 0 && (b.face = 2.4), v.city || (b.atk = Math.min(b.atk, 1.1)), (b.roarT || 0) <= 0 && (b.roarT = 2.2, Te(62, 1.1, "sawtooth", .09, 140)); { let G = (e - b.x) / (l || 1),
     C = (i - b.z) / (l || 1),
     D = b.x + G * L(16, 30) + L(-10, 10),
     S = y + L(50, 135),
@@ -6497,8 +6498,8 @@ function RM0(s, e, t, i, n, o) { if (!b.on || svCTitan(s, e, t, i)) return; let 
    b.shed ??= 0; let S = Math.floor((1 - G) * 44); for (; b.shed < S && C.length > 2;) D(C[0]), b.shed++;
    G < .62 && !b.lhGone && (b.lhGone = 1, D(C[C.length - 1]), r("Its armor is cracking", "Keep hitting it")), G < .42 && !b.wkGone && (b.wkGone = 1, D(C[C.length - 1]), r("The titan staggers", "It is weakening")), G < .3 && !b.hornGone && (b.hornGone = 1, a.head.children.filter(O => O.geometry && O.geometry.type === "ConeGeometry" && O.position.y > 8).slice(0, 4).forEach(D)), G < .2 && !b.finGone && (b.finGone = 1, a.body.children.filter(O => O.material && O.material.transparent).slice(0, 2).forEach(D), r("The titan is badly hurt", "Nearly there")) } let w = A.hp < A.max * .33 ? 2 : A.hp < A.max * .66 ? 1 : 0; if (w > b.stage && (b.stage = w, r(w === 1 ? "The titan is wounded" : "The titan is enraged", "It moves faster and its breath lasts longer"), Te(50, 2, "sawtooth", .1, 130), !v.asT))
    for (let G = 0; G < 3; G++) IM() } b.roarT = Math.max(0, (b.roarT || 0) - s), b.anger = Math.max(0, (b.anger || 0) - s * .8), b.hurtT = Math.max(0, (b.hurtT || 0) - s), a.body.rotation.x = .62 - Math.sin(Math.PI * b.hurtT / .4) * .2, a.head.rotation.z = Math.sin(b.hurtT * 40) * .12 * (b.hurtT > 0 ? 1 : 0); for (let p of [...b.falling || []]) { p.vy -= 40 * s, p.o.position.x += p.vx * s, p.o.position.y += p.vy * s, p.o.position.z += p.vz * s, p.o.rotation.x += p.sx * s, p.o.rotation.z += p.sz * s; let w = Math.max(ei(p.o.position.x, p.o.position.z), rt.WL);
-  p.o.position.y <= w + 1 && (p.o.position.y = w + 1, it(p.o.position, 12102812, 9, .5, 2), b.falling.splice(b.falling.indexOf(p), 1)) } b.swT = (b.swT ?? 2) - s, !v.asT && !h && l < 95 && t < y + 175 && t > y - 30 && b.swT <= 0 && b.rise >= 1 && (b.swT = 3.2, b.swing = .7, b.swHit = .34, b.face = Math.max(b.face, 1.2)), b.swHit > 0 && (b.swHit -= s, b.swHit <= 0 && !h && l < 88 && t < y + 180 && t > y - 30 && Wu("Swatted out of the sky", "Stay out of arm\u2019s reach, or roll through. A tank is waiting just ahead: run into it to drive")); { let p = g - b.yaw; for (; p > Math.PI;) p -= Math.PI * 2; for (; p < -Math.PI;) p += Math.PI * 2; let w = Math.abs(p) > 1.9;
-  b.tailT -= s, b.tail = Math.max(0, b.tail - s), !v.asT && b.tailT <= 0 && w && l < (h ? 120 : 165) && l > 30 && t < y + 95 && t > y - 40 && b.rise >= 1 && (b.tailT = 3.4 - b.stage * .5, b.tail = .8, b.tailHit = .38, b.tailDir = p > 0 ? 1 : -1, Te(90, .5, "sawtooth", .07, 40)), b.tailHit > 0 && (b.tailHit -= s, b.tailHit <= 0 && w && l < (h ? 115 : 160) && t < y + 100 && t > y - 45 && (h ? M.inv <= 0 && (Kc(), r("Batted by its tail", "Keep out from behind it")) : Wu("Batted by its tail", "Keep out from behind it, or roll through. A tank is waiting just ahead: run into it to drive"))) } if (b.flash = Math.max(0, b.flash - s), a.skin.emissiveIntensity = b.flash > 0 ? .55 : 0, b.vol > 0 && !v.asT && (b.volT -= s, b.volT <= 0)) { b.volT = .16, b.vol--; let p = vi.find(w => !w.on); if (p) { let w = b.x + Math.sin(b.yaw) * 80,
+  p.o.position.y <= w + 1 && (p.o.position.y = w + 1, it(p.o.position, 12102812, 9, .5, 2), b.falling.splice(b.falling.indexOf(p), 1)) } b.swT = (b.swT ?? 2) - s, !v.asT && !h && l < 95 && t < y + 175 && t > y - 30 && b.swT <= 0 && b.rise >= 1 && (!v.city || b.mad > 0) && (b.swT = 3.2, b.swing = .7, b.swHit = .34, b.face = Math.max(b.face, 1.2)), b.swHit > 0 && (b.swHit -= s, b.swHit <= 0 && !h && l < 88 && t < y + 180 && t > y - 30 && Wu("Swatted out of the sky", "Stay out of arm\u2019s reach, or roll through. A tank is waiting just ahead: run into it to drive")); { let p = g - b.yaw; for (; p > Math.PI;) p -= Math.PI * 2; for (; p < -Math.PI;) p += Math.PI * 2; let w = Math.abs(p) > 1.9;
+  b.tailT -= s, b.tail = Math.max(0, b.tail - s), !v.asT && b.tailT <= 0 && w && l < (h ? 120 : 165) && l > 30 && t < y + 95 && t > y - 40 && b.rise >= 1 && (!v.city || b.mad > 0) && (b.tailT = 3.4 - b.stage * .5, b.tail = .8, b.tailHit = .38, b.tailDir = p > 0 ? 1 : -1, Te(90, .5, "sawtooth", .07, 40)), b.tailHit > 0 && (b.tailHit -= s, b.tailHit <= 0 && w && l < (h ? 115 : 160) && t < y + 100 && t > y - 45 && (h ? M.inv <= 0 && (Kc(), r("Batted by its tail", "Keep out from behind it")) : Wu("Batted by its tail", "Keep out from behind it, or roll through. A tank is waiting just ahead: run into it to drive"))) } if (b.flash = Math.max(0, b.flash - s), a.skin.emissiveIntensity = b.flash > 0 ? .55 : 0, b.vol > 0 && !v.asT && (b.volT -= s, b.volT <= 0)) { b.volT = .16, b.vol--; let p = vi.find(w => !w.on); if (p) { let w = b.x + Math.sin(b.yaw) * 80,
     G = b.z + Math.cos(b.yaw) * 80,
     C = y + 118,
     D = 125,
@@ -6508,8 +6509,8 @@ function RM0(s, e, t, i, n, o) { if (!b.on || svCTitan(s, e, t, i)) return; let 
     G = vi.find(C => !C.on);
    G && (G.on = !0, G.t = 0, G.m.visible = !0, G.m.material.color.set(11599690), G.m.position.set(w.x, w.y + 6, w.z), G.v.set(L(-6, 6), 34, L(-6, 6)), b.spSaid || (b.spSaid = 1, r("Spores rising", "Green seekers climb from the nests. Out-turn them or roll through"))) } } if (b.rise >= 1) { let p = 0; if (b.alt < 25)
    for (let w of v.city ? svCNearObjs(b.x, b.z, 30, 2) : [...v.objs]) { if (p > 1) break;
-    w.kind === "scenery" && w.hp < 1e3 && Math.hypot(w.x - b.x, w.z - b.z) < (v.asT ? 46 : 36) + w.r && (it(dt.set(w.x, w.y + 8, w.z), 12101776, 16, .9, 4), ki(w, 999), p++) } h && l < 44 && M.inv <= 0 && b.alt < 20 && (b.stompT -= s, b.stompT <= 0 && (b.stompT = 1.3, Kc(), r("Too close", "Stay clear of its feet"))) } for (let p of b.fly) { if (p.hp <= 0 || !v.objs.includes(p)) continue; let w = Math.hypot(e - p.x, i - p.z);
-  p.hunt = w < 330 ? 1 : 0; let G, C, D;
+    w.kind === "scenery" && w.hp < 1e3 && Math.hypot(w.x - b.x, w.z - b.z) < (v.asT ? 46 : 36) + w.r && (it(dt.set(w.x, w.y + 8, w.z), 12101776, 16, .9, 4), ki(w, 999), p++) } h && (!v.city || b.mad > 0) && l < 44 && M.inv <= 0 && b.alt < 20 && (b.stompT -= s, b.stompT <= 0 && (b.stompT = 1.3, Kc(), r("Too close", "Stay clear of its feet"))) } for (let p of b.fly) { if (p.hp <= 0 || !v.objs.includes(p)) continue; let w = Math.hypot(e - p.x, i - p.z);
+  p.hunt = w < 330 && (!v.city || b.mad > 0) ? 1 : 0; let G, C, D;
   p.hunt ? (G = e, C = i, D = Math.max(t + 3, Math.max(ei(p.x, p.z), 0) + 16)) : (p.a += s * .35, G = b.x + Math.cos(p.a) * 130, C = b.z + Math.sin(p.a) * 130, D = b.y + p.alt); let S = G - p.x,
    O = C - p.z,
    T = Math.hypot(S, O) || 1,
@@ -6649,7 +6650,7 @@ function d8(s) { for (let e = ci.act.length - 1; e >= 0; e--) { let t = ci.act[e
    n = t.m;
   n.scale.y = t.sy * Math.max(.02, (1 - i) * (1 - i)), n.rotation.z = t.rz + Math.sin(t.t * 34) * .012 * (1 - i), n.userData.sync?.(), Math.floor(t.t * 9) !== Math.floor((t.t - s) * 9) && (it(dt.set(t.x + L(-t.r, t.r), t.y + t.h * (1 - i) * .5 + 2, t.z + L(-t.r, t.r)), 12102812, t.r * 2.2, .7, 0), Or(t.x, t.y + t.h * (1 - i) * L(.2, .9), t.z, t.r, 3, t.col)), i >= 1 && (n.scale.setScalar(0), n.userData.sync?.(), yt.remove(n), f8(t.x, t.y, t.z, t.r, t.col), ci.falls.splice(e, 1)) } }
 
-function ki(s, e) { if (v.city && s === b.E && !v.asT) { if (b.ret || v.cut) return; if (b.stg = (b.stg || 0) + e, b.stg >= svEasy.stagger && s.hp - e > 0) { b.stg = 0, b.stun = 1.25, b.hurtT = .4, b.roarT = 2.2, b.vol = 0, b.M.k.br = null, svRumble(.7, .7, 260), M.shake = bn ? 0 : Math.max(M.shake, .3); for (let t = 0; t < 3; t++) svFx("boom", b.x + L(-22, 22), b.y + L(60, 140), b.z + L(-22, 22), .55) } if (s.hp - e <= 0) { svCRetreat(); return } } if (s.bd !== void 0) return svCHurt(s.bd, e); if (s.kind === "kaiju") return svBeastHit(s, e); if (v.asT && s === b.E) { if (M.inv > 0 || Le.dead) return;
+function ki(s, e) { if (v.city && s === b.E && !v.asT) { if (b.ret || v.cut || b.lost) return; svWildHit(); if (b.stg = (b.stg || 0) + e, b.stg >= svEasy.stagger && s.hp - e > 0) { b.stg = 0, b.stun = 1.25, b.hurtT = .4, b.roarT = 2.2, b.vol = 0, b.M.k.br = null, svRumble(.7, .7, 260), M.shake = bn ? 0 : Math.max(M.shake, .3); for (let t = 0; t < 3; t++) svFx("boom", b.x + L(-22, 22), b.y + L(60, 140), b.z + L(-22, 22), .55) } if (s.hp - e <= 0) { svCRetreat(); return } } if (s.bd !== void 0) return svCHurt(s.bd, e); if (s.kind === "kaiju") return svBeastHit(s, e); if (v.asT && s === b.E) { if (M.inv > 0 || Le.dead) return;
   s.hp = Math.max(1, s.hp - e), s.hp <= 1 && (Le.dead = .001, lt("The titan falls", "The planes and tanks have brought you down"), Te(60, 2.4, "sawtooth", .1, 24)); return } if (s.hp -= e, s.kind === "scenery" && s.hp < 900 && s.m && (s.max0 ??= s.hp + e, s.sy0 ??= s.m.scale.y, s.h0 ??= Math.max(2, s.top - s.y), s.hp > 0)) { let i = Ee(s.hp / s.max0, 0, 1),
    n = .55 + .45 * i;
   s.m.scale.y = s.sy0 * n, s.top = s.y + s.h0 * n, s.m.rotation.z = (1 - i) * .05, s.m.userData.sync?.(), Or(s.x, s.y + s.h0 * n * L(.4, 1), s.z, s.r, 3), it(dt.set(s.x, s.y + s.h0 * n, s.z), 12102812, s.r * 1.5, .4, 0) } if (s.hp > 0) return; let t = s.m.position.clone();
@@ -6903,12 +6904,12 @@ function M8(s) { if (v.cut) { svCutStep(s); return } svKeys(s); if (v.asT) retur
      p = E / I,
      w = R.m.position.clone().setY(R.y + 4);
     y.on = !0, y.t = 0, y.m.visible = !0, y.m.material.color.set(R.kind === "aa" ? 16730682 : 16753210), y.m.position.copy(w), y.v.set(v.x + A * a * p * .8 - w.x, v.y - w.y, v.z + c * a * p * .8 - w.z).normalize().multiplyScalar(I) } } if (R.hp > 0 && R.kind !== "flyer" && R.kind !== "kaiju" && E < R.r + 1.6 && v.y < R.top && M.inv <= 0 && !(M.roll > 0 && M.guard))
-   if (b.on && R === b.E) { if (v.y > R.y - 12 && Wu("You flew into the titan")) return } else Ns(22), v.y = R.top + 6 } for (let R of vi)
+   if (b.on && R === b.E) { if (v.y > R.y - 12 && !(v.city && b.mode === "jump" && !(b.mad > 0)) && Wu("You flew into the titan")) return } else Ns(22), v.y = R.top + 6 } for (let R of vi)
   if (R.on) { let E = R.m.material.color.getHex() === 11599690;
    R.m.scale.setScalar(E ? 3.2 : 1), E && (dt.set(v.x - R.m.position.x, v.y - R.m.position.y, v.z - R.m.position.z).normalize().multiplyScalar(54), R.v.lerp(dt, Math.min(1, s * 1.3))), R.t = (R.t || 0) + s, R.m.position.addScaledVector(R.v, s); let y = R.m.position; if (R.t > (E ? 9 : 4) || y.y < It(y.x, y.z)) { R.on = !1, R.m.visible = !1, R.m.scale.setScalar(1); continue } y.distanceTo(fe.position) < (E ? 4 : 2.6) && (R.m.scale.setScalar(1), R.on = !1, R.m.visible = !1, M.roll > 0 && M.guard ? (M.score += 25, it(y, 16777215, 3, .2, 0)) : Ns(12)) } let x = Math.hypot(v.base.x - v.x, v.base.z - v.z); if (!v.found && x < 230 && v.base.hp > 0 && (v.found = !0, xs.visible = !0, lt("Hidden base located", "Destroy the command bunker under the dome"), Te(520, .5, "triangle", .07, 1040)), v.intel = Math.max(0, v.intel - s), M.mode === "hunt" && (M.nova = Math.min(1, M.nova + s / 9)), v.won > 0 && (v.won -= s, Math.floor(v.won * 6) !== Math.floor((v.won + s) * 6) && it(dt.set(v.base.x + L(-20, 20), v.base.y + L(2, 14), v.base.z + L(-20, 20)), Ai([16753210, 16777215]), L(14, 30), .5, 2), v.won <= 0)) { wo(!0); return } mn(), X("sys").textContent = v.slice ? "Earth \xB7 " + (v.slN || "the open world") : v.name.split(",")[0] + " \xB7 ground hunt"; let g = Math.round(Ee(1 - x / 1500, 0, 1) * 100),
   m = Math.atan2(v.base.x - v.x, -(v.base.z - v.z)) - v.yaw,
   B = Math.atan2(Math.sin(m), Math.cos(m));
- X("ph").textContent = v.slice ? "Bring down the titan \xB7 " + Math.max(0, Math.round(v.base.hp / v.base.max * 100)) + "% \xB7 brood left " + v.objs.filter(R => R.kind === "aa" || R.kind === "tank" || R.kind === "flyer").length : v.found ? "Base in sight \xB7 bunker " + Math.max(0, Math.round(v.base.hp / v.base.max * 100)) + "%" : "Follow the red beam to the base \xB7 signal " + g + "%", X("leg").style.width = g + "%", X("boss").hidden = !v.found, v.found && (X("bossL").textContent = v.slice ? "The titan" : "Command bunker", X("bossB").style.width = Math.max(0, v.base.hp / v.base.max * 100) + "%"), X("atm").textContent = "Altitude " + Math.round(v.y - h) + " m", X("nvL").textContent = "F: missiles \xB7 unlimited", X("novaB").textContent !== "Missile" && (X("novaB").textContent = "Missile"), mM(v.x, v.z, v.yaw, !1), Zu(s) }
+ X("ph").textContent = v.slice ? "Bring down the titan \xB7 " + Math.max(0, Math.round(v.base.hp / v.base.max * 100)) + "% \xB7 brood left " + v.objs.filter(R => R.kind === "aa" || R.kind === "tank" || R.kind === "flyer").length : v.found ? "Base in sight \xB7 bunker " + Math.max(0, Math.round(v.base.hp / v.base.max * 100)) + "%" : "Follow the red beam to the base \xB7 signal " + g + "%", X("leg").style.width = g + "%", X("boss").hidden = !v.found, v.found && (X("bossL").textContent = v.slice ? "The titan" : "Command bunker", X("bossB").style.width = Math.max(0, v.base.hp / v.base.max * 100) + "%"), X("atm").textContent = "Altitude " + Math.round(v.y - h) + " m", X("nvL").textContent = "F: missiles \xB7 unlimited", X("novaB").textContent !== "Missile" && (X("novaB").textContent = "Missile"), v.city && svWildHud(), mM(v.x, v.z, v.yaw, !1), Zu(s) }
 
 function Yx(s) { aM(s); for (let e of sf)
   if (e.on) { e.t += s; let t = e.t / e.d;
@@ -7955,9 +7956,9 @@ function svTitanPose(s, e, t, i) { let n = b.M && b.M.k; if (!n || !b.on || v.cu
   c = s > 0 && b.px !== void 0 ? Math.hypot(b.x - b.px, b.z - b.pz) / s : 0;
  b.px = b.x, b.pz = b.z, (c > 200 || b.mode !== "walk") && (c = 0); let h = null;
  n.root.updateMatrixWorld(!0), o ? n.br = null : v.asT ? b.vol > 0 && (svBeamSet(svKMouth(n, new z), Le.aim, n.glow, v.city ? 3 : 1.15, s), h = { charge: 1, fire: !0 }) : (b.brGo && (b.brGo = 0, n.br = { t: 0, wind: 1.35, dur: 1.7 + b.stage * .3, side: re() < .5 ? -1 : 1, wide: r ? 26 : 62, track: r ? .5 : 1.1, range: 950, w: 1.5, hitR: r ? 3.2 : 5.5 }, svRoar(.9, .9)), h = svBreath(n, s, { x: e, y: t, z: i }, (l, u) => Math.max(ei(l, u), rt.WL), (l, u) => { if (!(u > 60)) return !1; for (let f of v.objs)
-    if (f.kind === "scenery" && f.hp > 0 && Math.abs(f.x - l.x) < f.r + 2 && Math.abs(f.z - l.z) < f.r + 2 && l.y < f.top && l.y > f.y - 2) { n.brK = (n.brK || 0) - 1; n.brK <= 0 && (n.brK = 7, ki(f, f.hp < 1e3 ? 999 : 0)); return !0 } { let f = v.city ? svCAt(l.x, l.y, l.z, 1) : -1; if (f >= 0) { n.brK = (n.brK || 0) - 1; n.brK <= 0 && (n.brK = 7, svCHurt(f, 999)); return !0 } } return !1 }, () => r ? Kc() : Ns(v.city ? 9 : 18))); let l = (b.roarT || 0) > .9 && !h || b.said && v.t < 4.4 || b.rise < 1 && b.rise > .55 && b.rise < .8;
+    if (f.kind === "scenery" && f.hp > 0 && Math.abs(f.x - l.x) < f.r + 2 && Math.abs(f.z - l.z) < f.r + 2 && l.y < f.top && l.y > f.y - 2) { n.brK = (n.brK || 0) - 1; n.brK <= 0 && (n.brK = 7, ki(f, f.hp < 1e3 ? 999 : 0)); return !0 } { let f = v.city ? svCAt(l.x, l.y, l.z, 1) : -1; if (f >= 0) { n.brK = (n.brK || 0) - 1; n.brK <= 0 && (n.brK = n.br.city ? 9 : 7, svCHurt(f, 999)); return !0 } } return !1 }, () => r ? Kc() : Ns(v.city ? 9 : 18))); let l = (b.roarT || 0) > .9 && !h || b.said && v.t < 4.4 || b.rise < 1 && b.rise > .55 && b.rise < .8;
  l && !n.rs && svRoar(1, .8), n.rs = l; let u = Ee((Math.atan2(t - (b.y + b.alt + 130), Math.max(40, A))) * -1, -.5, .7);
- svKPose(n, s, { speed: v.asT && b.bk ? -c : c, look: Math.abs(a) > 2.2 ? 0 : a, pitch: u, charge: h ? h.charge : 0, fire: h && h.fire, roar: l, swing: b.swing > 0 ? 1 - b.swing / .7 : 0, swDir: v.asT && v.city ? b.swD : a > 0 ? 1 : -1, tail: b.tail > 0 ? 1 - b.tail / .8 : 0, tailDir: b.tailDir, hurt: Math.max(0, b.hurtT || 0) / .4, flash: b.flash > 0, air: b.alt > 8, dead: o ? Math.min(1, o / 2.6) : 0, step: f => svStep({ x: b.x, y: Math.max(b.y, rt.WL), z: b.z }, b.yaw, A, f, 150) }) }
+ svKPose(n, s, { speed: v.asT && b.bk ? -c : c, look: Math.abs(a) > 2.2 ? 0 : a, pitch: u, charge: h ? h.charge : 0, fire: h && h.fire, roar: l, swing: b.swing > 0 ? 1 - b.swing / .7 : 0, swDir: v.city ? b.swD || 1 : a > 0 ? 1 : -1, tail: b.tail > 0 ? 1 - b.tail / .8 : 0, tailDir: b.tailDir, hurt: Math.max(0, b.hurtT || 0) / .4, flash: b.flash > 0, air: b.alt > 8, dead: o ? Math.min(1, o / 2.6) : 0, step: f => svStep({ x: b.x, y: Math.max(b.y, rt.WL), z: b.z }, b.yaw, A, f, 150) }) }
 
 /* ---------- a giant for every other world ---------- */
 var svKTints = { mars: [15245932, 16737832], venus: [15450212, 16761392], mercury: [11974326, 16754752], io: [15524432, 16757815], europa: [13161471, 8433919] };
@@ -8246,7 +8247,7 @@ function svCBuild(s) { let e = svCty.c[svCty.want],
   o.needsUpdate = !0, svCState.value && svCState.value.dispose(), svCState.value = o, e.dead = new Uint8Array(e.ng), e.hp = new Float32Array(e.ng), e.top.set(e.hi), e.fall = [], e.dirty = 0, e.razed = 0, e.nTall = 0; for (let r = 0; r < e.ng; r++) e.hi[r] - e.lo[r] > 40 && e.nTall++ } e.g ? yt.add(e.g) : svCMake(e); if (e.wt) e.wt.reset(); { let i = new ls(rt.HX * 2 + 14e3, rt.HZ * 2 + 14e3, 150, 150);
   i.rotateX(-Math.PI / 2); let n = new K(i, Ji.water);
   n.position.y = 0, n.frustumCulled = !1, yt.add(n); let o = new K(i, Ji.floor ||= new Fe({ color: 1195100 }));
-  o.position.y = -12.4, o.frustumCulled = !1, yt.add(o) } if (Ji.water.userData.gx) Ji.water.userData.gx = 0; svCty.ms = Date.now() - t }
+  o.position.y = -12.4, o.frustumCulled = !1, yt.add(o) } if (Ji.water.userData.gx) Ji.water.userData.gx = 0; svTreset(), svCty.ms = Date.now() - t }
 
 function svCMake(s) { let e = s.g = new de,
   t = 640,
@@ -9515,7 +9516,7 @@ function svCHitFx(s, e) { if (!b.on || !v.city || v.asT) return; let t = e > 3;
   n.z < 1 && (i.style.left = (n.x * .5 + .5) * 100 + "%", i.style.top = (.5 - n.y * .5) * 100 + "%", i.style.transform = "translate(-50%,-50%) scale(" + (t ? 1.7 : 1) + ")") } t ? (bn || (svHs = .075), svRumble(.9, .6, 220), M.shake = bn ? 0 : Math.max(M.shake, .35), Te(52, .8, "sawtooth", .12, 30)) : (svRumble(.1, .35, 60), (v.htT = (v.htT || 0) + 1) % 3 === 0 && Te(190 + re() * 60, .09, "square", .03, 90)) }
 
 /* ---------- the city titan: easy for now, staggers when hurt, and goes home when beaten ---------- */
-var svEasy = { hp: 130, stagger: 13, playerDamage: .45, regen: 5 };
+var svEasy = { hp: 300, stagger: 32, playerDamage: .45, regen: 5 };
 
 function svCNearSea(s, e) { let t = null,
   i = 1e9; for (let n = 40; n < 2600 && !t; n += 40)
@@ -9525,7 +9526,7 @@ function svCNearSea(s, e) { let t = null,
    h < i && (i = h, t = [a, A]) } return t || svC.key.sea }
 
 function svCRetreat() { if (b.ret) return; let s = svCNearSea(b.x, b.z);
- b.ret = { t: 0, x: s[0], z: s[1] }, b.E.hp = 1, b.mode = "walk", b.alt = 0, b.vol = 0, b.M.k.br = null, b.brGo = 0, b.hurtT = 1.4, vi.forEach(e => { e.on = !1, e.m.visible = !1 }), bn || (svHs = .22), svRoar(1, .62), svRumble(1, 1, 600), M.shake = bn ? 0 : .8, M.score += 1e4, M.kills++, M.inv = 9999; for (let e of [...b.fly]) e.hp > 0 && ki(e, 99);
+ b.ret = { t: 0, x: s[0], z: s[1] }, b.E.hp = 1, b.mode = "walk", b.vol = 0, b.brC = null, b.swing = 0, b.tail = 0, b.M.k.br = null, b.brGo = 0, b.hurtT = 1.4, vi.forEach(e => { e.on = !1, e.m.visible = !1 }), bn || (svHs = .22), svRoar(1, .62), svRumble(1, 1, 600), M.shake = bn ? 0 : .8, M.score += 1e4, M.kills++, M.inv = 9999; for (let e of [...b.fly]) e.hp > 0 && ki(e, 99);
  for (let e = 0; e < 5; e++) svFx("boom", b.x + L(-24, 24), b.y + L(50, 140), b.z + L(-24, 24), .9);
  xs.visible = !1, lt("The titan is beaten", "It has had enough. It is running for the ocean") }
 
@@ -9538,7 +9539,7 @@ function svCTitan(s, e, t, i) { if (!v.city || !b.on || v.asT) return !1; if (M.
    h = svWrap(Math.atan2(r, a) - b.yaw);
   b.yaw += Ee(h, -1, 1) * Math.min(1, s * 2.4) * (Math.abs(h) > .02 ? 1 : 0); let l = Math.abs(h) > 1.2 ? .25 : 1;
   b.x += r / A * c * l * s, b.z += a / A * c * l * s; if (n.bt = (n.bt || 0) - s, n.bt <= 0) { n.bt = .16; for (let u of svCNearObjs(b.x + r / A * 14, b.z + a / A * 14, 26, 2).slice(0, 3)) svCBreak(u.bd, Math.atan2(r, a) + L(-.9, .9)) } } let c = svCDepth(b.x, b.z);
- b.y += (c - b.y) * Math.min(1, s * 1.6), o.root.position.set(b.x, b.y, b.z), o.root.rotation.set(0, b.yaw, 0), Object.assign(b.E, { x: b.x, z: b.z, y: b.y, top: b.y + 160 }), svCWake(s, 1), n.t > 3 && A < 26 && (n.done = 1, svCutStart("dive")); return !0 }
+ b.y += (c - b.y) * Math.min(1, s * 1.6), b.alt = Math.max(0, b.alt - 210 * s), o.root.position.set(b.x, b.y + b.alt, b.z), o.root.rotation.set(0, b.yaw, 0), Object.assign(b.E, { x: b.x, z: b.z, y: b.y, top: b.y + 160 }), svCWake(s, 1), n.t > 3 && A < 26 && (n.done = 1, svCutStart("dive")); return !0 }
 
 /* how deep it wades: the bay comes up to its hips */
 function svCDepth(s, e) { let t = ei(s, e); return t > 0 ? t : t > -8 ? -6 : -34 }
@@ -9595,7 +9596,7 @@ function svCutStart(s) { let e = v.cut = { k: s, t: 0, x: b.x, z: b.z, yaw: b.ya
 
 function svCutEnd() { let s = v.cut,
   e = document.querySelector(".deck"); if (!s) return;
- v.cut = null, e && e.classList.remove("cut"), yt.remove(svSw.m), Cn.visible = !0, qe.up.set(0, 1, 0), M.shake = 0; if (s.k === "rise") { b.rise = 1, b.y = svCDepth(b.x, b.z), b.said = 1, v.t = .2, v.cy = void 0, v.py = void 0, v.introDone = 1, fe.visible = !M.fp, xs.visible = !0, M.inv = 3, svCStartPlane(), svCty.as ? hf() : lt(svC.id === "ny" ? "Save New York" : "Save San Francisco", "Shoot the titan. Hold fire on it, and press B or F for missiles") } else { s.boats.forEach(t => yt.remove(t.m)), M.inv = 0, wo(!0) } }
+ v.cut = null, e && e.classList.remove("cut"), yt.remove(svSw.m), Cn.visible = !0, qe.up.set(0, 1, 0), M.shake = 0; if (s.k === "rise") { b.rise = 1, b.y = svCDepth(b.x, b.z), b.said = 1, v.t = .2, v.cy = void 0, v.py = void 0, v.introDone = 1, fe.visible = !M.fp, xs.visible = !0, M.inv = 3, svCStartPlane(), svCty.as ? hf() : lt(svC.id === "ny" ? "Save New York" : "Save San Francisco", "It is after the city, not you. Shoot it before 80% is gone. B or F fires missiles") } else { s.boats.forEach(t => yt.remove(t.m)), M.inv = 0, wo(!0) } }
 
 function svCStartPlane() { svCStart(), qe.position.set(v.x - Math.sin(v.yaw) * 10.6, v.y + 2.9, v.z + Math.cos(v.yaw) * 10.6), qe.fov = 62, qe.updateProjectionMatrix() }
 var svCv = [new z, new z, new z];
@@ -9875,9 +9876,11 @@ function svTzone(s) { if (s.tz) return s.tz; let e = svTz[s.id], t = s.tz = { n:
 
 function svTkey(s, e) { return Math.floor(s / svTcell) + 200 + (Math.floor(e / svTcell) + 200) * 1e3 }
 
-function svTstart() { let s = svC, e = svTzone(s);
- e.c = new Map(e.c0), e.got = 0, e.cnt = 0; for (let t = 0; t < s.ng; t++) s.dead[t] && svTbroke(s, t);
- Object.assign(Le, { yo: 0, pi: -.3, bt: 0, sndT: 0, pq: 0, pT: 0, pHit: 0, pHold: !1, tl: 0, tp: 0, tDir: 1, tCd: 0, won: 0, hurtAt: -9, hp0: 600, camH: 245, kb: 0, go: 0, fq: 0, pct: 0, said: 0, w: null, end: new z }), b.swD = 1, b.bk = 0 }
+function svTreset() { let s = svC, e = svTzone(s);
+ e.c = new Map(e.c0), e.got = 0, e.cnt = 0; for (let t = 0; t < s.ng; t++) s.dead[t] && svTbroke(s, t) }
+
+function svTstart() { svTreset();
+ Object.assign(Le, { yo: 0, pi: -.3, bt: 0, sndT: 0, pq: 0, pT: 0, pHit: 0, pHold: !1, tl: 0, tp: 0, tDir: 1, tCd: 0, won: 0, hurtAt: -9, hp0: 600, camH: 245, kb: 0, go: 0, fq: 0, pct: 0, said: 0, w: null, end: new z }), b.swD = 1, b.bk = 0, b.brC = null, b.M.k.br = null }
 
 function svTbroke(s, e) { let t = s.tz; if (!t || !t.w[e]) return;
  t.got += t.w[e], t.cnt++; let i = svTkey((s.x0[e] + s.x1[e]) / 2, (s.z0[e] + s.z1[e]) / 2);
@@ -9886,8 +9889,8 @@ function svTbroke(s, e) { let t = s.tz; if (!t || !t.w[e]) return;
 function svTon() { return v.on && v.asT && !!v.city }
 function svTok() { return svTon() && !M.paused && !Le.dead && !Le.won && !v.cut }
 // Effects are rationed when a whole block comes down at once
-function svTq() { return !svTon() || Le.fq++ < 3 }
-function svTfew(s) { return !svTon() || s.fall.length < 45 || re() < 30 / s.fall.length }
+function svTq() { return !v.city || Le.fq++ < 3 }
+function svTfew(s) { return !v.city || s.fall.length < 45 || re() < 30 / s.fall.length }
 
 function svTpunch() { svTok() && b.mode === "walk" && Le.tl <= 0 && (Le.pq = Math.min(3, Le.pq + 2)) }
 
@@ -9970,8 +9973,8 @@ function svTstep(s) { v.t += s, Le.t += s, Le.fq = 0; let e = b.M, t = b.E, i = 
 function svTend(s) { let e = svC, t = e.tz, i = Math.floor(Math.min(1, t.got / t.tot) * 100);
  svCty.last = e.id, X("ovT").textContent = s ? e.name + " has fallen" : "The titan is beaten", X("ovP").textContent = (s ? "You destroyed " + i + "% of " + t.n + ": " + t.cnt.toLocaleString() + " buildings in " + svTclock(Le.time || Le.t) + ". " : "The planes and tanks stopped you with " + i + "% of " + t.n + " destroyed. ") + M.score.toLocaleString() + " points." }
 
-function svTmap(s, e, t) { if (!v.asT || !svC.tz) return; let i = svC.tz.p;
- s.strokeStyle = "#ffc24a", s.lineWidth = 2, s.beginPath(), i.forEach((n, o) => { let r = e(n[0], n[1]); o ? s.lineTo(r[0], r[1]) : s.moveTo(r[0], r[1]) }), s.closePath(), s.stroke(); if (Le.w) { let n = e(Le.w.x, Le.w.z);
+function svTmap(s, e, t) { if (!svC.tz) return; let i = svC.tz.p;
+ s.strokeStyle = "#ffc24a", s.lineWidth = 2, s.beginPath(), i.forEach((n, o) => { let r = e(n[0], n[1]); o ? s.lineTo(r[0], r[1]) : s.moveTo(r[0], r[1]) }), s.closePath(), s.stroke(); if (v.asT && Le.w) { let n = e(Le.w.x, Le.w.z);
   s.fillStyle = "#ffc24a", s.beginPath(), s.arc(Ee(n[0], 6, t - 6), Ee(n[1], 6, t - 6), 4, 0, 7), s.fill() } }
 
 function svTkeyd(s) { if (!svTok() || M.mode !== "hunt") return !1; let e = s.code; if (/^(Key[WASDEJ]|Arrow)/.test(e) || e === "Space") vt[e] = !0, dn.on = !1;
@@ -9983,6 +9986,54 @@ function svTkeyd(s) { if (!svTok() || M.mode !== "hunt") return !1; let e = s.co
  s.preventDefault(), s.stopImmediatePropagation(); return !0 }
 
 addEventListener("keyup", s => { s.code === "KeyF" && (Le.pHold = !1) }, !0);
+
+
+// ---- The titan's own mind in a city: wreck the place first, fight back only when shot, leap away when it is losing
+var svWild = {
+ calm: 6, // seconds it stays angry after your last hit
+ rest: [[13, 18], [10, 14], [7, 10]], // seconds between long jumps: healthy, hurt, nearly beaten
+ leap: [[520, 1050], [450, 900], [340, 760]], // how far it jumps
+ breath: [9, 13], punch: 2.3, tail: 12, walk: 26 };
+
+function svWildReset() { Object.assign(b, { mad: 0, madSaid: 0, jcd: 4.5, jhp: 0, cb: 9, pun: 1, punH: 0, tlc: 5, tlH: 0, gT: 0, gc: null, brC: null, lost: 0, warn: 0, evT: 2, leaps: 0, swD: 1 }) }
+
+// Being shot makes it turn on the player for a while
+function svWildHit() { b.mad > 0 || (b.atk = 2), b.mad = svWild.calm, b.madSaid || (b.madSaid = 1, lt("It has noticed you", "It only fights back while you are shooting it")) }
+
+// Strongest pick among what is still standing in the zone
+function svWildCell(s) { let e = svC.tz, t = null, i = 0; for (let [n, o] of e.c) { if (o < e.tot * 4e-4) continue; let r = (n % 1e3 - 200 + .5) * svTcell, a = (Math.floor(n / 1e3) - 200 + .5) * svTcell, A = Math.hypot(r - b.x, a - b.z), c = s(o, A, r, a);
+  c > i && (i = c, t = { x: r, z: a, d: A }) } return t }
+
+function svWildLeap(s, e, t) { let [i, n] = svWild.leap[t], o = Math.pow, r = svWildCell((c, h, l, u) => h < i || h > n ? 0 : o(c, .6) * (.4 + re()) * (t ? .3 + Math.min(1.6, Math.hypot(l - s, u - e) / 600) : 1)) || svWildCell((c, h) => h < 160 ? 0 : c / (h + 300)); if (!r) { b.jcd = 6; return }
+ let a = r.x + L(-50, 50), A = r.z + L(-50, 50); ei(a, A) < 1 && (a = r.x, A = r.z);
+ b.M.k.br = null, b.brC = null, b.brGo = 0, b.face = 0, b.swing = 0, b.tail = 0, b.punH = b.tlH = 0, b.jhp = b.E.hp, b.leaps++;
+ let c = Math.hypot(a - b.x, A - b.z);
+ Ku(a, A, Ee(c / 215, 1.9, 4.8), Ee(c * .3, 120, 300)), svFx("dust", b.x, Math.max(ei(b.x, b.z), 0) + 6, b.z, 26), svRoar(.8, t > 1 ? 1.15 : .9), lt(t > 1 ? "The titan is getting away" : "The titan leaps across the city", (svCWhere(a, A)[0] === svC.name ? "It is coming down across town" : "It is coming down in " + svCWhere(a, A)[0]) + ". Go after it") }
+
+function svWildStep(s, e, t, i, n, o) { let r = b.M.k, a = b.E.hp / b.E.max, A = a < .4 ? 2 : a < .7 ? 1 : 0;
+ b.mad = Math.max(0, b.mad - s), b.smT = 9, r.br && !r.br.city || b.brGo || (b.face = 0), r.br && r.br.city || (b.brC = null);
+ if (b.mode === "jump") { let u = b.jump; u.t += s; let f = Math.min(1, u.t / u.dur);
+  b.x = qt(u.x0, u.x1, f), b.z = qt(u.z0, u.z1, f), b.alt = 4 * u.h * f * (1 - f), b.wy = Math.atan2(u.x1 - u.x0, u.z1 - u.z0), f >= 1 && (b.mode = "walk", b.alt = 0, Ju(n, o && b.mad > 0), svTcrush(b.x, b.z, 46), b.jcd = L(...svWild.rest[A]), b.cb = L(1, 2), b.gT = 0, b.pun = .6); return }
+ if (b.rise < 1 || b.lost || b.stun > 0) return;
+ if (b.jcd -= s, b.cb -= s, b.pun -= s, b.tlc -= s, b.gT -= s, b.evT -= s, A && b.evT <= 0) for (let u of is) if (u.mis && u.t > u.ign && Math.hypot(u.m.position.x - b.x, u.m.position.z - b.z) < 230) { b.evT = A > 1 ? 3 : 5; if (re() < (A > 1 ? .5 : .3) && b.jcd < svWild.rest[A][0] - 3) { svWildLeap(e, i, A); return } break }
+ if (A > 1 && b.jcd < 5 && b.jhp - b.E.hp > 34) b.jcd = 0;
+ if (b.jcd <= 0 && (!r.br || A > 1)) { svWildLeap(e, i, A); return }
+ if (b.punH > 0 && (b.punH -= s, b.punH <= 0)) { let u = svTcrush(b.x + Math.sin(b.yaw) * 58, b.z + Math.cos(b.yaw) * 58, 34); u && (Te(62, .6, "sawtooth", Ee(.13 * (1 - n / 900), .01, .12), 28), n < 420 && (M.shake = bn ? 0 : Math.max(M.shake, .3))) }
+ if (b.tlH > 0 && (b.tlH -= s, b.tlH <= 0)) svTcrush(b.x, b.z, 128, u => Math.abs(svWrap(Math.atan2((svC.x0[u] + svC.x1[u]) / 2 - b.x, (svC.z0[u] + svC.z1[u]) / 2 - b.z) - b.yaw)) > 1.35);
+ if (r.br) { b.brC && (b.wy = Math.atan2(b.brC.x - b.x, b.brC.z - b.z)); return }
+ if (b.brGo || b.face > 0) return;
+ if (b.gT <= 0 && (b.gT = 1.2, b.gc = svWildCell((u, f) => u / (f + 170))), b.cb <= 0) { let u = svWildCell((f, d) => d < 150 || d > 620 ? 0 : f * (.5 + re()) / (d + 200)); if (b.cb = L(...svWild.breath), u) { b.brC = { x: u.x, y: Math.max(ei(u.x, u.z), 0) + 34, z: u.z }, b.wy = Math.atan2(u.x - b.x, u.z - b.z), r.br = { t: 0, wind: 1.1, dur: 2.1, side: re() < .5 ? -1 : 1, wide: 130, track: 0, range: 900, w: 1.9, hitR: -1, city: 1 }, svRoar(.7, .95); return } }
+ let c = svC, h = 0, l = 0; if (b.pun <= 0) svCNear(c, b.x + Math.sin(b.yaw) * 58, b.z + Math.cos(b.yaw) * 58, 44, u => { !c.dead[u] && c.top[u] - c.lo[u] > 5 && h++ }), b.pun = h ? svWild.punch : .3, h && (b.swing = .7, b.punH = .3, b.swD = -b.swD);
+ if (b.tlc <= 0) svCNear(c, b.x, b.z, 128, u => { c.dead[u] || l++ }), b.tlc = l > 12 ? svWild.tail : 1.5, l > 12 && (b.tail = .8, b.tailDir = re() < .5 ? 1 : -1, b.tlH = .4, Te(90, .5, "sawtooth", .05, 40));
+ if (b.gc) { let u = b.gc.x - b.x, f = b.gc.z - b.z, d = Math.hypot(u, f) || 1, x = (ei(b.x, b.z) < 0 ? 58 : svWild.walk) * (b.swing > 0 ? .35 : 1); b.wy = Math.atan2(u, f), d > 34 ? (b.x += Math.sin(b.yaw) * x * s, b.z += Math.cos(b.yaw) * x * s) : b.gT = 0 } }
+
+// If it brings down 80% of the zone, the city is lost
+function svWildLost(s) { let e = svC.tz; if (!e || b.ret || v.cut || v.asT) return; if (!b.lost) { let n = [.4, .6, .72][b.warn]; e.got / e.tot >= n && (b.warn++, lt(Math.round(n * 100) + "% of the city is gone", n > .7 ? "Stop it now. At 80% it is over" : "Hit it to slow it down")); e.got / e.tot >= svTgoal && (b.lost = .001, b.M.k.br = null, b.brC = null, b.roarT = 3, M.inv = 99, svRoar(1, .75), lt(svC.name + " has fallen", "There is nothing left to save")); return }
+ if (b.lost += s, b.lost < 4.5) return; let t = svC, i = b.E.hp / b.E.max;
+ wo(!1), M.mode = "over", fe.visible = !1, X("ovT").textContent = t.name + " has fallen", X("ovP").textContent = "The titan destroyed 80% of " + e.n + " before you could stop it. It had " + Math.max(1, Math.round(i * 100)) + "% of its strength left. " + M.score.toLocaleString() + " points.", X("overlay").hidden = !1, mn() }
+
+function svWildHud() { let s = svC.tz, e = s.got / s.tot;
+ X("ph").textContent = "Titan " + Math.max(0, Math.round(b.E.hp / b.E.max * 100)) + "% \xB7 City lost " + Math.floor(e * 100) + "%, falls at 80%", X("leg").style.width = Math.min(100, e / svTgoal * 100) + "%" }
 
 /* ===== Graphics upgrade: physically styled sky, volumetric clouds, water and lava surfaces, contact shadows, sun rays, colour grading =====
    Self-contained. It wraps svSky and svLight, swaps svDome's material, adds one pass before bloom and keeps Je.environment set. */
@@ -10294,7 +10345,7 @@ X("banner").classList.remove("on");
 mn();
 requestAnimationFrame(ep);
 gG();
-window.__g = { svTex, get C() { return svC }, CT: svCty, svCBreak, svCAt, svCNearObjs, svCHurt, svCPush, svFx: (...s) => svFx(...s), get svK() { return { B: svB, R: svR, k: svKOne } }, PAD: dn, TP: Le, tPunch: svTpunch, tTail: svTtail, tView: svTview, titanPlay: hf, titanJump: Ep, titanBigSlam: bM, hDown: Wu, titanLeap: Ku, huntBomb: TM, footStop: Pc, TI: b, demoTower: CM, gx, gxPost, svQ, svCull, svSF, svNY, svLight, RR: Rr, comp: Za, cutStart: svCutStart, cutEnd: svCutEnd, puff: svPuff, get pt() { return svPt }, play: svPlay, home: svHome, get b() { return b }, fix: s => { for (let e = 0; e < s; e++) SM(svTime(1 / 60)) }, dome: svDome, sun: Jc, SL: rt, PT: ns, ll: _n, coast: qc, regionAt: mp, BEND: ka, hBombs: is, sliceXZ: Wt, hhE: ei, landE: gn, hLand: lf, rvx: Eo, rvy: Fu, T: Kt, tourStart: xp, tourNext: Vu, tourEnd: ff, ebolts: vi, camera: qe, lasers: Ti, aim: Ms, hRet: Cn, structMesh: Yc, cityOf: ko, huntBuild: DM, st: M, enemies: ui, start: Xa, kill: Oi, next: ja, nova: Zc, ship: fe, spawn: Ei, step: s => { for (let e = 0; e < s; e++) SM(1 / 30) }, hFootHit: Kc, SYSTEMS: Di, showExplorer: cf, hpBar: Gr, bars: bc, footHit: Vg, runner: _e, F: ge, footJump: gp, hurt: Ns, H: v, huntStart: qa, hHit: ki, hh: It, enter: Wc, setPlanet: br, mother: $i, drop: zu, bombs: Ya, pickups: js, skip: () => { M.pt = 999 }, SYSTEMS: Di };
+window.__g = { svTex, get C() { return svC }, CT: svCty, svCBreak, svCAt, svCNearObjs, svCHurt, svCPush, svFx: (...s) => svFx(...s), get svK() { return { B: svB, R: svR, k: svKOne } }, PAD: dn, TP: Le, tPunch: svTpunch, tTail: svTtail, tView: svTview, titanPlay: hf, titanJump: Ep, titanBigSlam: bM, hDown: Wu, titanLeap: Ku, huntBomb: TM, footStop: Pc, TI: b, demoTower: CM, gx, gxPost, svQ, svCull, svSF, svNY, svLight, RR: Rr, comp: Za, cutStart: svCutStart, cutEnd: svCutEnd, puff: svPuff, get pt() { return svPt }, play: svPlay, home: svHome, get b() { return b }, WILD: svWild, wildLeap: svWildLeap, fix: s => { for (let e = 0; e < s; e++) SM(svTime(1 / 60)) }, dome: svDome, sun: Jc, SL: rt, PT: ns, ll: _n, coast: qc, regionAt: mp, BEND: ka, hBombs: is, sliceXZ: Wt, hhE: ei, landE: gn, hLand: lf, rvx: Eo, rvy: Fu, T: Kt, tourStart: xp, tourNext: Vu, tourEnd: ff, ebolts: vi, camera: qe, lasers: Ti, aim: Ms, hRet: Cn, structMesh: Yc, cityOf: ko, huntBuild: DM, st: M, enemies: ui, start: Xa, kill: Oi, next: ja, nova: Zc, ship: fe, spawn: Ei, step: s => { for (let e = 0; e < s; e++) SM(1 / 30) }, hFootHit: Kc, SYSTEMS: Di, showExplorer: cf, hpBar: Gr, bars: bc, footHit: Vg, runner: _e, F: ge, footJump: gp, hurt: Ns, H: v, huntStart: qa, hHit: ki, hh: It, enter: Wc, setPlanet: br, mother: $i, drop: zu, bombs: Ya, pickups: js, skip: () => { M.pt = 999 }, SYSTEMS: Di };
 })();
 /*! Bundled license information:
 
