@@ -57,9 +57,9 @@ h1,h2,.badge{font-family:"Chakra Petch",sans-serif}h1,h2{margin:0;line-height:1.
 @media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.badge{justify-self:start}.stats{grid-column:1/-1;justify-content:space-between}.stats div{text-align:left}}
 </style>
 <header class="wrap head">
-  <div class="badge">EXPLORER<small>TITANS OF THE EARTH · PICK A WORLD</small></div>
-  <div><h1>CHOOSE WHERE TO FIGHT</h1><p>select any world on the map · then pick air or ground</p>
-  <div class="jr"><button type="button" class="launch" id="journey">Start the journey from Earth</button><button type="button" class="launch gnd" id="journeyG">Ground battle demo on Earth</button><button type="button" class="launch gnd" id="tourAll">Tour every level · 20 s each</button></div>
+  <div class="badge">EXPLORER<small>TITANS OF THE EARTH · STAR MAP</small></div>
+  <div><h1>THE STAR MAP</h1><p>look around any world · New York and San Francisco on Earth are ready to play</p>
+  <div class="jr"><button type="button" class="launch" id="journey">Play New York</button><button type="button" class="launch gnd" id="journeyG">Play San Francisco</button><button type="button" class="launch gnd" id="tourAll">Back to title</button></div>
   <div class="sw" role="group" aria-label="Console style"><button type="button" data-side-btn="outpost" aria-pressed="false">Outpost console</button><button type="button" data-side-btn="command" aria-pressed="false">Command console</button><button type="button" data-side-btn="real" aria-pressed="false">Realistic</button><button type="button" data-side-btn="lumen" aria-pressed="false">Lumen</button></div></div>
   <div class="stats"><div><span>OBJECTS</span><b id="sNotes" style="color:var(--vio)">0</b></div><div><span>LINKS</span><b id="sLinks" style="color:var(--pnk)">0</b></div><div><span>AREAS</span><b style="color:var(--tea)">4</b></div><div><span>FARTHEST</span><b style="color:var(--amb);white-space:nowrap">53M ly</b></div></div>
 </header>
@@ -149,6 +149,8 @@ i{width:8px;height:8px;flex:none}
 <style>section.wrap ~ section.wrap{display:none}.deck{height:calc(100vh - 215px);min-height:360px}.launch{border:0;font:inherit;font-weight:600;cursor:pointer;width:100%}.row{grid-template-columns:1fr!important}.row .pri{white-space:normal;padding:6px 12px;line-height:1.25}
 #tip{position:absolute;z-index:4;pointer-events:none;background:rgba(0,0,0,.8);border:1px solid var(--pnk);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:13px;white-space:nowrap}#tip[hidden]{display:none}
 .launch.gnd{background:transparent;border:1px solid var(--pnk);color:var(--pnk)}.jr{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.jr .launch{width:auto;margin-top:0}.head{padding-block:10px 8px}@media(max-width:760px){.deck{height:auto}}</style>
+<!-- Set EARTH_ONLY to false (and svEarthOnly in the game source) to bring the other worlds back. -->
+<script>window.EARTH_ONLY=true</script><style>#tour{display:none!important}</style>
 <script src="explorer.bundle.js"></script>
 </body>
 </html>

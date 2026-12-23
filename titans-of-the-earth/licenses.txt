@@ -1,9 +1,7 @@
-Titans of the Earth uses the open-source work below. Thank you to everyone who made it.
-Models, textures and maps are credited at https://roberthendry.com/titans-of-the-earth.html#thanks
+Titans of the Earth: open source code and data used in the game
 
-======================================================================
-three
-======================================================================
+======== three.js ========
+https://threejs.org
 
 The MIT License
 
@@ -27,9 +25,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-======================================================================
-cannon_es
-======================================================================
+
+======== cannon-es ========
+https://github.com/pmndrs/cannon-es
 
 /*
  * Copyright (c) 2015 cannon.js Authors
@@ -54,9 +52,129 @@ cannon_es
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+
+======== three.quarks and quarks.core ========
+https://github.com/Alchemist0823/three.quarks
+
+MIT License
+
+Copyright (c) 2019 Forrest Sun
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+======== threejs-game-skills ========
+https://github.com/majidmanzarpour/threejs-game-skills
+
+MIT License
+
+Copyright (c) 2026 Majid Manzarpour
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+======== glTF Transform (build tool) ========
+https://gltf-transform.dev
+
+The MIT License (MIT)
+
+Copyright (c) 2024 Don McCurdy
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+======== sf-3d (San Francisco map data) ========
+
+
+The San Francisco License (SF License)
+
+Copyright (c) San Francisco License Contributors 2026
+
+Permission is granted, free of charge, to any person or organization
+obtaining a copy of this software and associated documentation files
+(the "Software"), to use, copy, modify, merge, publish, distribute,
+sublicense, and/or sell copies of the Software, and to permit others
+to whom the Software is furnished to do the same.
+
+The only requirement is that this license notice and copyright notice
+shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+======== New York map data ========
+Buildings, streets, water and parks: (c) OpenStreetMap contributors and Overture Maps Foundation,
+under the Open Database License 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+https://www.openstreetmap.org/copyright   https://docs.overturemaps.org/attribution/
+The derived map database used by the game is maps/ny.json with maps/ny-map.webp, offered under the same licence.
+Ground heights: Mapzen Terrain Tiles on AWS, https://registry.opendata.aws/terrain-tiles/, using United States
+3DEP (formerly NED) data courtesy of the U.S. Geological Survey.
+
+======== Textures, photos and models ========
+Poly Haven (CC0) https://polyhaven.com   Kenney (CC0) https://kenney.nl   RobotExpressive by Tomas Laulhe / Quaternius (CC0)
+Planet maps: NASA 3D Resources. NASA does not endorse this game.
+
 ======================================================================
+Libraries inside the star map and earlier versions
+======================================================================
+
+----------------------------------------------------------------------
 dgreenheck_ez_tree
-======================================================================
+----------------------------------------------------------------------
 
 MIT License
 
@@ -80,9 +198,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 webgl-noise
-======================================================================
+----------------------------------------------------------------------
 
 Copyright (C) 2011 by Ashima Arts (Simplex noise)
 Copyright (C) 2011-2016 by Stefan Gustavson (Classic noise and others)
@@ -105,9 +223,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 3d_force_graph
-======================================================================
+----------------------------------------------------------------------
 
 MIT License
 
@@ -131,9 +249,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 babel_runtime
-======================================================================
+----------------------------------------------------------------------
 
 MIT License
 
@@ -158,9 +276,9 @@ LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 tweenjs_tween_js
-======================================================================
+----------------------------------------------------------------------
 
 The MIT License
 
@@ -186,9 +304,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 accessor_fn
-======================================================================
+----------------------------------------------------------------------
 
 MIT License
 
@@ -212,9 +330,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 d3_array
-======================================================================
+----------------------------------------------------------------------
 
 Copyright 2010-2026 Mike Bostock
 
@@ -230,9 +348,9 @@ OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 d3_binarytree
-======================================================================
+----------------------------------------------------------------------
 
 MIT License
 
@@ -256,9 +374,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 d3_color
-======================================================================
+----------------------------------------------------------------------
 
 Copyright 2010-2026 Mike Bostock
 
@@ -274,9 +392,9 @@ OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 d3_dispatch
-======================================================================
+----------------------------------------------------------------------
 
 Copyright 2010-2026 Mike Bostock
 
@@ -292,9 +410,9 @@ OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 d3_force_3d
-======================================================================
+----------------------------------------------------------------------
 
 MIT License
 
@@ -318,9 +436,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 d3_format
-======================================================================
+----------------------------------------------------------------------
 
 Copyright 2010-2026 Mike Bostock
 
@@ -336,9 +454,9 @@ OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 d3_interpolate
-======================================================================
+----------------------------------------------------------------------
 
 Copyright 2010-2026 Mike Bostock
 
@@ -354,9 +472,9 @@ OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 d3_octree
-======================================================================
+----------------------------------------------------------------------
 
 MIT License
 
@@ -380,9 +498,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 d3_quadtree
-======================================================================
+----------------------------------------------------------------------
 
 Copyright 2010-2026 Mike Bostock
 
@@ -398,9 +516,9 @@ OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 d3_scale
-======================================================================
+----------------------------------------------------------------------
 
 Copyright 2010-2026 Mike Bostock
 
@@ -416,9 +534,9 @@ OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 d3_scale_chromatic
-======================================================================
+----------------------------------------------------------------------
 
 Copyright 2010-2026 Mike Bostock
 
@@ -449,9 +567,9 @@ under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
 CONDITIONS OF ANY KIND, either express or implied. See the License for the
 specific language governing permissions and limitations under the License.
 
-======================================================================
+----------------------------------------------------------------------
 d3_selection
-======================================================================
+----------------------------------------------------------------------
 
 Copyright 2010-2026 Mike Bostock
 
@@ -467,9 +585,9 @@ OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 d3_time
-======================================================================
+----------------------------------------------------------------------
 
 Copyright 2010-2026 Mike Bostock
 
@@ -485,9 +603,9 @@ OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 d3_time_format
-======================================================================
+----------------------------------------------------------------------
 
 Copyright 2010-2026 Mike Bostock
 
@@ -503,9 +621,9 @@ OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 d3_timer
-======================================================================
+----------------------------------------------------------------------
 
 Copyright 2010-2026 Mike Bostock
 
@@ -521,9 +639,9 @@ OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 data_bind_mapper
-======================================================================
+----------------------------------------------------------------------
 
 MIT License
 
@@ -547,9 +665,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 dompurify
-======================================================================
+----------------------------------------------------------------------
 
 Apache License
                            Version 2.0, January 2004
@@ -753,9 +871,9 @@ Apache License
    See the License for the specific language governing permissions and
    limitations under the License.
 
-======================================================================
+----------------------------------------------------------------------
 float_tooltip
-======================================================================
+----------------------------------------------------------------------
 
 MIT License
 
@@ -779,9 +897,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 index_array_by
-======================================================================
+----------------------------------------------------------------------
 
 MIT License
 
@@ -805,9 +923,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 internmap
-======================================================================
+----------------------------------------------------------------------
 
 Copyright 2021 Mike Bostock
 
@@ -823,9 +941,9 @@ OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 kapsule
-======================================================================
+----------------------------------------------------------------------
 
 MIT License
 
@@ -849,9 +967,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 lodash_es
-======================================================================
+----------------------------------------------------------------------
 
 Copyright OpenJS Foundation and other contributors <https://openjsf.org/>
 
@@ -901,9 +1019,9 @@ maintained libraries used by this software which have their own
 licenses; we recommend you read them, as their terms may differ from the
 terms above.
 
-======================================================================
+----------------------------------------------------------------------
 ngraph_events
-======================================================================
+----------------------------------------------------------------------
 
 Copyright (c) 2013-2025 Andrei Kashcha
 All rights reserved.
@@ -933,9 +1051,9 @@ ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-======================================================================
+----------------------------------------------------------------------
 ngraph_forcelayout
-======================================================================
+----------------------------------------------------------------------
 
 MIT License
 
@@ -959,9 +1077,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 ngraph_graph
-======================================================================
+----------------------------------------------------------------------
 
 Copyright (c) 2013 - 2026, Andrei Kashcha
 All rights reserved.
@@ -991,9 +1109,9 @@ ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-======================================================================
+----------------------------------------------------------------------
 ngraph_merge
-======================================================================
+----------------------------------------------------------------------
 
 The MIT License (MIT)
 
@@ -1017,9 +1135,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 ngraph_random
-======================================================================
+----------------------------------------------------------------------
 
 Copyright (c) 2013-2025, Andrei Kashcha
 All rights reserved.
@@ -1049,9 +1167,9 @@ ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-======================================================================
+----------------------------------------------------------------------
 polished
-======================================================================
+----------------------------------------------------------------------
 
 MIT License
 
@@ -1075,9 +1193,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 preact
-======================================================================
+----------------------------------------------------------------------
 
 The MIT License (MIT)
 
@@ -1101,9 +1219,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 three_forcegraph
-======================================================================
+----------------------------------------------------------------------
 
 MIT License
 
@@ -1127,9 +1245,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 three_render_objects
-======================================================================
+----------------------------------------------------------------------
 
 MIT License
 
@@ -1153,9 +1271,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 three_spritetext
-======================================================================
+----------------------------------------------------------------------
 
 MIT License
 
@@ -1179,9 +1297,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-======================================================================
+----------------------------------------------------------------------
 tinycolor2
-======================================================================
+----------------------------------------------------------------------
 
 Copyright (c), Brian Grinstead, http://briangrinstead.com
 
