@@ -370,11 +370,11 @@ header.site .logo .rev{display:inline-block;transform:translateX(-3px) scaleX(-1
 /* scroll thread */
 main{position:relative;isolation:isolate}
 .thread{position:absolute;left:0;top:0;width:100%;z-index:-1;pointer-events:none;overflow:visible}
-.th-line{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:7 9;opacity:.75}
-.th-head{fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.th-line{fill:none;stroke:var(--blue);stroke-width:1.25;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:5 5;vector-effect:non-scaling-stroke;shape-rendering:geometricPrecision;opacity:.9}
+.th-head{fill:none;stroke:var(--blue);stroke-width:1.4;stroke-linecap:butt;stroke-linejoin:miter;vector-effect:non-scaling-stroke}
 .th-halo{fill:var(--bg,#fbfbfb);opacity:.9}
 #thTip{transition:opacity .3s}
-.th-note{font-family:'Caveat',cursive;font-weight:700;font-size:23px;fill:var(--blue);opacity:0;transform:rotate(var(--r)) translateY(6px);transition:opacity .5s ease,transform .6s cubic-bezier(.16,1,.3,1);transform-box:fill-box;transform-origin:center}
+.th-note{font-family:var(--util,'Atkinson Hyperlegible',Arial,sans-serif);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;fill:var(--blue);opacity:0;transform:rotate(var(--r)) translateY(6px);transition:opacity .5s ease,transform .6s cubic-bezier(.16,1,.3,1);transform-box:fill-box;transform-origin:center}
 .th-note.mag{fill:var(--mag,#b53f8e)}
 .th-note.on{opacity:.95;transform:rotate(var(--r))}
 @media(max-width:700px){.th-note{display:none}.th-line{opacity:.45}}
@@ -747,7 +747,7 @@ if(i.value.trim().toLowerCase()==='hireme'){window.RH_UNLOCK();}else{(function()
 <defs><mask id="thMask" maskUnits="userSpaceOnUse"><path id="thReveal" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/></mask></defs>
 <path id="thPath" class="th-line" mask="url(#thMask)"/>
 <g id="thNotes"></g>
-<g id="thTip"><circle r="9" class="th-halo"/><path d="M-7 -6 L3 0 L-7 6" class="th-head"/></g>
+<g id="thTip"><circle r="7" class="th-halo"/><path d="M-5 -4.5 L1.5 0 L-5 4.5" class="th-head"/></g>
 </svg>
 <section class="hero wrap" data-phase="Strategy" style="--pc:var(--ink)">
 <p class="kicker rv">Case study · Salesforce · Conversational Design</p>
@@ -916,10 +916,10 @@ function build(){
     const s=secs[i],t=top(s),b=bot(s),nx=side?xL:xR,px=side?xR:xL;
     const cy=t+(mobile?20:46),cx=(xL+xR)/2+(i%2?-1:1)*W*.06;
     const enterRight=(i===1&&jw&&!mobile); // the hero tail already arrives on the right: stay in the gutter
-    if(enterRight){}else if(!mobile&&i%4===2&&!DELIGHT[s.id]) loop(pts,cx,cy,46,side?-1:1); else pts.push([cx,cy+(i%2?10:-6)]);
+    if(enterRight){}else pts.push([cx,cy]);
     const ch=s.previousElementSibling&&s.previousElementSibling.classList.contains('chapter')?(s.previousElementSibling.dataset.note||s.previousElementSibling.dataset.phase):'';
     anchors.push({x:enterRight?xR-110:cx,y:cy,id:ch?('ph:'+ch):(NOTES[s.id]?s.id:(s.classList.contains('how')?'how':(s.querySelector('.berg')?'what-i-do':''))),pi:pts.length-1});
-    const wig=(i%3-1)*14;
+    const wig=0;
     pts.push([nx+wig,t+(b-t)*.35]);
     pts.push([nx-wig*.6,Math.max(t+(b-t)*.8,b-60)]);
     side^=1;
@@ -936,7 +936,7 @@ function build(){
     const n=NOTES[a.id];if(!n)continue;
     const tx=document.createElementNS(NS,'text');tx.textContent=n[0];tx.setAttribute('class','th-note'+(n[1]?' mag':''));
     tx.setAttribute('x',a.x+(a.x<W/2?90:-90));tx.setAttribute('y',a.y-(DELIGHT[a.id]?54:22));tx.setAttribute('text-anchor','middle');
-    tx.style.setProperty('--r',(a.x<W/2?-3:2.5)+'deg');
+    tx.style.setProperty('--r','0deg');
     notesG.appendChild(tx);
     // the note shows once the line reaches its crossing
     notes.push({el:tx,at:lenAtY(a.y-10)});

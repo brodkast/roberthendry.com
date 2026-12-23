@@ -178,6 +178,19 @@ const FIG = {
       const k = Math.min(10, Math.floor(s)), f = ease(s - k), a = cen(k), b = cen(k + 1), x = lerp(a[0], b[0], f), y = lerp(a[1], b[1], f), z = 6.5 + 5 * Math.sin(Math.PI * f);
       p.push(cyl(x, y, 1.6, z, z + 11), cyl(x, y, 4.5, z + 11, z + 16, { hi: 1 }));
       return p; } },
+  'aiva-nav': { label: 'Isometric line drawing of generative UI: a chat bubble beside an empty canvas. Interface cards drop into the canvas one at a time and lock into a screen. On hover, the cards burst back out.',
+    cap: 'A blank canvas. The interface is drawn when you ask for it.',
+    introDur: 2.4, delay: 1.2, noSweep: true,
+    build(t, u, e = 1) { const p = [box(-4, -4, 120, 74, -5, 0, { r: 11 })];
+      p.push(box(4, 24, 34, 46, 0, 12, { r: 5 }), box(8, 46, 14, 51, 0, 5, { r: 1.5 }),
+        line([[9, 31, 12.1], [29, 31, 12.1]]), line([[9, 38, 12.1], [23, 38, 12.1]]));
+      p.push(line([[34, 35, 6], [46, 35, 0.2]], 'dash'), line([[48, 4, 0.1], [116, 4, 0.1], [116, 68, 0.1], [48, 68, 0.1], [48, 4, 0.1]], 'dash'));
+      const S = [[50, 6, 114, 14], [50, 18, 80, 42], [84, 18, 114, 42], [50, 46, 114, 66]], s = clamp(e, 0, 1) * (S.length + 0.4), x = ease(clamp(t, 0, 1));
+      S.forEach(([x0, y0, x1, y1], i) => { const f = clamp(s - i * 1.1, 0, 1), cx = (x0 + x1) / 2 - 82, cy = (y0 + y1) / 2 - 36, k = 0.55 + 0.25 * (i % 2);
+        const z = 34 * (1 - ease(f)) + x * (26 + i * 7), dx = cx * k * x, dy = cy * k * x + (i % 2 ? 6 : -6) * x;
+        const q = box(x0 + dx, y0 + dy, x1 + dx, y1 + dy, z, z + 3, { r: 2.5, hi: i === S.length - 1 });
+        q.op = f > 0 ? Math.min(1, f * 3) : 0; p.push(q); });
+      return p; } },
   misdoc: { label: 'Four old terminals at the back, each wired into one report with a bar chart in front.',
     cap: 'Four green screens in, one report out.',
     build(t) { const hs = [8, 14, 10, 20, 12, 24], g = 0.35 + 0.65 * ease(t), p = [];
@@ -274,22 +287,23 @@ function mount(stage, fig, intro, pose) {
   }
   if (pose) { draw(pose[0], pose[1] ?? uRest); return bag.dispose; }
   const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, ID = intro && fig.introDur && !RM ? fig.introDur : 0;
-  const ts = spring(ID ? 1 : 0), us = spring(ID ? 0.85 : uRest); let inside = false, played = !intro;
-  let reps = ID ? 1 : 0; /* intro figures replay once, 2 s after the first run settles */
+  const NS = !!fig.noSweep, ts = spring(ID && !NS ? 1 : 0), us = spring(ID && !NS ? 0.85 : uRest); let inside = false, played = !intro;
+  let reps = ID && !NS ? 1 : 0; /* intro figures replay once, 2 s after the first run settles */
   const SW = 2.4, sweep = (c) => 0.12 + 0.83 * ease(clamp(c / SW, 0, 1)); /* after load, the hover pose plays on its own: a pointer-like pass from left to right */
-  if (ID) clock = -0.5; /* start half a second after the page is ready */
+  if (ID) clock = -(fig.delay ?? 0.5); /* start half a second after the page is ready */
   const loop = register(stage, (dt) => {
     clock += dt;
     if (inside) reps = 0;
     if (reps && played && clock - ID > SW + 2) { reps--; clock = 0; played = false; }
     const e = ID ? clamp(clock / ID, 0, 1) : 1, c2 = ID ? clock - ID : clock - 0.5;
-    if (!inside) { const on = !played && c2 < SW && (ID || c2 > 0); ts.t = on ? 1 : 0; us.t = on ? (c2 > 0 ? sweep(c2) : 0.12) : uRest; if (c2 >= SW) played = true; }
+    if (NS && !inside) { ts.t = 0; us.t = uRest; if (e >= 1) played = true; }
+    else if (!inside) { const on = !played && c2 < SW && (ID || c2 > 0); ts.t = on ? 1 : 0; us.t = on ? (c2 > 0 ? sweep(c2) : 0.12) : uRest; if (c2 >= SW) played = true; }
     const a = stepS(ts, dt), b = stepS(us, dt); draw(clamp(ts.x, 0, 1), clamp(us.x, 0, 1), e);
     return a || b || !played || e < 1 || reps > 0 || (fig.spin && !RM0 && !(fig.stopAt && clock > fig.stopAt));
   });
   bag.add(loop.unregister);
   bag.add(pointer(stage, { move([x]) { inside = true; played = true; ts.t = 1; us.t = clamp((x - 60) / 280, 0, 1); loop.wake(); }, leave() { inside = false; loop.wake(); } }));
-  draw(ID ? 1 : 0, ID ? 0.85 : uRest, ID ? 0 : 1); loop.wake();
+  draw(ID && !NS ? 1 : 0, ID && !NS ? 0.85 : uRest, ID ? 0 : 1); loop.wake();
   return bag.dispose;
 }
 

@@ -90,7 +90,7 @@
         var el=document.elementFromPoint(x,y);tag=null;desc=null;if(!el)return;
         var ANIM='[data-anim-desc],[data-hl],[data-iso],.legacy-show,.rdsplane,.evfig,.vframe,canvas,video';var t=el.closest(ANIM);
         if(!t){var cs=el.querySelectorAll(ANIM);for(var q=0;q<cs.length&&q<200;q++){var rb=cs[q].getBoundingClientRect();if(rb.width&&x>=rb.left&&x<=rb.right&&y>=rb.top&&y<=rb.bottom){t=cs[q];break}}}
-        if(t){desc=t.getAttribute('data-anim-desc')||(t.hasAttribute('data-hl')?HL[t.getAttribute('data-hl')]||'Line drawing, animated':
+        if(t){desc=t.getAttribute('data-anim-desc')||((t.hasAttribute('data-hl')||t.hasAttribute('data-iso'))&&t.getAttribute('aria-label'))||(t.hasAttribute('data-hl')?HL[t.getAttribute('data-hl')]||'Line drawing, animated':
           t.hasAttribute('data-iso')?ISO[t.getAttribute('data-iso')]||'Isometric drawing, turning slowly':
           t.classList.contains('legacy-show')?'Slideshow of legacy screens, cross-fading':
           t.classList.contains('rdsplane')?'Component plane tilting into place':

@@ -370,11 +370,11 @@ header.site .logo .rev{display:inline-block;transform:translateX(-3px) scaleX(-1
 /* scroll thread */
 main{position:relative;isolation:isolate}
 .thread{position:absolute;left:0;top:0;width:100%;z-index:-1;pointer-events:none;overflow:visible}
-.th-line{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:7 9;opacity:.75}
-.th-head{fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.th-line{fill:none;stroke:var(--blue);stroke-width:1.25;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:5 5;vector-effect:non-scaling-stroke;shape-rendering:geometricPrecision;opacity:.9}
+.th-head{fill:none;stroke:var(--blue);stroke-width:1.4;stroke-linecap:butt;stroke-linejoin:miter;vector-effect:non-scaling-stroke}
 .th-halo{fill:var(--bg,#fbfbfb);opacity:.9}
 #thTip{transition:opacity .3s}
-.th-note{font-family:'Caveat',cursive;font-weight:700;font-size:23px;fill:var(--blue);opacity:0;transform:rotate(var(--r)) translateY(6px);transition:opacity .5s ease,transform .6s cubic-bezier(.16,1,.3,1);transform-box:fill-box;transform-origin:center}
+.th-note{font-family:var(--util,'Atkinson Hyperlegible',Arial,sans-serif);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;fill:var(--blue);opacity:0;transform:rotate(var(--r)) translateY(6px);transition:opacity .5s ease,transform .6s cubic-bezier(.16,1,.3,1);transform-box:fill-box;transform-origin:center}
 .th-note.mag{fill:var(--mag,#b53f8e)}
 .th-note.on{opacity:.95;transform:rotate(var(--r))}
 @media(max-width:700px){.th-note{display:none}.th-line{opacity:.45}}
@@ -747,12 +747,12 @@ if(i.value.trim().toLowerCase()==='hireme'){window.RH_UNLOCK();}else{(function()
 <defs><mask id="thMask" maskUnits="userSpaceOnUse"><path id="thReveal" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/></mask></defs>
 <path id="thPath" class="th-line" mask="url(#thMask)"/>
 <g id="thNotes"></g>
-<g id="thTip"><circle r="9" class="th-halo"/><path d="M-7 -6 L3 0 L-7 6" class="th-head"/></g>
+<g id="thTip"><circle r="7" class="th-halo"/><path d="M-5 -4.5 L1.5 0 L-5 4.5" class="th-head"/></g>
 </svg>
 <section class="hero wrap" data-phase="Strategy" style="--pc:var(--ink)">
 <p class="kicker rv">Case study · CDK Global · Generative UI</p>
 <h1><span class="ln"><span>There is no UI!</span></span><span class="ln"><span><em>Generative UI</em></span></span></h1>
-<div class="hero-grid"><div><p class="lede rv d1">Transformative UI: a conversation assembles parts of a predefined UI system, so each role&rsquo;s work comes to them.</p><p class="rv d1 proto-cta-wrap"><a class="proto-cta" href="https://bluecarbon.site/AIVA/" target="_blank" rel="noopener">Try the live prototype <span aria-hidden="true">↗</span></a></p><div class="scroll-cue">Scroll the story</div></div><figure class="hl-top"><div data-iso="default"></div><figcaption>A blank canvas. The interface is drawn when you ask for it.</figcaption></figure></div>
+<div class="hero-grid"><div><p class="lede rv d1">Transformative UI: a conversation assembles parts of a predefined UI system, so each role&rsquo;s work comes to them.</p><p class="rv d1 proto-cta-wrap"><a class="proto-cta" href="https://bluecarbon.site/AIVA/" target="_blank" rel="noopener">Try the live prototype <span aria-hidden="true">↗</span></a></p><div class="scroll-cue">Scroll the story</div></div><figure class="hl-top"><div data-iso="aiva-nav"></div><figcaption>A blank canvas. The interface is drawn when you ask for it.</figcaption></figure></div>
 <div class="hero-facts"><div class="cols"><div class="rv" style="--i:0"><h3>Role</h3><p>Concept, UX architecture and the working prototype</p><h3 class="hf2">Timeline</h3><p>2026 · prototype iterated to v30</p></div><div class="rv" style="--i:1"><h3>Deliverables</h3><ul class="hf-dl"><li>Transformative UI concept</li><li>Working prototype (v30)</li><li>Days in order for 11 roles</li></ul></div><div class="rv" style="--i:2"><h3>Scope</h3><ul class="hf-dl"><li>9 Unify products</li><li>11 dealership roles</li><li>One assistant</li></ul></div></div><div class="metrics sv-met"><div class="rv" style="--i:0"><b>11</b><span>dealership roles, each with its own day</span></div><div class="rv" style="--i:1"><b>3</b><span>levels of trust: read, recommend, act</span></div><div class="rv" style="--i:2"><b>31</b><span>steps in one case across four departments</span></div></div></div>
 </section>
 <figure class="sitefig" hidden><img loading="lazy" src="img/aiva-nav/home.webp" width="1600" height="1000" alt="AIVA prototype home for a service technician: assigned repair orders in priority order, AI smart activity, alerts, time today and the Ask anything bar"></figure><style id="proto-cta-css">.proto-cta-wrap{margin:22px 0 26px}.proto-cta{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border:2px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;letter-spacing:.02em;transition:background .15s,color .15s}.proto-cta:hover,.proto-cta:focus-visible{background:var(--ink);color:var(--paper)}</style><section class="shortv wrap" aria-label="The short version"><p class="eyebrow rv"><i></i>The short version</p><div class="storyrows sv-rows"><div class="st-row md r"><div class="st-copy rv"><span class="st-n">01</span><h3>The problem</h3><p>Nine Unify products, each with its own menus. Every role hunts through the same navigation to reach the few things they do all day.</p></div><div class="st-media"><figure class="sitefig rv"><img loading="lazy" src="img/aiva-nav/mega.webp" width="1600" height="1000" alt="The classic Navigate menu: nine product tiles, workflows and resources in one large panel"></figure></div></div><div class="st-row md l"><div class="st-copy rv"><span class="st-n">02</span><h3>What I owned</h3><p>The concept and the prototype: transformative UI, where a conversation with an LLM assembles parts of a predefined UI system, so the user never has to go looking.</p></div><div class="st-media"><figure class="sitefig rv"><img loading="lazy" src="img/aiva-nav/brief.webp" width="1520" height="962" alt="AIVA answers "What should I focus on today?" with a ranked list of the technician's five things, each one a live item"></figure></div></div><div class="st-row md r"><div class="st-copy rv"><span class="st-n">03</span><h3>The approach</h3><p>Persona first. Each role gets a day already in order and an assistant that answers in UI parts. It reads and recommends freely, and asks before it changes anything.</p></div><div class="st-media"><figure class="sitefig rv"><img loading="lazy" src="img/aiva-nav/confirm.webp" width="1520" height="962" alt="An AUTOMATION confirmation card: Send MPI results to the customer, listing exactly what will happen, with Confirm and Cancel"></figure></div></div><div class="st-row md l sv-proc"><div class="st-copy rv"><span class="st-n">04</span><h3>The process</h3><ol class="pr-steps"><li><b>Strategy</b></li><li><b>Analysis</b></li><li><b>Design</b></li><li><b>Results</b></li></ol></div><div class="st-media"><figure class="pr-fig" aria-hidden="true"><div data-iso="default" data-pre="off"></div></figure></div></div><div class="st-row md r"><div class="st-copy rv"><span class="st-n">05</span><h3>The result</h3><p>A working prototype at <a href="https://bluecarbon.site/AIVA/" target="_blank" rel="noopener">bluecarbon.site/AIVA ↗</a>: every answer names its source, every action is confirmed and logged, and one case runs from Service to Accounting.</p></div><div class="st-media"><figure class="sitefig rv"><img loading="lazy" src="img/aiva-nav/run31.webp" width="1600" height="1000" alt="The end of the cross-product case: the activity log lists every confirmed action and who confirmed it"></figure></div></div></div></section>
@@ -928,10 +928,10 @@ function build(){
     const s=secs[i],t=top(s),b=bot(s),nx=side?xL:xR,px=side?xR:xL;
     const cy=t+(mobile?20:46),cx=(xL+xR)/2+(i%2?-1:1)*W*.06;
     const enterRight=(i===1&&jw&&!mobile); // the hero tail already arrives on the right: stay in the gutter
-    if(enterRight){}else if(!mobile&&i%4===2&&!DELIGHT[s.id]) loop(pts,cx,cy,46,side?-1:1); else pts.push([cx,cy+(i%2?10:-6)]);
+    if(enterRight){}else pts.push([cx,cy]);
     const ch=s.previousElementSibling&&s.previousElementSibling.classList.contains('chapter')?(s.previousElementSibling.dataset.note||s.previousElementSibling.dataset.phase):'';
     anchors.push({x:enterRight?xR-110:cx,y:cy,id:ch?('ph:'+ch):(NOTES[s.id]?s.id:(s.classList.contains('how')?'how':(s.querySelector('.berg')?'what-i-do':''))),pi:pts.length-1});
-    const wig=(i%3-1)*14;
+    const wig=0;
     pts.push([nx+wig,t+(b-t)*.35]);
     pts.push([nx-wig*.6,Math.max(t+(b-t)*.8,b-60)]);
     side^=1;
@@ -948,7 +948,7 @@ function build(){
     const n=NOTES[a.id];if(!n)continue;
     const tx=document.createElementNS(NS,'text');tx.textContent=n[0];tx.setAttribute('class','th-note'+(n[1]?' mag':''));
     tx.setAttribute('x',a.x+(a.x<W/2?90:-90));tx.setAttribute('y',a.y-(DELIGHT[a.id]?54:22));tx.setAttribute('text-anchor','middle');
-    tx.style.setProperty('--r',(a.x<W/2?-3:2.5)+'deg');
+    tx.style.setProperty('--r','0deg');
     notesG.appendChild(tx);
     // the note shows once the line reaches its crossing
     notes.push({el:tx,at:lenAtY(a.y-10)});
