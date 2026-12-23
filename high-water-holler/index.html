@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>High Water Holler</title>
+<meta name="claude:search" content="A playable cartoon battle game. You are a sheepdog leading an armed herd of chickens, foxes, pigs and squirrels against seven computer squads while a flood closes in. Open chests to grow the herd and be the last squad standing. Top-down squad brawler drawn like a 1930s rubber-hose cartoon with film grain. Plays with a controller, keyboard and mouse, or touch.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Corben:wght@400;700&family=Ranchers&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1e1512;--paper:#fbefcf;--straw:#efb93f;--barn:#c23a29;--creek:#3f6f70;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#120d0b;color:var(--ink);font:400 16px/1.45 Corben,Georgia,serif;-webkit-user-select:none;user-select:none;touch-action:none}
+#stage{position:fixed;inset:0;touch-action:none}#stage canvas{display:block;width:100%!important;height:100%!important}
+h1,h2,strong,.sign{font-family:Ranchers,Impact,sans-serif;font-weight:400;line-height:1.05}
+button{font:700 16px/1.1 Corben,Georgia,serif;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.b{min-height:46px;padding:9px 18px 11px;background:var(--paper);border:3px solid var(--ink);border-radius:14px 12px 15px 11px;box-shadow:0 4px 0 var(--ink)}
+.b:hover{background:#fff8e2}.b:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}.b[aria-pressed=true]{background:var(--straw)}
+.b.big{font:400 34px/1 Ranchers,Impact,sans-serif;padding:14px 34px 16px;background:var(--barn);color:#fff6dd;border-width:4px;border-radius:20px 17px 22px 16px}.b.big:hover{background:#d24632}
+:focus-visible{outline:4px solid #fff6dd;outline-offset:3px}
+kbd{font:700 14px/1 Corben,Georgia,serif;display:inline-block;padding:5px 8px 6px;background:var(--ink);color:#fff6dd;border-radius:8px;white-space:nowrap}
+.over{position:fixed;inset:0;display:grid;place-items:center;padding:16px;z-index:5;overflow:auto}
+.card{background:var(--paper);border:4px solid var(--ink);border-radius:26px 22px 28px 20px;box-shadow:0 8px 0 var(--ink);padding:24px 26px;max-width:680px;width:100%}
+.card h2{font-size:44px;margin:0 0 6px}.card p{margin:0 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+#menu{position:fixed;left:0;right:0;bottom:max(18px,2.6vh);display:grid;gap:12px;justify-items:center;padding:0 14px;z-index:4}
+#menu p{margin:0;color:#fff6dd;text-align:center;font-size:15px;text-shadow:0 2px 0 var(--ink),0 0 6px var(--ink)}
+#menu .small .b{min-height:44px;font-size:14px;padding:6px 14px 8px}
+#loading{color:#fbefcf}
+/* in play */
+#hud{position:fixed;inset:0;pointer-events:none;z-index:2;color:var(--ink)}#hud button{pointer-events:auto}
+#top{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center}
+.sign{background:var(--paper);border:3px solid var(--ink);border-radius:12px 14px 11px 15px;box-shadow:0 3px 0 var(--ink);padding:6px 14px 7px;font-size:22px;white-space:nowrap}.sign.hot{background:var(--barn);color:#fff6dd}
+#feed{position:absolute;top:18px;left:18px;margin:0;padding:0;list-style:none;display:grid;gap:5px;justify-items:start;font-size:14px;max-width:30vw}#feed li{background:rgba(251,239,207,.94);border:2px solid var(--ink);border-radius:10px;padding:3px 10px 4px}#feed b{color:var(--ink);box-shadow:inset 0 -5px 0 color-mix(in srgb,var(--c) 70%,transparent)}
+#map{position:absolute;top:14px;right:14px;width:clamp(104px,17vh,176px);height:clamp(104px,17vh,176px);border:4px solid var(--ink);border-radius:50%;box-shadow:0 4px 0 var(--ink)}
+#pausebtn{position:absolute;top:calc(clamp(104px,17vh,176px) + 26px);right:20px;min-height:44px;padding:8px 14px;font-size:14px}
+#left{position:absolute;left:18px;bottom:18px;display:grid;gap:8px;justify-items:start}
+.pill{display:flex;align-items:center;gap:8px;background:var(--paper);border:3px solid var(--ink);border-radius:14px 12px 15px 11px;box-shadow:0 3px 0 var(--ink);padding:5px 12px 6px 8px}
+.pill strong{font-size:32px;min-width:1.1em;text-align:center;display:inline-block}.pill span{font-size:14px;line-height:1.2}.pill.rich{background:var(--straw)}.pill canvas{width:34px;height:34px;display:block}
+#gunbox{padding:4px 14px 6px 6px}#gunpic canvas{width:96px;height:66px;display:block;margin:-6px 0}#gunbox div{display:grid;gap:1px}#gunbox b{font-size:15px}
+#right{position:absolute;right:22px;bottom:20px;width:236px;height:236px}
+.ab{position:absolute;width:88px;height:88px;padding:0;border-radius:50%;border:4px solid var(--ink);background:var(--paper);box-shadow:0 4px 0 var(--ink)}
+.ab i{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:block}.ab canvas{width:84px;height:84px;position:absolute;left:-2px;top:-1px}.ab:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(30,21,18,.66) var(--w,0%),transparent 0)}
+.ab b{position:absolute;right:-7px;top:-5px;min-width:28px;height:28px;border-radius:14px;background:var(--straw);border:3px solid var(--ink);font:700 14px/20px Corben,Georgia,serif;z-index:2;padding:0 4px;text-align:center}.ab kbd{position:absolute;left:-6px;top:-4px;z-index:2;min-width:28px;text-align:center}.ab em{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);z-index:2;font:400 17px/1 Ranchers,Impact,sans-serif;background:var(--paper);border:2.5px solid var(--ink);border-radius:9px;padding:2px 8px 3px}
+.ab.off i{filter:grayscale(1);opacity:.4}.ab.off:after{background:none}.ab.off b{background:#cfc6ad}
+#ab-chicken{left:74px;top:0;background:#8fc0c8}#ab-fox{left:0;top:74px;background:#a9c08a}#ab-pig{right:0;top:74px;background:#c9b26a}#ab-squirrel{left:74px;bottom:0;background:#e0a98a}
+#run{position:relative;overflow:hidden;min-height:44px;font-size:14px;padding:6px 12px 8px 8px;display:flex;gap:8px;align-items:center}#run:after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w,0%);background:rgba(30,21,18,.4)}
+#mid{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:grid;gap:10px;justify-items:center;width:min(560px,46vw)}
+#picks{display:flex;gap:12px;justify-content:center;position:relative;padding-bottom:16px}#picks button{position:relative;width:138px;padding:4px 6px 12px;background:var(--paper);border:4px solid var(--ink);border-radius:18px 15px 20px 14px;box-shadow:0 5px 0 var(--ink);display:grid;justify-items:center;gap:1px}#picks button:hover{background:#fff8e2}#picks i canvas{width:100px;height:100px;display:block}#picks strong{font-size:24px}#picks span{font-size:13px;font-weight:400}#picks kbd{position:absolute;top:-10px;left:-8px;font-size:16px;min-width:32px;text-align:center}
+#picks em{position:absolute;left:12%;right:12%;bottom:0;height:9px;border:2.5px solid var(--ink);border-radius:6px;background:linear-gradient(90deg,var(--barn) var(--t,100%),var(--paper) 0)}
+#tip{display:flex;gap:10px;align-items:center;background:rgba(30,21,18,.9);color:#fff6dd;border-radius:14px;padding:9px 14px 10px;font-size:15px}#tip kbd{background:var(--straw);color:var(--ink)}
+#shield{display:flex;align-items:center;gap:6px;background:var(--barn);color:#fff6dd}#shield canvas{width:34px;height:34px}
+#banner{position:fixed;left:50%;top:27%;margin-left:-45vw;width:90vw;text-align:center;font:400 clamp(44px,8.5vh,92px)/1 Ranchers,Impact,sans-serif;color:#fbe9b7;-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill;z-index:3;pointer-events:none}
+#rows{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}#rows li{display:flex;align-items:center;gap:8px;border:3px solid var(--ink);border-radius:13px;padding:3px 10px 3px 4px;min-height:58px;background:#e6d8b0;color:#6f6047;font-size:15px;overflow:hidden}#rows li.in{background:color-mix(in srgb,var(--c) 42%,var(--paper));color:var(--ink);font-weight:700}#rows i{width:50px;height:50px;flex:none}#rows canvas{width:50px;height:50px;display:block}#rows span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#end .card{display:grid;grid-template-columns:150px 1fr;gap:4px 18px;align-items:center}#end h2{font-size:52px}#eface canvas{width:150px;height:150px}#stats{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}#stats div{flex:1 1 96px;display:flex;flex-direction:column-reverse;text-align:center;border-top:3px solid var(--ink);padding-top:6px}#stats dt{font-size:13px}#stats dd{margin:0;font:400 36px/1 Ranchers,Impact,sans-serif}#end .row{grid-column:1/-1}
+#help .card{max-width:860px}#help h3{font:400 24px/1.1 Ranchers,Impact,sans-serif;margin:14px 0 6px}#ring{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}#ring div{border:3px solid var(--ink);border-radius:14px;padding:2px 10px 10px;font-size:14px;line-height:1.35;background:#f4dfa6}#ring canvas{width:84px;height:84px;display:block;margin:auto}#ring strong{font-size:22px;display:block}
+#help table{border-collapse:collapse;width:100%;font-size:14px}#help td,#help th{text-align:left;padding:5px 8px 5px 0;border-bottom:2px solid rgba(30,21,18,.25)}#help .card{overflow:auto;max-height:100%}
+.over .card,#menu{touch-action:manipulation}#help{background:rgba(18,13,11,.6);z-index:8}#pause{background:rgba(18,13,11,.55)}#help .card{touch-action:pan-y}
+[data-dev=touch] #hud kbd,[data-dev=touch] #go-key{display:none}
+@media (max-width:760px){.b.big{font-size:28px}#menu{gap:9px}.sign{font-size:16px;padding:4px 9px 5px}#top{top:10px;left:10px;transform:none;flex-direction:column;align-items:start;gap:6px}#feed{top:98px;left:10px;max-width:52vw;font-size:13px}#right{transform:scale(.72);transform-origin:100% 100%;right:10px;bottom:14px}#left{left:10px;bottom:14px;transform:scale(.8);transform-origin:0 100%}#gunpic canvas{width:66px;height:46px}#mid{bottom:210px;width:94vw}#tip{position:fixed;bottom:calc(100vh - 510px);left:0;right:0;font-size:14px}#picks button{width:29vw;max-width:130px}#picks i canvas{width:78px;height:78px}#rows li{min-height:46px;font-size:13px}#rows i,#rows canvas{width:38px;height:38px}.card{padding:18px 16px}.card h2{font-size:34px}#ring{grid-template-columns:1fr 1fr}#end .card{grid-template-columns:96px 1fr}#eface canvas{width:96px;height:96px}#end h2{font-size:36px}}
+@media (max-height:640px) and (min-width:761px){#right{transform:scale(.78);transform-origin:100% 100%}#picks button{width:112px}#picks i canvas{width:70px;height:70px}#left{transform:scale(.86);transform-origin:0 100%}.b.big{font-size:26px;padding:9px 26px 11px}#menu{gap:7px;bottom:8px}#mid{width:min(380px,40vw)}#tip{font-size:13px;padding:7px 10px 8px}#left{max-width:28vw}#gunpic canvas{width:66px;height:46px}}
+</style></head><body>
+<div id="stage"></div>
+<div id="loading" class="over"><p class="sign" style="color:#1e1512">Threading the film</p></div>
+<div id="menu" hidden>
+  <div class="row"><button id="go" class="b big">Play <kbd id="go-key">Enter</kbd></button></div>
+  <div class="row" role="group" aria-label="Rivals"><button class="b" data-level="easy">Greenhorn rivals</button><button class="b" data-level="normal">Regular rivals</button><button class="b" data-level="hard">Ornery rivals</button></div>
+  <div class="row small"><button class="b" id="how">How to play</button><button class="b snd">Sound: on</button><button class="b flm">Film grain: full</button></div>
+  <p>All seven rival squads are played by the computer.</p>
+</div>
+<div id="hud" hidden>
+  <div id="top"><div class="sign"><span id="alive"></span> squads left</div><div class="sign"><span id="flood"></span></div></div>
+  <ul id="feed"></ul><canvas id="map" width="340" height="340"></canvas><button id="pausebtn" class="b">Pause</button>
+  <div id="left"><div id="shield" class="pill" hidden><i id="lone"></i><span>Your herd is gone.<br>You can be hit now.</span></div>
+    <button id="run" class="b" data-tap="sprint"><kbd id="k-run">Shift</kbd> Sprint</button>
+    <div class="pill"><i id="cornpic"></i><strong id="corn">0</strong><span><b><span id="herd"></span> of 30 animals</b><br><span id="price"></span></span></div>
+    <div class="pill" id="gunbox"><i id="gunpic"></i><div><b id="gunname"></b><span><kbd id="k-fire">Click</kbd> <span id="ammo"></span></span></div></div></div>
+  <div id="mid"><div id="tip" hidden></div><button id="swap" class="b" data-tap="swap" hidden><kbd id="k-swap">F</kbd> <span id="swapname"></span></button><div id="picks" hidden></div></div>
+  <div id="right"><button class="ab" id="ab-chicken" data-tap="chicken" aria-label="Chicken: flap"><i></i><b>0</b><kbd></kbd><em>Flap</em></button><button class="ab" id="ab-fox" data-tap="fox" aria-label="Fox: dash"><i></i><b>0</b><kbd></kbd><em>Dash</em></button><button class="ab" id="ab-pig" data-tap="pig" aria-label="Pig: charge"><i></i><b>0</b><kbd></kbd><em>Charge</em></button><button class="ab" id="ab-squirrel" data-tap="squirrel" aria-label="Squirrel: stash"><i></i><b>0</b><kbd></kbd><em>Stash</em></button></div>
+</div>
+<div id="banner" hidden></div>
+<div id="lobby" class="over" hidden><div class="card"><h2>Rounding up squads</h2><p id="lcount"></p><ul id="rows"></ul></div></div>
+<div id="end" class="over" hidden><div class="card"><div id="eface"></div><div><h2 id="etitle"></h2><p id="eline"></p></div><dl id="stats"></dl><div class="row"><button id="again" class="b big">Play again</button><button id="home" class="b">Title screen</button></div></div></div>
+<div id="pause" class="over" hidden><div class="card" style="max-width:420px;text-align:center"><h2>Hold your horses</h2><div class="row"><button id="resume" class="b">Back to it</button><button class="b snd">Sound: on</button><button class="b flm">Film grain: full</button><button id="quit" class="b">Leave match</button></div></div></div>
+<div id="help" class="over" hidden><div class="card"><h2>How to play</h2><p>Sweep up corn, spend it on chests, and choose who joins. Your herd shields you: nobody can hurt the sheepdog until every animal is gone. Water hurts everybody. Last squad standing wins.</p>
+  <div id="ring"><div><i data-face="fox" data-c="1"></i><strong>Fox</strong>Bow. Beats chickens. Dash: runs straight through the enemy.</div><div><i data-face="chicken"></i><strong>Chicken</strong>Musket. Beats squirrels. Flap: up over fences and shots, then a volley on landing.</div><div><i data-face="squirrel" data-c="3"></i><strong>Squirrel</strong>Revolver. Beats pigs. Stash: drops acorns that heal.</div><div><i data-face="pig" data-c="2"></i><strong>Pig</strong>Shotgun. Beats foxes. Charge: knocks them flying.</div></div>
+  <h3>Controls</h3><p style="margin:0 0 6px;font-size:14px">On a phone or tablet, drag anywhere to move and tap the round buttons and cards. Your gun fires by itself.</p><table><tr><th></th><th>Controller</th><th>Keyboard and mouse</th></tr><tr><td>Move</td><td>Left stick</td><td>W A S D</td></tr><tr><td>Aim and fire your gun</td><td>Right stick, RT</td><td>Mouse, or the arrow keys</td></tr><tr><td>Chicken, fox, pig, squirrel</td><td>Y, X, B, A</td><td>1, 2, 3, 4</td></tr><tr><td>Pick a card</td><td>D-pad left, up, right</td><td>Q, E, R</td></tr><tr><td>Sprint</td><td>LT or LB</td><td>Shift or Space</td></tr><tr><td>Swap gun</td><td>RB</td><td>F</td></tr><tr><td>Pause, sound</td><td>Start</td><td>Esc, M</td></tr></table>
+  <h3>Thanks</h3><p style="margin:0;font-size:14px">Runs on <a href="https://github.com/phaserjs/phaser" target="_blank" rel="noopener" style="color:inherit">Phaser</a> by Richard Davey and Phaser Studio (MIT) and <a href="https://github.com/greensock/GSAP" target="_blank" rel="noopener" style="color:inherit">GSAP</a> by GreenSock (standard GSAP licence). Lettering is Corben and Ranchers from Google Fonts (Open Font License). <a href="../high-water-holler.html" target="_blank" rel="noopener" style="color:inherit">Read how it was made</a>.</p>
+  <div class="row" style="margin-top:16px"><button id="helpok" class="b">Got it</button></div></div></div>
+<script src="lib/phaser.min.js"></script>
+<script src="lib/gsap.min.js"></script>
+<script src="config.js"></script><script src="sim.js"></script><script src="art.js"></script><script src="film.js"></script><script src="audio.js"></script><script src="game.js"></script>
+</body></html>
