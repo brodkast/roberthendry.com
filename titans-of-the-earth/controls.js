@@ -1,0 +1,174 @@
+// The Controls panel: a drawn controller and keyboard that show the same actions, for each way to play.
+// Hold a real button or key while it is open and both pictures light up.
+{
+const $ = s => document.querySelector(s), how = $('.how'), panel = $('#ctlP');
+// c: m move, a attack, s special, u menu.  p: controller parts.  k: keys.  kn: a different word on one key
+const pause = { n: 'Pause', c: 'u', p: ['menu'], k: ['Escape', 'KeyP'], d: 'Resume, or quit to the title.' };
+const MODES = [
+ { id: 'plane', t: 'Plane', acts: [
+  { n: 'Steer', c: 'm', p: ['ls'], k: ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Move'], kn: { KeyW: 'Climb', KeyS: 'Dive', KeyA: 'Left', KeyD: 'Right' }, d: 'Hold the stick back for a full loop. Let go and the wings level out. The arrow keys work too.' },
+  { n: 'Aim', c: 'a', p: ['rs'], k: [], d: 'Point at the head, an arm or the tail. With a mouse, aim where you point.' },
+  { n: 'Pick a part', c: 'a', p: ['dp'], k: ['Comma', 'Period'], kn: { Comma: 'Aim', Period: 'Aim' }, d: 'Step the aim from one part of the monster to the next. Tab, or clicking the right stick, goes to the next monster.' },
+  { n: 'Gatling', c: 'a', p: ['rt'], k: ['Space', 'Left'], d: 'Hold it down. Headshots do double damage. RB works too.' },
+  { n: 'Missile', c: 'a', p: ['b'], k: ['KeyF', 'Right'], d: 'These hurt the titan most.' },
+  { n: 'Nuke', c: 'a', p: ['x'], k: ['KeyN'], d: 'Five per fight: press to arm, press again to drop. On foot it calls in a missile, and the right stick, the arrow keys or a click on the map moves the circle.' },
+  { n: 'Roll, flip', c: 'm', p: ['a'], k: ['Shift'], kn: { Shift: 'Roll, flip' }, d: 'A barrel roll slips through its breath. With the stick up or down it is a somersault.' },
+  { n: 'Turn back', c: 'm', p: ['lb'], k: ['KeyB'], kn: { KeyB: 'Back' }, d: 'A half loop: in one second you face the other way.' },
+  { n: 'Burner', c: 'm', p: ['lt'], k: ['KeyE'], d: 'Twice the speed while the fuel lasts.' },
+  { n: 'Robot', c: 's', p: ['y', 'l3'], k: ['KeyT', 'KeyL'], d: 'The plane unfolds into the robot. Heading for a monster, it goes straight in with a dive kick.' },
+  { n: 'Cockpit', c: 'u', p: ['view'], k: ['KeyC'], d: 'Switch between the cockpit and the chase view.' },
+  { n: 'Be a monster', c: 's', p: ['dd'], k: ['KeyG'], d: 'Change sides in the middle of a fight.' },
+  { n: 'Flip', c: 'u', p: [], k: ['KeyU'], d: 'Swap up and down.' }, pause ],
+  tips: [['Drop the bomb', 'x', 'x'], ['Somersault', 'ls', '+', 'a'], ['Speed and fire', 'lt', '+', 'rt']] },
+ { id: 'robot', t: 'Robot', acts: [
+  { n: 'Move', c: 'm', p: ['ls'], k: ['KeyW', 'KeyA', 'KeyS', 'KeyD'], kn: { KeyW: 'Ahead', KeyS: 'Back', KeyA: 'Left', KeyD: 'Right' }, d: 'Any direction, on foot and in the air. At speed it smashes through buildings.' },
+  { n: 'Turn, climb', c: 'm', p: ['rs'], k: ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Move'], kn: { Move: 'Turn', ArrowUp: 'Climb', ArrowDown: 'Dive', ArrowLeft: 'Turn', ArrowRight: 'Turn' }, d: 'Left and right turn it, up and down climb and dive.' },
+  { n: 'Pick a part', c: 'a', p: ['dp'], k: ['Comma', 'Period'], kn: { Comma: 'Aim', Period: 'Aim' }, d: 'Step the aim from one part of the monster to the next. Tab, or clicking the right stick, goes to the next monster.' },
+  { n: 'Arm gun', c: 'a', p: ['rt'], k: ['Space', 'Left'], kn: { Space: 'Fire', Left: 'Fire' }, d: 'Finds the titan by itself, in any direction.' },
+  { n: 'Missiles', c: 'a', p: ['b'], k: ['KeyF', 'Right'], kn: { KeyF: 'Missile' }, d: 'These hurt the titan most.' },
+  { n: 'Blade or nuke', c: 'a', p: ['x'], k: ['KeyR', 'KeyN'], kn: { KeyR: 'Blade', KeyN: 'Nuke' }, d: 'Swings the blade, or arms the nuclear bomb and launches it on the second press.' },
+  { n: 'Switch arm', c: 's', p: ['lb'], k: ['KeyB'], kn: { KeyB: 'Switch' }, d: 'Blade or nuclear bomb on the second arm.' },
+  { n: 'Block', c: 's', p: ['rb'], k: ['KeyV'], d: 'Hold it to raise the shield. It cannot fire while blocking, and too many hits break the guard.' },
+  { n: 'Hop, dash', c: 'm', p: ['a'], k: ['Shift'], d: 'A short jump on the ground, a quick dash in the air.' },
+  { n: 'Rockets', c: 'm', p: ['lt'], k: ['KeyE'], d: 'About eleven seconds of flight. They refill on the ground. Let go and it falls.' },
+  { n: 'Plane', c: 's', p: ['y', 'l3'], k: ['KeyT', 'KeyL'], d: 'Fold back into the plane. Clicking the left stick works too.' }, pause ],
+  tips: [['Dash any way', 'lt', '+', 'ls', 'a'], ['Launch the bomb', 'lb', 'x', 'x'], ['Crash landing, three hits to nearby buildings', 'lt', 'then let go']] },
+ { id: 'fight', t: 'Close fight', acts: [
+  { n: 'Move', c: 'm', p: ['ls'], k: ['KeyW', 'KeyA', 'KeyS', 'KeyD'], kn: { KeyW: 'In', KeyS: 'Back', KeyA: 'Round', KeyD: 'Round' }, d: 'Close to a monster the robot squares up to it, and the four buttons become its arms and legs.' },
+  { n: 'Swing view', c: 'm', p: ['rs'], k: [], d: 'Moves the camera round the two of you.' },
+  { n: 'Blade arm', c: 'a', p: ['x'], k: ['KeyJ', 'KeyR'], kn: { KeyJ: 'Blade', KeyR: 'Blade' }, d: 'Quick cuts. Good for starting a string.' },
+  { n: 'Fist', c: 'a', p: ['y'], k: ['KeyK'], d: 'Slower and heavier. Twice sends the monster into the air.' },
+  { n: 'Left leg', c: 'a', p: ['a'], k: ['KeyU'], kn: { KeyU: 'L leg' }, d: 'A shin kick, then a knee.' },
+  { n: 'Right leg', c: 'a', p: ['b'], k: ['KeyI'], kn: { KeyI: 'R leg' }, d: 'Pushes it back. Ends most strings with a kick through the buildings.' },
+  { n: 'Step aside', c: 'm', p: ['lb'], k: ['Shift'], kn: { Shift: 'Step aside' }, d: 'Nothing can touch you for a moment. The only answer to a grab, which flashes and is called out.' },
+  { n: 'Block', c: 's', p: ['rb'], k: ['KeyV'], d: 'Raise it just before a blow lands and the monster staggers.' },
+  { n: 'Arm gun', c: 'a', p: ['rt'], k: ['Space', 'Left'], kn: { Space: 'Fire', Left: 'Fire' }, d: 'Still works between blows.' },
+  { n: 'Rockets', c: 'm', p: ['lt'], k: ['KeyE'], d: 'Rise, chase, or get away.' },
+  { n: 'Plane', c: 's', p: ['l3'], k: ['KeyT', 'KeyL'], d: 'Folds into the plane and climbs out of the fight. Change back while flying at a monster and you arrive with a dive kick.' }, pause ],
+  tips: [['Breaker', 'x', 'x', 'y'], ['Rocket kick', 'a', 'a', 'b'], ['Roundhouse', 'x', 'x', 'b'], ['Low sweep', 'x', 'x', 'a'], ['Rising fist', 'y', 'y'], ['Axe kick', 'b', 'b'], ['City throw', 'x', '+', 'y'], ['Overdrive, when it is full', 'a', '+', 'b']] },
+ { id: 'titan', t: 'Monster', acts: [
+  { n: 'Walk', c: 'm', p: ['ls'], k: ['KeyW', 'KeyA', 'KeyS', 'KeyD'], kn: { KeyW: 'Ahead', KeyS: 'Back', KeyA: 'Left', KeyD: 'Right' }, d: 'On the keyboard, tap W twice to run.' },
+  { n: 'Run', c: 'm', p: ['l3'], k: [], d: 'Click the stick. Whatever is in the way breaks.' },
+  { n: 'Aim', c: 'a', p: ['rs'], k: ['Move'], d: 'Turn its head to point the breath.' },
+  { n: 'Breath', c: 'a', p: ['rt'], k: ['Space', 'Left'], d: 'Hold it down. This is your main weapon.' },
+  { n: 'Punch', c: 'a', p: ['x'], k: ['KeyF'], d: 'One hit each. Tall towers take about five.' },
+  { n: 'Block', c: 's', p: ['rb'], k: ['KeyV'], d: 'Hold it to cross both arms. Too many hits break the guard.' },
+  { n: 'Tail', c: 'a', p: ['b'], k: ['KeyR', 'Right'], d: 'Fells one whole building, then takes ten seconds to recharge.' },
+  { n: 'Slam, grab', c: 'a', p: ['y'], k: ['KeyQ'], kn: { KeyQ: 'Slam' }, d: 'Shakes everything around you. When the robot stands in front of you, it grabs the robot and throws it.' },
+  { n: 'Jump, climb', c: 'm', p: ['a'], k: ['Shift'], kn: { Shift: 'Jump, climb' }, d: 'Hold for a longer jump. A long one comes down as the meteor. Next to a tall tower it climbs, and pressed again it leaps off.' },
+  { n: 'Fly', c: 'm', p: ['lt'], k: ['KeyE'], d: 'Hold it to stay in the air. Punch and tail swoop down, and the jump button dives as the meteor.' },
+  { n: 'Its eyes', c: 'u', p: ['view'], k: ['KeyC'], kn: { KeyC: 'Eyes' }, d: 'See the city the way the monster does.' }, pause ],
+  tips: [['Hammer', 'x', 'x', 'x'], ['Cyclone', 'x', 'x', 'b'], ['Point-blank blast', 'x', 'x', 'rt'], ['Ring of fire', 'b', 'rt'], ['Meteor', 'hold', 'a']] } ];
+
+const COL = { m: '#4fd0ff', a: '#ffc46a', s: '#7dffb0', u: '#b9c6d8' };
+const FACE = { a: '#7ed957', b: '#ff6b5e', x: '#5aa9ff', y: '#ffd24a' };
+// one controller part as a small picture, about 26 wide, centred on 0,0
+const part = id => {
+ const f = FACE[id];
+ if (f) return `<circle r="12" fill="${f}"/><text y="5" text-anchor="middle" class="on">${id.toUpperCase()}</text>`;
+ if (id === 'lt' || id === 'rt') return `<path d="${id === 'lt' ? 'M-13 10V-1Q-13-11-1-11H9Q13-11 13-7V10Z' : 'M13 10V-1Q13-11 1-11H-9Q-13-11-13-7V10Z'}" class="gl"/><text y="5" text-anchor="middle" class="gt">${id.toUpperCase()}</text>`;
+ if (id === 'lb' || id === 'rb') return `<rect x="-14" y="-8" width="28" height="16" rx="5" class="gl"/><text y="5" text-anchor="middle" class="gt">${id.toUpperCase()}</text>`;
+ if (id === 'ls' || id === 'rs') return `<circle r="7" class="gl"/><path d="M0-13l3.5 4h-7zM0 13l3.5-4h-7zM-13 0l4 3.5v-7zM13 0l-4 3.5v-7z" fill="#eef3fa"/>`;
+ if (id === 'l3') return `<ellipse cy="7" rx="11" ry="4" class="gl"/><path d="M0-13V0M-4-4 0 1 4-4" fill="none" stroke="#eef3fa" stroke-width="2.4"/>`;
+ if (id === 'dp' || id === 'dd') return `<path d="M-4-12H4V-4H12V4H4V12H-4V4H-12V-4H-4Z" class="gl"/><path d="${id === 'dp' ? 'M-10.500 0l4 3v-6zM10.500 0l-4 3v-6z' : 'M0 10.500l3-4h-6z'}" fill="#eef3fa"/>`;
+ return `<circle r="9" class="gl"/><path d="${id === 'menu' ? 'M-4-3H4M-4 0H4M-4 3H4' : 'M-4-3H2V2H-4ZM-1 4H4V-1'}" stroke="#eef3fa" stroke-width="1.500" fill="none"/>`;
+};
+const chip = id => `<svg class="gp" viewBox="-15 -15 30 30" aria-hidden="true">${part(id)}</svg>`;
+
+let mode = 'plane', hold = '';
+const cur = () => MODES.find(m => m.id === mode);
+const byPad = (m, id) => m.acts.findIndex(a => a.p.includes(id));
+const byKey = (m, k) => m.acts.findIndex(a => a.k.includes(k));
+
+function pad(m) {
+ const at = { lb: [186, 88], rb: [374, 88], lt: [152, 48], rt: [408, 48], ls: [194, 140], l3: [194, 140], dp: [236, 196], dd: [236, 196], rs: [324, 196], y: [366, 118], b: [388, 140], a: [366, 162], x: [344, 140], view: [258, 138], menu: [302, 138] };
+ const lit = id => { const i = byPad(m, id); return i < 0 ? 'class="off"' : `data-a="${i}" style="--c:${COL[m.acts[i].c]}"` };
+ const left = [['lt', 34, 'M166 58 120 38'], ['lb', 76, 'M152 90 120 80'], ['ls', 118, 'M170 136 120 122'], ['l3', 158, 'M176 157 120 160'], ['dp', 206, 'M214 197 120 206'], ['dd', 246, 'M236 216 226 246H120']], right = [['rt', 34, 'M394 58 440 38'], ['rb', 63, 'M408 90 440 66'], ['y', 92, ''], ['b', 126, ''], ['a', 160, ''], ['x', 194, ''], ['rs', 242, 'M344 208 376 242H440']];
+ const lab = (id, x, y, end) => { const i = byPad(m, id); if (i < 0) return ''; const a = m.acts[i];
+  return `<g data-a="${i}" style="--c:${COL[a.c]}" class="lb"><rect x="${end ? x - 142 : x - 6}" y="${y - 18}" width="148" height="36" fill="transparent"/><g transform="translate(${end ? x - 14 : x + 12} ${y})">${part(id)}</g><text x="${end ? x - 36 : x + 34}" y="${y + 5}" text-anchor="${end ? 'end' : 'start'}">${a.n}</text></g>` };
+ const line = (id, d) => { const i = byPad(m, id); return i < 0 || !d ? '' : `<path d="${d}" class="ln" data-a="${i}" style="--c:${COL[m.acts[i].c]}"/>` };
+ const top = (id, x, end) => { const i = byPad(m, id); return i < 0 ? '' : `<g data-a="${i}" class="lb" style="--c:${COL.u}"><path d="M${at[id][0]} 128V30" class="ln"/><text x="${x}" y="20" text-anchor="${end}">${m.acts[i].n}</text></g>` };
+ const st = (x, y, a, b) => `<g ${lit(a)}><circle cx="${x}" cy="${y}" r="26" class="well"/></g>${b ? `<g ${lit(b)}><circle cx="${x}" cy="${y}" r="21" class="ring"/></g>` : ''}<g ${lit(a)}><circle cx="${x}" cy="${y}" r="16" class="cap"/><circle cx="${x}" cy="${y}" r="10" class="dish"/></g>`;
+ const face = id => `<g ${lit(id)} transform="translate(${at[id]})"><circle r="12.500" class="fb" style="--f:${FACE[id]}"/><text y="5" text-anchor="middle" class="on">${id.toUpperCase()}</text></g>`;
+ return `<svg viewBox="-34 0 628 312" role="img" aria-label="Controller. ${m.acts.filter(a => a.p.length).map(a => a.n).join(', ')}">
+ <defs><linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33405a"/><stop offset="1" stop-color="#141b2b"/></linearGradient></defs>
+ <g ${lit('lt')}><path d="M158 84V62Q160 40 186 40H204Q212 40 212 48V84Z" class="trg"/><path d="M150 100Q152 80 178 78H222V100Z" class="trg" ${byPad(m, 'lb') < 0 ? '' : `data-a="${byPad(m, 'lb')}" style="--c:${COL[m.acts[byPad(m, 'lb')].c]}"`}/><text x="188" y="66" text-anchor="middle" class="gt">LT</text></g>
+ <g ${lit('rt')}><path d="M402 84V62Q400 40 374 40H356Q348 40 348 48V84Z" class="trg"/><path d="M410 100Q408 80 382 78H338V100Z" class="trg" ${byPad(m, 'rb') < 0 ? '' : `data-a="${byPad(m, 'rb')}" style="--c:${COL[m.acts[byPad(m, 'rb')].c]}"`}/><text x="372" y="66" text-anchor="middle" class="gt">RT</text></g>
+ <path d="M200 90C230 84 330 84 360 90 385 94 399 106 409 132 429 182 447 250 437 282 430 304 404 304 388 286 366 262 352 246 330 246H230C208 246 194 262 172 286 156 304 130 304 123 282 113 250 131 182 151 132 161 106 175 94 200 90Z" fill="url(#bd)" stroke="#6a7c9c" stroke-width="1.500"/>
+ <path d="M201 94C230 88 330 88 359 94" fill="none" stroke="#9fb2d0" stroke-opacity=".5"/>
+ ${st(194, 140, 'ls', 'l3')}${st(324, 196, 'rs')}
+ <g ${lit('dp')}><path d="M228 174H244V188H258V204H244V218H228V204H214V188H228Z" class="dpad"/><path d="M218 196l6 4.500v-9zM254 196l-6 4.500v-9z" class="ar"/></g><g ${lit('dd')}><path d="M236 215l4.500-6h-9z" class="ar"/></g>
+ ${['y', 'b', 'a', 'x'].map(face).join('')}
+ ${['view', 'menu'].map(id => `<g ${lit(id)} transform="translate(${at[id]})">${part(id)}</g>`).join('')}
+ <path d="M404 140H430M440 84H430V202H440" class="ln" style="--c:#8d9ab0"/>
+ ${left.map(([id, , d]) => line(id, d)).join('')}${right.map(([id, , d]) => line(id, d)).join('')}
+ ${left.map(([id, y]) => lab(id, 116, y, 1)).join('')}${right.map(([id, y]) => lab(id, 444, y, 0)).join('')}
+ ${top('view', 268, 'end')}${top('menu', 292, 'start')}</svg>`;
+}
+
+function keyb(m) {
+ const key = (code, cap, x, y, w = 50, h = 50) => { const i = byKey(m, code), a = m.acts[i];
+  return a ? `<g data-a="${i}" style="--c:${COL[a.c]}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" class="key"/><text x="${x + w / 2}" y="${y + (h < 40 ? 17 : 21)}" text-anchor="middle" class="kc">${cap}</text>${h < 40 ? '' : `<text x="${x + w / 2}" y="${y + 39}" text-anchor="middle" class="ka">${a.kn && a.kn[code] || a.n}</text>`}</g>`
+   : `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" class="key no"/>${cap && cap.length < 2 ? `<text x="${x + w / 2}" y="${y + 30}" text-anchor="middle" class="kn">${cap}</text>` : ''}` };
+ const row = (s, x, y) => [...s].map((c, i) => key(c === ',' ? 'Comma' : c === '.' ? 'Period' : 'Key' + c, c, x + i * 54, y)).join('');
+ const ms = (code, d) => { const i = byKey(m, code), a = m.acts[i]; return a ? `<g data-a="${i}" style="--c:${COL[a.c]}"><path d="${d}" class="key"/></g>` : `<path d="${d}" class="key no"/>` };
+ const mt = (code, cap, y) => { const i = byKey(m, code), a = m.acts[i]; return a ? `<g data-a="${i}" style="--c:${COL[a.c]}"><text x="692" y="${y}" text-anchor="middle" class="ml"><tspan class="mk">${cap}</tspan> ${a.kn && a.kn[code] || a.n}</text></g>` : '' };
+ return `<svg viewBox="0 0 768 270" role="img" aria-label="Keyboard and mouse. ${m.acts.filter(a => a.k.length).map(a => a.n).join(', ')}">
+ ${key('Escape', 'Esc', 2, 2, 58, 26)}${[...Array(10)].map((_, i) => key('', '', 70 + i * 54, 2, 50, 26)).join('')}
+ ${key('', '', 2, 34, 58)}${row('QWERTYUIOP', 66, 34)}
+ ${key('', '', 2, 88, 72)}${row('ASDFGHJKL', 80, 88)}${key('', '', 566, 88, 40)}
+ ${key('Shift', 'Shift', 2, 142, 100)}${row('ZXCVBNM,.', 108, 142)}
+ ${key('', '', 2, 196, 100)}${key('Space', 'Space', 162, 196, 316)}${key('ArrowUp', '↑', 526, 196, 36, 23)}${key('ArrowLeft', '←', 486, 222, 36, 24)}${key('ArrowDown', '↓', 526, 222, 36, 24)}${key('ArrowRight', '→', 566, 222, 36, 24)}
+ ${ms('Left', 'M690 34V104H644V80Q644 36 690 34Z')}${ms('Right', 'M694 34V104H740V80Q740 36 694 34Z')}${ms('Move', 'M644 108H740V136Q740 186 692 186 644 186 644 136Z')}
+ <rect x="687" y="52" width="10" height="26" rx="5" fill="#0a101e" stroke="#6a7c9c"/>
+ ${mt('Left', 'Left', 210)}${mt('Right', 'Right', 230)}${mt('Move', 'Move', 250)}</svg>`;
+}
+
+const KN = { ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', Escape: 'Esc', Comma: ',', Period: '.', Left: 'Left click', Right: 'Right click', Move: 'Mouse' };
+const kbd = k => `<kbd>${KN[k] || k.replace('Key', '')}</kbd>`;
+
+function say(i) {
+ const m = cur(), a = m.acts[i];
+ panel.querySelectorAll('.lit').forEach(e => e.classList.remove('lit'));
+ if (!a) { $('#ctlR').innerHTML = '<span class="hint">Press a button or a key to see it light up on both.</span>'; return }
+ panel.querySelectorAll(`[data-a="${i}"]`).forEach(e => e.classList.add('lit'));
+ $('#ctlR').innerHTML = `<span class="gs">${a.p.map(chip).join('')}${a.k.map(kbd).join('')}</span><b style="color:${COL[a.c]}">${a.n}</b><span>${a.d}</span>`;
+}
+
+function show(id) {
+ mode = id; hold = ''; const m = cur();
+ panel.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === id));
+ $('#ctlPad').innerHTML = pad(m); $('#ctlKey').innerHTML = keyb(m);
+ $('#ctlT').innerHTML = `<b>${id === 'titan' || id === 'fight' ? 'Combinations' : 'Good to know'}</b>` + m.tips.map(([n, ...s]) => `<span class="tip"><i>${s.map(x => FACE[x] || /^([lr][tb]|[lr]s)$/.test(x) ? chip(x) : `<em>${x}</em>`).join('')}</i>${n}</span>`).join('');
+ say(-1);
+}
+const step = d => show(MODES[(MODES.findIndex(m => m.id === mode) + d + MODES.length) % MODES.length].id);
+const close = () => { how.open = false; how.querySelector('summary').focus() };
+
+panel.querySelector('.tabs').innerHTML = chip('lb') + MODES.map(m => `<button type="button" id="cm-${m.id}" data-m="${m.id}" aria-pressed="false">${m.t}</button>`).join('') + chip('rb');
+panel.addEventListener('click', e => { const t = e.target.closest('[data-m]'), a = e.target.closest('[data-a]'); if (t) show(t.dataset.m); else if (e.target.closest('#ctlX')) close(); else if (a) say(+a.dataset.a) });
+panel.addEventListener('pointerover', e => { const a = e.target.closest('[data-a]'); if (a && e.pointerType === 'mouse') say(+a.dataset.a) });
+
+// While the panel is open the keyboard belongs to it, so trying a key does not reach the game behind
+addEventListener('keydown', e => { if (!how.open || !how.offsetParent || e.ctrlKey || e.metaKey || e.altKey || e.code === 'Tab' || e.code === 'Enter') return;
+ e.stopImmediatePropagation(); if (e.code === 'Escape') { e.preventDefault(); close(); return }
+ const k = /^Shift/.test(e.code) ? 'Shift' : byKey(cur(), e.code) >= 0 ? e.code : ({ ArrowUp: 'KeyW', ArrowDown: 'KeyS', ArrowLeft: 'KeyA', ArrowRight: 'KeyD' })[e.code] || e.code, i = byKey(cur(), k); if (i >= 0) { e.preventDefault(); say(i) } }, true);
+addEventListener('keyup', e => { if (how.open && how.offsetParent && e.code !== 'Tab' && e.code !== 'Enter') { e.stopImmediatePropagation(); e.code === 'Space' && e.preventDefault() } }, true);
+
+const PADS = ['a', 'b', 'x', 'y', '', '', 'lt', 'rt', 'view', 'menu', 'l3', '', '', 'dd', 'dp', 'dp']; let was = [];
+function poll() {
+ if (!how.open) return;
+ let g = null; try { g = [...navigator.getGamepads()].find(p => p && p.connected && p.buttons.length > 9) } catch {}
+ if (g) { const on = g.buttons.map(b => b.pressed || b.value > .4), hit = i => on[i] && !was[i];
+  if (was.length) { if (hit(4)) step(-1); else if (hit(5)) step(1);
+   let id = PADS.find((p, i) => p && on[i]) || (Math.hypot(g.axes[2] || 0, g.axes[3] || 0) > .5 ? 'rs' : Math.hypot(g.axes[0] || 0, g.axes[1] || 0) > .5 ? 'ls' : '');
+   if (id !== hold) { hold = id; const i = id ? byPad(cur(), id) : -1; i >= 0 && say(i) } }
+  was = on }
+ requestAnimationFrame(poll);
+}
+how.addEventListener('toggle', () => { if (how.open) { was = []; show(document.querySelector('.deck.titan') ? 'titan' : mode); requestAnimationFrame(poll) } });
+show(mode);
+
+// City pictures under the game pick that city on the start screen
+document.querySelectorAll('[data-city]').forEach(b => b.addEventListener('click', () => { const t = document.getElementById('ct-' + b.dataset.city); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); t && t.click() }));
+}
