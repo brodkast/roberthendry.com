@@ -202,8 +202,18 @@ SOFTWARE.
 
 
 ======== Textures, photos and models ========
-Poly Haven (CC0) https://polyhaven.com   Kenney (CC0) https://kenney.nl   RobotExpressive by Tomas Laulhe / Quaternius (CC0)
+Poly Haven (CC0) https://polyhaven.com   Kenney (CC0) https://kenney.nl   VANGUARD / 07 and SERAPH / 03 robots by Ramon Linares (CC0) https://github.com/ramonlinares   RobotExpressive by Tomas Laulhe / Quaternius (CC0)
 Planet maps: NASA 3D Resources. NASA does not endorse this game.
+
+
+======== Monsters and pilot ========
+All three under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+"Demon T-rex full texture" by endlessvoidmc, https://sketchfab.com/3d-models/demon-t-rex-full-texture-135f1b1bd9034afaa4feb25210a6b97b
+  Changed: stands upright on the game's own bones, larger arms, smaller pictures.
+"Hell Drake" by Byuuru, https://sketchfab.com/3d-models/hell-drake-c8505007238d44bcb575c7763307a570
+  Changed: stands upright on the game's own bones, heavier legs, three skin colours, smaller pictures.
+"Tantalus Pilot R.E.D (rigged)" by tegnemaskin, https://sketchfab.com/3d-models/tantalus-pilot-red-rigged-b3143e1303014f0d85c91347659d2524
+  Changed: smaller pictures, darker visor, poses made by the game.
 
 
 ======== London, Singapore and Rotterdam map data ========
@@ -217,6 +227,9 @@ offered under the Open Database License.
 Ground heights: Mapzen Terrain Tiles on AWS, https://registry.opendata.aws/terrain-tiles/ , whose sources here include
 (c) Environment Agency copyright and/or database right 2015 (London), EU-DEM layers produced using Copernicus data and
 information funded by the European Union (Rotterdam), and SRTM courtesy of the U.S. Geological Survey and NASA (Singapore).
+
+The outer ring of all six city maps, San Francisco's included: buildings, streets, water, trees and parks (c) OpenStreetMap contributors and Overture Maps Foundation
+(release 2026-12-16.0), ODbL 1.0; heights of the ground from Mapzen terrain tiles.
 
 ======================================================================
 Libraries used in earlier versions (the star map and the first trees)
