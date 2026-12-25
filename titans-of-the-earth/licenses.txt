@@ -214,6 +214,24 @@ All three under Creative Commons Attribution 4.0, https://creativecommons.org/li
   Changed: stands upright on the game's own bones, heavier legs, three skin colours, smaller pictures.
 "Tantalus Pilot R.E.D (rigged)" by tegnemaskin, https://sketchfab.com/3d-models/tantalus-pilot-red-rigged-b3143e1303014f0d85c91347659d2524
   Changed: smaller pictures, darker visor, poses made by the game.
+"Animated Mech - Marceline Sentinel Armor (Marcy)" by RainOnTheMoon, https://sketchfab.com/3d-models/9f169c3bcc61445993bf0ce269edc863
+  Changed: fewer triangles, smaller pictures, faster attack.
+"Generic passenger car pack" by Comrade1280, https://sketchfab.com/3d-models/20f9af9b8a404d5cb022ac6fe87f21f5
+  Changed: fewer triangles, smaller pictures, new paint colours, lights added by the game.
+"Burned-out Cars" by Renafox, https://sketchfab.com/3d-models/701066df6b914fd08318524c7ccd96a7
+  Changed: fewer triangles, smaller pictures.
+
+Army and people. Changed: simplified, painted without textures, cut into moving parts, poses baked.
+"M1 Abrams" by Artem Goyko, https://sketchfab.com/3d-models/2577a4eccbc74b2da6dba5bfd09b7511
+Licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+"Low Poly Apache Gunship" by Duane's Mind, https://sketchfab.com/3d-models/035ed0b967f848cfa9e0ff0ade53c3dd
+Licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+"JASDF F-2A Low Poly model" by Yi Tsung Lee, https://sketchfab.com/3d-models/e91124b750b74223bd5cb18d03a254cb
+Licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+"Medium Mech Striker" by MSGDI, https://sketchfab.com/3d-models/27ba717c173a40b7841d2f2c6a89d823
+Licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+"Low Detail Animated Crowd" by Shahriar Shahrabi, https://sketchfab.com/3d-models/4fe76fdec12d456f9b0db06b45cc53d6
+Licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 
 
 ======== London, Singapore and Rotterdam map data ========
@@ -230,6 +248,23 @@ information funded by the European Union (Rotterdam), and SRTM courtesy of the U
 
 The outer ring of all six city maps, San Francisco's included: buildings, streets, water, trees and parks (c) OpenStreetMap contributors and Overture Maps Foundation
 (release 2026-12-16.0), ODbL 1.0; heights of the ground from Mapzen terrain tiles.
+
+Bomb simulator map (Everytown): pieces of the six city maps above, turned and combined by us. (c) OpenStreetMap contributors and
+Overture Maps Foundation, a derived database under the Open Database License 1.0.
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Hiroshima and Nagasaki in the bomb simulator: buildings, streets, water and parks as they are today. (c) OpenStreetMap contributors and
+Overture Maps Foundation (release 2026-12-16.0), Open Database License 1.0. Ground heights: Mapzen/Tilezen Terrain Tiles (AWS Open Data).
+
+Coastlines and country borders in the flight between cities: Natural Earth, 1:50m, public domain, https://www.naturalearthdata.com
+Changed: fewer points.
+
+Bonus cities (Edinburgh, Boston, Los Angeles, Yokohama, Kuala Lumpur, Amsterdam): buildings, streets, water and parks (c) OpenStreetMap contributors and
+Overture Maps Foundation (release 2026-12-16.0), Open Database License 1.0. Ground heights: Mapzen/Tilezen Terrain Tiles (AWS Open Data). Landmarks, walls and
+roofs are our own. Yokohama's towers are imagined: most of that skyline does not exist. Some London blocks are shown in concrete by our choice.
+
+Other worlds (the Moon, Mars, Venus, Jupiter, Europa, Titan, Neptune, the Sun): the cities are the six maps of Earth above, turned and changed by us, a derived
+database under the Open Database License 1.0. The picture of the Sun is made by our own code.
 
 ======================================================================
 Libraries used in earlier versions (the star map and the first trees)
